@@ -1,0 +1,154 @@
+&GLOBAL
+  PROJECT run
+  RUN_TYPE MC
+  PRINT_LEVEL MEDIUM
+&END GLOBAL
+
+&MOTION
+  &CONSTRAINT
+    &FIXED_ATOMS
+      COMPONENTS_TO_FIX XYZ
+      LIST 1
+    &END FIXED_ATOMS
+    &FIXED_ATOMS
+      COMPONENTS_TO_FIX X
+      LIST 5
+    &END FIXED_ATOMS
+  &END CONSTRAINT
+  &MC
+    ENSEMBLE TRADITIONAL
+    ETA 0.0
+    IPRINT 1
+    LBIAS no
+    LSTOP no
+    NMOVES 1
+    NSTEP 30
+    PRESSURE 1.0
+    RESTART no
+    RESTART_FILE_NAME mc_restart
+    TEMPERATURE 300.0
+    VIRIAL_TEMPS 300.0
+    &AVBMC
+      AVBMC_ATOM 1
+      AVBMC_RMAX 5.0
+      AVBMC_RMIN 1.0
+      PBIAS 0.5
+    &END AVBMC
+    &MAX_DISPLACEMENTS
+      &BOX_DISPLACEMENTS
+        RMVOLUME 500.0
+      &END BOX_DISPLACEMENTS
+      &MOL_DISPLACEMENTS
+        RMANGLE 5.0
+        RMBOND 0.05
+        RMDIHEDRAL 3.0
+        RMROT 20.0
+        RMTRANS 0.3
+      &END MOL_DISPLACEMENTS
+    &END MAX_DISPLACEMENTS
+    &MOVE_PROBABILITIES
+      PMAVBMC 0.0
+      PMHMC 0.0
+      PMSWAP 0.0
+      PMTRAION 0.5
+      PMTRANS 1.0
+      PMVOLUME 0.0
+      &BOX_PROBABILITIES
+        PMHMC_BOX 1.0
+        PMVOL_BOX 1.0
+      &END BOX_PROBABILITIES
+      &MOL_PROBABILITIES
+        PMAVBMC_MOL 1.0
+        PMROT_MOL 1.0
+        PMSWAP_MOL 1.0
+        PMTRAION_MOL 1.0
+        PMTRANS_MOL 1.0
+      &END MOL_PROBABILITIES
+    &END MOVE_PROBABILITIES
+    &MOVE_UPDATES
+      IUPTRANS 100
+      IUPVOLUME 100
+    &END MOVE_UPDATES
+  &END MC
+&END MOTION
+
+&FORCE_EVAL
+  METHOD FIST
+  STRESS_TENSOR ANALYTICAL
+  &MM
+    &FORCEFIELD
+      &BEND
+        ATOMS H O H
+        K [kcalmol*rad^-2] 55.0
+        THETA0 [deg] 104.52
+      &END BEND
+      &BOND
+        ATOMS O H
+        K [kcalmol*angstrom^-2] 450.0
+        R0 [angstrom] 0.9572
+      &END BOND
+      &CHARGE
+        ATOM O
+        CHARGE -0.8476
+      &END CHARGE
+      &CHARGE
+        ATOM H
+        CHARGE 0.4238
+      &END CHARGE
+      &NONBONDED
+        &LENNARD-JONES
+          ATOMS O O
+          EPSILON [kcalmol] 0.1521
+          SIGMA [angstrom] 3.1506
+          RCUT 4.4
+        &END LENNARD-JONES
+        &LENNARD-JONES
+          ATOMS O H
+          EPSILON [kcalmol] 0.0836
+          SIGMA [angstrom] 1.7753
+          RCUT 4.4
+        &END LENNARD-JONES
+        &LENNARD-JONES
+          ATOMS H H
+          EPSILON [kcalmol] 0.046
+          SIGMA [angstrom] 0.4
+          RCUT 4.4
+        &END LENNARD-JONES
+      &END NONBONDED
+    &END FORCEFIELD
+    &POISSON
+      &EWALD
+        ALPHA 0.8
+        EWALD_TYPE EWALD
+        GMAX 25
+      &END EWALD
+    &END POISSON
+  &END MM
+  &SUBSYS
+    &CELL
+      ABC 12.0 9.0 9.0
+    &END CELL
+    &COLVAR
+      &DISTANCE
+        ATOMS 1 4
+      &END DISTANCE
+    &END COLVAR
+    &COORD
+      O      4.0000000000    4.5000000000    4.5000000000
+      H      5.0000000000    4.5000000000    4.5000000000
+      H      3.7492820639    5.4680601823    4.5000000000
+      O      7.3000000000    4.5000000000    4.5000000000
+      H      7.9120792693    4.5000000000    5.2907964138
+      H      7.9120792693    4.5000000000    3.7092035862
+    &END COORD
+    &TOPOLOGY
+      CONNECTIVITY MOL_SET
+      &MOL_SET
+        &MOLECULE
+          CONN_FILE_NAME water.psf
+          NMOL 2
+        &END MOLECULE
+      &END MOL_SET
+    &END TOPOLOGY
+  &END SUBSYS
+&END FORCE_EVAL

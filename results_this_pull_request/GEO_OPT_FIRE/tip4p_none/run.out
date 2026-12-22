@@ -1,0 +1,1538 @@
+ DBCSR| CPU Multiplication driver                                           XSMM (U)
+ DBCSR| Multrec recursion limit                                              512 (U)
+ DBCSR| Multiplication stack size                                           1000 (D)
+ DBCSR| Maximum elements for images                                    UNLIMITED (U)
+ DBCSR| Multiplicative factor virtual images                                   1 (U)
+ DBCSR| Use multiplication densification                                       T (D)
+ DBCSR| Multiplication size stacks                                             3 (U)
+ DBCSR| Use memory pool for CPU allocation                                     F (U)
+ DBCSR| Number of 3D layers                                               SINGLE (U)
+ DBCSR| Use MPI memory allocation                                              F (U)
+ DBCSR| Use RMA algorithm                                                      F (U)
+ DBCSR| Use Communication thread                                               T (U)
+ DBCSR| Communication thread load                                             87 (D)
+ DBCSR| MPI: My process id                                                     0
+ DBCSR| MPI: Number of processes                                               1
+ DBCSR| OMP: Current number of threads                                         1
+ DBCSR| OMP: Max number of threads                                             1
+ DBCSR| Split modifier for TAS multiplication algorithm                  1.0E+00 (U)
+
+
+  **** **** ******  **  PROGRAM STARTED AT               2026-12-22 17:45:39.847
+ ***** ** ***  *** **   PROGRAM STARTED ON                                login4
+ **    ****   ******    PROGRAM STARTED BY                              user
+ ***** **    ** ** **   PROGRAM PROCESS ID                               3556019
+  **** **  *******  **  PROGRAM STARTED IN /scratch/...
+
+ CP2K| version string:                 CP2K version 2026.2 (Development Version)
+ CP2K| source code revision number:                                   f6f46be501
+ CP2K| cp2kflags: omp libint fftw3 libxc libxc_gpu parallel scalapack spglib ope
+ CP2K|            nblas libwignernj
+ CP2K| is freely available from                            https://www.cp2k.org/
+ CP2K| Program compiled at                                   2026-12-22 17:40:50
+ CP2K| Program compiled on                                                login3
+ CP2K| Program compiled with                                  GCC version 14.3.0
+ CP2K| Program compiled for                                               x86_64
+ CP2K| Program compiled in    /scratch/...
+ CP2K| Program executable     /scratch/...
+ CP2K| Data directory path    /scratch/...
+ CP2K| Input file name                                                   run.inp
+
+ GLOBAL| Force Environment number                                              1
+ GLOBAL| Basis set file name                                           BASIS_SET
+ GLOBAL| Potential file name                                           POTENTIAL
+ GLOBAL| MM Potential file name                                     MM_POTENTIAL
+ GLOBAL| Coordinate file name                                      __STD_INPUT__
+ GLOBAL| Method name                                                        CP2K
+ GLOBAL| Project name                                                        run
+ GLOBAL| Run type                                                        GEO_OPT
+ GLOBAL| FFT library                                                     DEFAULT
+ GLOBAL| Diagonalization library                                       ScaLAPACK
+ GLOBAL| Cholesky decomposition library                                ScaLAPACK
+ GLOBAL| DGEMM library                                                      BLAS
+ GLOBAL| Direct generalized diagonalization                            automatic
+ GLOBAL| Orthonormality check for eigenvectors                          DISABLED
+ GLOBAL| Matrix multiplication library                                 ScaLAPACK
+ GLOBAL| All-to-all communication in single precision                          F
+ GLOBAL| Grid backend                                                       AUTO
+ GLOBAL| Global print level                                               MEDIUM
+ GLOBAL| MPI I/O enabled                                                       T
+ GLOBAL| Total number of message passing processes                             1
+ GLOBAL| Number of distributed systems (nodes)                                 1
+ GLOBAL| Number of threads for this process                                    1
+ GLOBAL| This output is from process                                           0
+ GLOBAL| OpenMP stack size per thread (OMP_STACKSIZE)                    default
+ GLOBAL| CPU model name                          AMD EPYC 9655 96-Core Processor
+
+ MEMORY| system memory details [Kb]
+ MEMORY|                        rank 0           min           max       average
+ MEMORY| MemTotal            526933628     526933628     526933628     526933628
+ MEMORY| MemFree             113147500     113147500     113147500     113147500
+ MEMORY| Buffers                   564           564           564           564
+ MEMORY| Cached               76923740      76923740      76923740      76923740
+ MEMORY| Slab                 39109784      39109784      39109784      39109784
+ MEMORY| SReclaimable         33078460      33078460      33078460      33078460
+ MEMORY| MemLikelyFree       212979236     212979236     212979236     212979236
+
+ GLOBAL| FFT backend in use                                                 FFTW
+ GLOBAL| FFTW guru interface                                                   T
+
+ *** Fundamental physical constants (SI units) ***
+
+ *** Literature: B. J. Mohr and B. N. Taylor,
+ ***             CODATA recommended values of the fundamental physical
+ ***             constants: 2006, Web Version 5.1
+ ***             http://physics.nist.gov/constants
+
+ Speed of light in vacuum (c) [m/s]                         2.99792458000000E+08
+ Magnetic constant or permeability of vacuum [N/A**2]       1.25663706143592E-06
+ Electric constant or permittivity of vacuum [F/m]          8.85418781762039E-12
+ Planck constant (h) [J*s]                                  6.62606896000000E-34
+ Planck constant (h-bar) [J*s]                              1.05457162825177E-34
+ Elementary charge [C]                                      1.60217648700000E-19
+ Electron mass [kg]                                         9.10938215000000E-31
+ Electron g factor [ ]                                     -2.00231930436220E+00
+ Proton mass [kg]                                           1.67262163700000E-27
+ Fine-structure constant                                    7.29735253760000E-03
+ Rydberg constant [1/m]                                     1.09737315685270E+07
+ Avogadro constant [1/mol]                                  6.02214179000000E+23
+ Boltzmann constant [J/K]                                   1.38065040000000E-23
+ Atomic mass unit (u) [kg]                                  1.66053878200000E-27
+ Bohr radius [m]                                            5.29177208590000E-11
+
+ *** Conversion factors ***
+
+ [u] -> [a.u.]                                              1.82288848426455E+03
+ [c] -> [a.u.]                                              1.37035999679000E+02
+ [Angstrom] -> [Bohr] = [a.u.]                              1.88972613288564E+00
+ [a.u.] = [Bohr] -> [Angstrom]                              5.29177208590000E-01
+ [a.u.] -> [s]                                              2.41888432650478E-17
+ [a.u.] -> [fs]                                             2.41888432650478E-02
+ [a.u.] -> [J]                                              4.35974393937059E-18
+ [a.u.] -> [N]                                              8.23872205491840E-08
+ [a.u.] -> [K]                                              3.15774647902944E+05
+ [a.u.] -> [kJ/mol]                                         2.62549961709828E+03
+ [a.u.] -> [kcal/mol]                                       6.27509468713739E+02
+ [a.u.] -> [Pa]                                             2.94210107994716E+13
+ [a.u.] -> [bar]                                            2.94210107994716E+08
+ [a.u.] -> [atm]                                            2.90362800883016E+08
+ [a.u.] -> [m/s]                                            2.18769125413964E+06
+ [a.u.] -> [Angstrom/fs]                                    2.18769125413964E+01
+ [a.u.] -> [eV]                                             2.72113838565563E+01
+ [a.u.] -> [Hz]                                             6.57968392072181E+15
+ [a.u.] -> [1/cm] (wave numbers)                            2.19474631370540E+05
+ [a.u./Bohr**2] -> [1/cm]                                   5.14048714338585E+03
+ 
+
+
+                      ************* ******** ***********   
+                     ************* **********************  
+                     ****     **** ****      ***********   
+                     ******** ****  *******     ****       
+                     *******  ****   *******   ****        
+                     ****     ****       ****  ****        
+                     ****     **** **********  ****        
+                      ****     **** ********    ****       
+                     FRONTIERS IN SIMULATION TECHNOLOGY    
+                                                           
+                        C.J. Mundy, S. Balasubramanian,    
+                     Ken Bagchi, J. Hutter, Ari Seitsonen  
+                      IFW Kuo, T. Laino, J. VandeVondele   
+                                 Version 1.0               
+
+                                                           
+
+
+ EWALD| Summation is done by:                                              EWALD
+ EWALD| Alpha parameter [       ANGSTROM^-1]                              0.4400
+ EWALD| Real Space Cutoff [          ANGSTROM]                            7.6680
+ EWALD| G-space max. Miller index                         25        25        25
+
+ CELL| Volume [angstrom^3]:                                           972.000000
+ CELL| Vector a [angstrom]:      12.000     0.000     0.000   |a| =    12.000000
+ CELL| Vector b [angstrom]:       0.000     9.000     0.000   |b| =     9.000000
+ CELL| Vector c [angstrom]:       0.000     0.000     9.000   |c| =     9.000000
+ CELL| Angle (b,c), alpha [degree]:                                    90.000000
+ CELL| Angle (a,c), beta  [degree]:                                    90.000000
+ CELL| Angle (a,b), gamma [degree]:                                    90.000000
+ CELL| Numerically orthorhombic:                                             YES
+ CELL| Periodicity                                                           XYZ
+
+ CELL_REF| Volume [angstrom^3]:                                       972.000000
+ CELL_REF| Vector a [angstrom    12.000     0.000     0.000   |a| =    12.000000
+ CELL_REF| Vector b [angstrom     0.000     9.000     0.000   |b| =     9.000000
+ CELL_REF| Vector c [angstrom     0.000     0.000     9.000   |c| =     9.000000
+ CELL_REF| Angle (b,c), alpha [degree]:                                90.000000
+ CELL_REF| Angle (a,c), beta  [degree]:                                90.000000
+ CELL_REF| Angle (a,b), gamma [degree]:                                90.000000
+ CELL_REF| Numerically orthorhombic:                                         YES
+ CELL_REF| Periodicity                                                       XYZ
+
+ FORCEFIELD| WARNING: A non Critical ForceField parameter is missing! CP2K GOES!
+ FORCEFIELD| Non critical parameters are:Urey-Bradley,Torsions,Impropers, Opbends and 1-4
+ FORCEFIELD| All missing parameters will not contribute to the potential energy!
+ FORCEFIELD| Activate the print key FF_INFO to have a list of missing parameters
+
+
+ *** WARNING in force_fields_all.F:3614 :: Found multiple Charge terms for ***
+ *** (OW) -> OVERWRITING                                                   ***
+
+
+ *** WARNING in force_fields_all.F:3614 :: Found multiple Charge terms for ***
+ *** (HW) -> OVERWRITING                                                   ***
+
+
+ *** WARNING in force_fields_all.F:3614 :: Found multiple Charge terms for ***
+ *** (MW) -> OVERWRITING                                                   ***
+
+
+ FORCEFIELD| Total charge of the classical system:                  0.0000000000
+
+ FORCEFIELD| WARNING: A non Critical ForceField parameter is missing! CP2K GOES!
+ FORCEFIELD| Non critical parameters are:Urey-Bradley,Torsions,Impropers, Opbends and 1-4
+ FORCEFIELD| All missing parameters will not contribute to the potential energy!
+ FORCEFIELD| Activate the print key FF_INFO to have a list of missing parameters
+
+
+ SPLINE_INFO| Generating 6 splines for NONBONDED14 interactions 
+              Due to 3 different atomic kinds
+  ...1  ...2  ...3  ...4  ...5  ...6
+ SPLINE_INFO| Number of unique splines computed:            1
+
+ SPLINE_INFO| Generating 6 splines for NONBONDED interactions 
+              Due to 3 different atomic kinds
+  ...1  ...2  ...3  ...4  ...5  ...6
+ SPLINE_INFO| Number of unique splines computed:            2
+
+
+ MOLECULE KIND INFORMATION
+
+     1. Molecule kind: MOL1                      Number of atoms:              4
+                     Atom         Atomic kind name
+                        1                       OW
+                        2                       HW
+                        3                       HW
+                        4                       MW
+
+        The name was automatically generated: T
+        Number of molecules:      2
+        Molecule list:                1         2
+        Number of bonds:            5
+        Number of bends:            1
+
+
+ MOLECULE KIND SET INFORMATION               Total Number of bonds:           10
+                                             Total Number of bends:            2
+                                             Total Number of Urey-Bradley:     0
+                                             Total Number of torsions:         0
+                                             Total Number of improper:         0
+                                              Total Number of opbends:         0
+
+
+ MODULE FIST: ATOMIC COORDINATES IN ANGSTROM
+
+   Atom Kind Name            X             Y             Z       q(eff)     Mass
+      1    1 OW           4.000000      4.500000      4.500000   0.0000  15.9990
+      2    2 HW           5.000330      4.500000      4.500000   0.5200   1.0080
+      3    2 HW           3.666577      5.443127      4.500000   0.5200   1.0080
+      4    3 MW           4.085372      4.620732      4.500000  -1.0400   0.0000
+      5    1 OW           7.300000      4.500000      4.500000   0.0000  15.9990
+      6    2 HW           7.877549      4.500000      5.316760   0.5200   1.0080
+      7    2 HW           7.877549      4.500000      3.683240   0.5200   1.0080
+      8    3 MW           7.447867      4.500000      4.500000  -1.0400   0.0000
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms 1 ***
+ *** and 4 is only 0.148 angstrom and thus smaller than the threshold of   ***
+ *** 0.500 angstrom                                                        ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms 5 ***
+ *** and 8 is only 0.148 angstrom and thus smaller than the threshold of   ***
+ *** 0.500 angstrom                                                        ***
+
+
+ PW_GRID| Information for grid number                                          1
+ PW_GRID| Cutoff [a.u.]                                                      5.5
+ PW_GRID| spherical cutoff:                                                  YES
+ PW_GRID| Grid points within cutoff                                         2004
+ PW_GRID|   Bounds   1            -12      12                Points:          25
+ PW_GRID|   Bounds   2            -12      12                Points:          25
+ PW_GRID|   Bounds   3            -12      12                Points:          25
+ PW_GRID| Volume element (a.u.^3)  0.4198         Volume (a.u.^3)      6559.3812
+ PW_GRID| Grid span                                                    HALFSPACE
+
+ *******************************************************************************
+ ***                     STARTING GEOMETRY OPTIMIZATION                      ***
+ ***                                  FIRE                                   ***
+ *******************************************************************************
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.33202018      -7.47412151       8.16361689
+ MM_DIPOLE| Moment [Debye]          3.38565728     -18.99732015      20.74984245
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.000382913613935
+
+ OPT| **************************************************************************
+ OPT| Step number                                                              0
+ OPT| Optimization method                                                  FIRE 
+ OPT| Total energy [hartree]                                       -0.0003829136
+ OPT| Used time [s]                                                        0.000
+ OPT| **************************************************************************
+ OPT| Estimated peak process memory [MiB]                                    590
+
+ --------------------------
+ OPTIMIZATION STEP:      1
+ --------------------------
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.32827630       1.36452109       8.16361689
+ MM_DIPOLE| Moment [Debye]          3.37614128       3.46826632      20.74984245
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.002880906464152
+
+ OPT| **************************************************************************
+ OPT| Step number                                                              1
+ OPT| Optimization method                                                  FIRE 
+ OPT| Total energy [hartree]                                       -0.0028809065
+ OPT| Effective energy change [hartree]                            -0.0024979929
+ OPT| Decrease in energy                                                     YES
+ OPT| Used time [s]                                                        0.000
+ OPT|
+ OPT| Maximum step size                                             0.0118983940
+ OPT| Convergence limit for maximum step size                       0.0030000000
+ OPT| Maximum step size is converged                                          NO
+ OPT|
+ OPT| RMS step size                                                 0.0052184296
+ OPT| Convergence limit for RMS step size                           0.0015000000
+ OPT| RMS step size is converged                                              NO
+ OPT|
+ OPT| Maximum gradient                                              0.0402019001
+ OPT| Convergence limit for maximum gradient                        0.0004500000
+ OPT| Maximum gradient is converged                                           NO
+ OPT|
+ OPT| RMS gradient                                                  0.0176431035
+ OPT| Convergence limit for RMS gradient                            0.0003000000
+ OPT| RMS gradient is converged                                               NO
+ OPT| **************************************************************************
+ OPT| Estimated peak process memory after this step [MiB]                    590
+
+ --------------------------
+ OPTIMIZATION STEP:      2
+ --------------------------
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.32279186       1.35506469       8.16361689
+ MM_DIPOLE| Moment [Debye]          3.36220123       3.44423055      20.74984245
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.005921796118709
+
+ OPT| **************************************************************************
+ OPT| Step number                                                              2
+ OPT| Optimization method                                                  FIRE 
+ OPT| Total energy [hartree]                                       -0.0059217961
+ OPT| Effective energy change [hartree]                            -0.0030408897
+ OPT| Decrease in energy                                                     YES
+ OPT| Used time [s]                                                        0.000
+ OPT|
+ OPT| Maximum step size                                             0.0213207895
+ OPT| Convergence limit for maximum step size                       0.0030000000
+ OPT| Maximum step size is converged                                          NO
+ OPT|
+ OPT| RMS step size                                                 0.0093526170
+ OPT| Convergence limit for RMS step size                           0.0015000000
+ OPT| RMS step size is converged                                              NO
+ OPT|
+ OPT| Maximum gradient                                              0.0217466840
+ OPT| Convergence limit for maximum gradient                        0.0004500000
+ OPT| Maximum gradient is converged                                           NO
+ OPT|
+ OPT| RMS gradient                                                  0.0095850084
+ OPT| Convergence limit for RMS gradient                            0.0003000000
+ OPT| RMS gradient is converged                                               NO
+ OPT| **************************************************************************
+ OPT| Estimated peak process memory after this step [MiB]                    590
+
+ --------------------------
+ OPTIMIZATION STEP:      3
+ --------------------------
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.31982808       1.34333826       8.16361689
+ MM_DIPOLE| Moment [Debye]          3.35466805       3.41442497      20.74984245
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.007203178365571
+
+ OPT| **************************************************************************
+ OPT| Step number                                                              3
+ OPT| Optimization method                                                  FIRE 
+ OPT| Total energy [hartree]                                       -0.0072031784
+ OPT| Effective energy change [hartree]                            -0.0012813822
+ OPT| Decrease in energy                                                     YES
+ OPT| Used time [s]                                                        0.000
+ OPT|
+ OPT| Maximum step size                                             0.0264079835
+ OPT| Convergence limit for maximum step size                       0.0030000000
+ OPT| Maximum step size is converged                                          NO
+ OPT|
+ OPT| RMS step size                                                 0.0115727421
+ OPT| Convergence limit for RMS step size                           0.0015000000
+ OPT| RMS step size is converged                                              NO
+ OPT|
+ OPT| Maximum gradient                                              0.0083858078
+ OPT| Convergence limit for maximum gradient                        0.0004500000
+ OPT| Maximum gradient is converged                                           NO
+ OPT|
+ OPT| RMS gradient                                                  0.0028683943
+ OPT| Convergence limit for RMS gradient                            0.0003000000
+ OPT| RMS gradient is converged                                               NO
+ OPT| **************************************************************************
+ OPT| Estimated peak process memory after this step [MiB]                    590
+
+ --------------------------
+ OPTIMIZATION STEP:      4
+ --------------------------
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.32115542       1.34333342       8.16361689
+ MM_DIPOLE| Moment [Debye]          3.35804182       3.41441264      20.74984245
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.007214726041537
+
+ OPT| **************************************************************************
+ OPT| Step number                                                              4
+ OPT| Optimization method                                                  FIRE 
+ OPT| Total energy [hartree]                                       -0.0072147260
+ OPT| Effective energy change [hartree]                            -0.0000115477
+ OPT| Decrease in energy                                                     YES
+ OPT| Used time [s]                                                        0.000
+ OPT|
+ OPT| Maximum step size                                             0.0004913994
+ OPT| Convergence limit for maximum step size                       0.0030000000
+ OPT| Maximum step size is converged                                         YES
+ OPT|
+ OPT| RMS step size                                                 0.0001680849
+ OPT| Convergence limit for RMS step size                           0.0015000000
+ OPT| RMS step size is converged                                             YES
+ OPT|
+ OPT| Maximum gradient                                              0.0083956259
+ OPT| Convergence limit for maximum gradient                        0.0004500000
+ OPT| Maximum gradient is converged                                           NO
+ OPT|
+ OPT| RMS gradient                                                  0.0028571681
+ OPT| Convergence limit for RMS gradient                            0.0003000000
+ OPT| RMS gradient is converged                                               NO
+ OPT| **************************************************************************
+ OPT| Estimated peak process memory after this step [MiB]                    590
+
+ --------------------------
+ OPTIMIZATION STEP:      5
+ --------------------------
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.32381041       1.34331945       8.16361689
+ MM_DIPOLE| Moment [Debye]          3.36479012       3.41437715      20.74984245
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.007237644464354
+
+ OPT| **************************************************************************
+ OPT| Step number                                                              5
+ OPT| Optimization method                                                  FIRE 
+ OPT| Total energy [hartree]                                       -0.0072376445
+ OPT| Effective energy change [hartree]                            -0.0000229184
+ OPT| Decrease in energy                                                     YES
+ OPT| Used time [s]                                                        0.000
+ OPT|
+ OPT| Maximum step size                                             0.0009836250
+ OPT| Convergence limit for maximum step size                       0.0030000000
+ OPT| Maximum step size is converged                                         YES
+ OPT|
+ OPT| RMS step size                                                 0.0003355009
+ OPT| Convergence limit for RMS step size                           0.0015000000
+ OPT| RMS step size is converged                                             YES
+ OPT|
+ OPT| Maximum gradient                                              0.0084152995
+ OPT| Convergence limit for maximum gradient                        0.0004500000
+ OPT| Maximum gradient is converged                                           NO
+ OPT|
+ OPT| RMS gradient                                                  0.0028377294
+ OPT| Convergence limit for RMS gradient                            0.0003000000
+ OPT| RMS gradient is converged                                               NO
+ OPT| **************************************************************************
+ OPT| Estimated peak process memory after this step [MiB]                    590
+
+ --------------------------
+ OPTIMIZATION STEP:      6
+ --------------------------
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.32779435       1.34328740       8.16361689
+ MM_DIPOLE| Moment [Debye]          3.37491627       3.41429568      20.74984245
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.007271633705052
+
+ OPT| **************************************************************************
+ OPT| Step number                                                              6
+ OPT| Optimization method                                                  FIRE 
+ OPT| Total energy [hartree]                                       -0.0072716337
+ OPT| Effective energy change [hartree]                            -0.0000339892
+ OPT| Decrease in energy                                                     YES
+ OPT| Used time [s]                                                        0.000
+ OPT|
+ OPT| Maximum step size                                             0.0014778830
+ OPT| Convergence limit for maximum step size                       0.0030000000
+ OPT| Maximum step size is converged                                         YES
+ OPT|
+ OPT| RMS step size                                                 0.0005016969
+ OPT| Convergence limit for RMS step size                           0.0015000000
+ OPT| RMS step size is converged                                             YES
+ OPT|
+ OPT| Maximum gradient                                              0.0084449108
+ OPT| Convergence limit for maximum gradient                        0.0004500000
+ OPT| Maximum gradient is converged                                           NO
+ OPT|
+ OPT| RMS gradient                                                  0.0028155607
+ OPT| Convergence limit for RMS gradient                            0.0003000000
+ OPT| RMS gradient is converged                                               NO
+ OPT| **************************************************************************
+ OPT| Estimated peak process memory after this step [MiB]                    590
+
+ --------------------------
+ OPTIMIZATION STEP:      7
+ --------------------------
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.33310935       1.34322365       8.16361689
+ MM_DIPOLE| Moment [Debye]          3.38842566       3.41413365      20.74984245
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.007316370197363
+
+ OPT| **************************************************************************
+ OPT| Step number                                                              7
+ OPT| Optimization method                                                  FIRE 
+ OPT| Total energy [hartree]                                       -0.0073163702
+ OPT| Effective energy change [hartree]                            -0.0000447365
+ OPT| Decrease in energy                                                     YES
+ OPT| Used time [s]                                                        0.000
+ OPT|
+ OPT| Maximum step size                                             0.0019754350
+ OPT| Convergence limit for maximum step size                       0.0030000000
+ OPT| Maximum step size is converged                                         YES
+ OPT|
+ OPT| RMS step size                                                 0.0006663374
+ OPT| Convergence limit for RMS step size                           0.0015000000
+ OPT| RMS step size is converged                                             YES
+ OPT|
+ OPT| Maximum gradient                                              0.0084845833
+ OPT| Convergence limit for maximum gradient                        0.0004500000
+ OPT| Maximum gradient is converged                                           NO
+ OPT|
+ OPT| RMS gradient                                                  0.0027973071
+ OPT| Convergence limit for RMS gradient                            0.0003000000
+ OPT| RMS gradient is converged                                               NO
+ OPT| **************************************************************************
+ OPT| Estimated peak process memory after this step [MiB]                    590
+
+ --------------------------
+ OPTIMIZATION STEP:      8
+ --------------------------
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.33975717       1.34311066       8.16361689
+ MM_DIPOLE| Moment [Debye]          3.40532273       3.41384645      20.74984245
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.007371627394119
+
+ OPT| **************************************************************************
+ OPT| Step number                                                              8
+ OPT| Optimization method                                                  FIRE 
+ OPT| Total energy [hartree]                                       -0.0073716274
+ OPT| Effective energy change [hartree]                            -0.0000552572
+ OPT| Decrease in energy                                                     YES
+ OPT| Used time [s]                                                        0.000
+ OPT|
+ OPT| Maximum step size                                             0.0024771875
+ OPT| Convergence limit for maximum step size                       0.0030000000
+ OPT| Maximum step size is converged                                         YES
+ OPT|
+ OPT| RMS step size                                                 0.0008293694
+ OPT| Convergence limit for RMS step size                           0.0015000000
+ OPT| RMS step size is converged                                             YES
+ OPT|
+ OPT| Maximum gradient                                              0.0085344682
+ OPT| Convergence limit for maximum gradient                        0.0004500000
+ OPT| Maximum gradient is converged                                           NO
+ OPT|
+ OPT| RMS gradient                                                  0.0027888887
+ OPT| Convergence limit for RMS gradient                            0.0003000000
+ OPT| RMS gradient is converged                                               NO
+ OPT| **************************************************************************
+ OPT| Estimated peak process memory after this step [MiB]                    590
+
+ --------------------------
+ OPTIMIZATION STEP:      9
+ --------------------------
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.34773727       1.34292831       8.16361689
+ MM_DIPOLE| Moment [Debye]          3.42560612       3.41338297      20.74984245
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.007437380970843
+
+ OPT| **************************************************************************
+ OPT| Step number                                                              9
+ OPT| Optimization method                                                  FIRE 
+ OPT| Total energy [hartree]                                       -0.0074373810
+ OPT| Effective energy change [hartree]                            -0.0000657536
+ OPT| Decrease in energy                                                     YES
+ OPT| Used time [s]                                                        0.000
+ OPT|
+ OPT| Maximum step size                                             0.0029833805
+ OPT| Convergence limit for maximum step size                       0.0030000000
+ OPT| Maximum step size is converged                                         YES
+ OPT|
+ OPT| RMS step size                                                 0.0009910518
+ OPT| Convergence limit for RMS step size                           0.0015000000
+ OPT| RMS step size is converged                                             YES
+ OPT|
+ OPT| Maximum gradient                                              0.0085947195
+ OPT| Convergence limit for maximum gradient                        0.0004500000
+ OPT| Maximum gradient is converged                                           NO
+ OPT|
+ OPT| RMS gradient                                                  0.0027936098
+ OPT| Convergence limit for RMS gradient                            0.0003000000
+ OPT| RMS gradient is converged                                               NO
+ OPT| **************************************************************************
+ OPT| Estimated peak process memory after this step [MiB]                    590
+
+ --------------------------
+ OPTIMIZATION STEP:     10
+ --------------------------
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.35812161       1.34262135       8.16361689
+ MM_DIPOLE| Moment [Debye]          3.45200049       3.41260275      20.74984245
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.007522709875552
+
+ OPT| **************************************************************************
+ OPT| Step number                                                             10
+ OPT| Optimization method                                                  FIRE 
+ OPT| Total energy [hartree]                                       -0.0075227099
+ OPT| Effective energy change [hartree]                            -0.0000853289
+ OPT| Decrease in energy                                                     YES
+ OPT| Used time [s]                                                        0.000
+ OPT|
+ OPT| Maximum step size                                             0.0038983465
+ OPT| Convergence limit for maximum step size                       0.0030000000
+ OPT| Maximum step size is converged                                          NO
+ OPT|
+ OPT| RMS step size                                                 0.0012849969
+ OPT| Convergence limit for RMS step size                           0.0015000000
+ OPT| RMS step size is converged                                             YES
+ OPT|
+ OPT| Maximum gradient                                              0.0086736790
+ OPT| Convergence limit for maximum gradient                        0.0004500000
+ OPT| Maximum gradient is converged                                           NO
+ OPT|
+ OPT| RMS gradient                                                  0.0028136452
+ OPT| Convergence limit for RMS gradient                            0.0003000000
+ OPT| RMS gradient is converged                                               NO
+ OPT| **************************************************************************
+ OPT| Estimated peak process memory after this step [MiB]                    590
+
+ --------------------------
+ OPTIMIZATION STEP:     11
+ --------------------------
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.37147570       1.34212915       8.16361689
+ MM_DIPOLE| Moment [Debye]          3.48594319       3.41135171      20.74984245
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.007633023909082
+
+ OPT| **************************************************************************
+ OPT| Step number                                                             11
+ OPT| Optimization method                                                  FIRE 
+ OPT| Total energy [hartree]                                       -0.0076330239
+ OPT| Effective energy change [hartree]                            -0.0001103140
+ OPT| Decrease in energy                                                     YES
+ OPT| Used time [s]                                                        0.000
+ OPT|
+ OPT| Maximum step size                                             0.0050391909
+ OPT| Convergence limit for maximum step size                       0.0030000000
+ OPT| Maximum step size is converged                                          NO
+ OPT|
+ OPT| RMS step size                                                 0.0016495580
+ OPT| Convergence limit for RMS step size                           0.0015000000
+ OPT| RMS step size is converged                                              NO
+ OPT|
+ OPT| Maximum gradient                                              0.0087760272
+ OPT| Convergence limit for maximum gradient                        0.0004500000
+ OPT| Maximum gradient is converged                                           NO
+ OPT|
+ OPT| RMS gradient                                                  0.0028482612
+ OPT| Convergence limit for RMS gradient                            0.0003000000
+ OPT| RMS gradient is converged                                               NO
+ OPT| **************************************************************************
+ OPT| Estimated peak process memory after this step [MiB]                    590
+
+ --------------------------
+ OPTIMIZATION STEP:     12
+ --------------------------
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.38848463       1.34137620       8.16361689
+ MM_DIPOLE| Moment [Debye]          3.52917557       3.40943790      20.74984245
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.007775548610594
+
+ OPT| **************************************************************************
+ OPT| Step number                                                             12
+ OPT| Optimization method                                                  FIRE 
+ OPT| Total energy [hartree]                                       -0.0077755486
+ OPT| Effective energy change [hartree]                            -0.0001425247
+ OPT| Decrease in energy                                                     YES
+ OPT| Used time [s]                                                        0.000
+ OPT|
+ OPT| Maximum step size                                             0.0064588430
+ OPT| Convergence limit for maximum step size                       0.0030000000
+ OPT| Maximum step size is converged                                          NO
+ OPT|
+ OPT| RMS step size                                                 0.0021026252
+ OPT| Convergence limit for RMS step size                           0.0015000000
+ OPT| RMS step size is converged                                              NO
+ OPT|
+ OPT| Maximum gradient                                              0.0089075007
+ OPT| Convergence limit for maximum gradient                        0.0004500000
+ OPT| Maximum gradient is converged                                           NO
+ OPT|
+ OPT| RMS gradient                                                  0.0028917755
+ OPT| Convergence limit for RMS gradient                            0.0003000000
+ OPT| RMS gradient is converged                                               NO
+ OPT| **************************************************************************
+ OPT| Estimated peak process memory after this step [MiB]                    590
+
+ --------------------------
+ OPTIMIZATION STEP:     13
+ --------------------------
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.40998675       1.34027769       8.16361689
+ MM_DIPOLE| Moment [Debye]          3.58382852       3.40664578      20.74984245
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.007959681850027
+
+ OPT| **************************************************************************
+ OPT| Step number                                                             13
+ OPT| Optimization method                                                  FIRE 
+ OPT| Total energy [hartree]                                       -0.0079596819
+ OPT| Effective energy change [hartree]                            -0.0001841332
+ OPT| Decrease in energy                                                     YES
+ OPT| Used time [s]                                                        0.000
+ OPT|
+ OPT| Maximum step size                                             0.0082255214
+ OPT| Convergence limit for maximum step size                       0.0030000000
+ OPT| Maximum step size is converged                                          NO
+ OPT|
+ OPT| RMS step size                                                 0.0026672461
+ OPT| Convergence limit for RMS step size                           0.0015000000
+ OPT| RMS step size is converged                                              NO
+ OPT|
+ OPT| Maximum gradient                                              0.0090751686
+ OPT| Convergence limit for maximum gradient                        0.0004500000
+ OPT| Maximum gradient is converged                                           NO
+ OPT|
+ OPT| RMS gradient                                                  0.0029366533
+ OPT| Convergence limit for RMS gradient                            0.0003000000
+ OPT| RMS gradient is converged                                               NO
+ OPT| **************************************************************************
+ OPT| Estimated peak process memory after this step [MiB]                    590
+
+ --------------------------
+ OPTIMIZATION STEP:     14
+ --------------------------
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.43702622       1.33875141       8.16361689
+ MM_DIPOLE| Moment [Debye]          3.65255597       3.40276634      20.74984245
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.008197265120657
+
+ OPT| **************************************************************************
+ OPT| Step number                                                             14
+ OPT| Optimization method                                                  FIRE 
+ OPT| Total energy [hartree]                                       -0.0081972651
+ OPT| Effective energy change [hartree]                            -0.0002375833
+ OPT| Decrease in energy                                                     YES
+ OPT| Used time [s]                                                        0.000
+ OPT|
+ OPT| Maximum step size                                             0.0104292197
+ OPT| Convergence limit for maximum step size                       0.0030000000
+ OPT| Maximum step size is converged                                          NO
+ OPT|
+ OPT| RMS step size                                                 0.0033722741
+ OPT| Convergence limit for RMS step size                           0.0015000000
+ OPT| RMS step size is converged                                              NO
+ OPT|
+ OPT| Maximum gradient                                              0.0092878749
+ OPT| Convergence limit for maximum gradient                        0.0004500000
+ OPT| Maximum gradient is converged                                           NO
+ OPT|
+ OPT| RMS gradient                                                  0.0029805325
+ OPT| Convergence limit for RMS gradient                            0.0003000000
+ OPT| RMS gradient is converged                                               NO
+ OPT| **************************************************************************
+ OPT| Estimated peak process memory after this step [MiB]                    590
+
+ --------------------------
+ OPTIMIZATION STEP:     15
+ --------------------------
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.47092971       1.33673481       8.16361689
+ MM_DIPOLE| Moment [Debye]          3.73873003       3.39764066      20.74984245
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.008503126238351
+
+ OPT| **************************************************************************
+ OPT| Step number                                                             15
+ OPT| Optimization method                                                  FIRE 
+ OPT| Total energy [hartree]                                       -0.0085031262
+ OPT| Effective energy change [hartree]                            -0.0003058611
+ OPT| Decrease in energy                                                     YES
+ OPT| Used time [s]                                                        0.000
+ OPT|
+ OPT| Maximum step size                                             0.0131885666
+ OPT| Convergence limit for maximum step size                       0.0030000000
+ OPT| Maximum step size is converged                                          NO
+ OPT|
+ OPT| RMS step size                                                 0.0042527293
+ OPT| Convergence limit for RMS step size                           0.0015000000
+ OPT| RMS step size is converged                                              NO
+ OPT|
+ OPT| Maximum gradient                                              0.0095569677
+ OPT| Convergence limit for maximum gradient                        0.0004500000
+ OPT| Maximum gradient is converged                                           NO
+ OPT|
+ OPT| RMS gradient                                                  0.0030322255
+ OPT| Convergence limit for RMS gradient                            0.0003000000
+ OPT| RMS gradient is converged                                               NO
+ OPT| **************************************************************************
+ OPT| Estimated peak process memory after this step [MiB]                    590
+
+ --------------------------
+ OPTIMIZATION STEP:     16
+ --------------------------
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.51340978       1.33420023       8.16361689
+ MM_DIPOLE| Moment [Debye]          3.84670359       3.39119841      20.74984245
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.008896659845229
+
+ OPT| **************************************************************************
+ OPT| Step number                                                             16
+ OPT| Optimization method                                                  FIRE 
+ OPT| Total energy [hartree]                                       -0.0088966598
+ OPT| Effective energy change [hartree]                            -0.0003935336
+ OPT| Decrease in energy                                                     YES
+ OPT| Used time [s]                                                        0.000
+ OPT|
+ OPT| Maximum step size                                             0.0166564142
+ OPT| Convergence limit for maximum step size                       0.0030000000
+ OPT| Maximum step size is converged                                          NO
+ OPT|
+ OPT| RMS step size                                                 0.0053509109
+ OPT| Convergence limit for RMS step size                           0.0015000000
+ OPT| RMS step size is converged                                              NO
+ OPT|
+ OPT| Maximum gradient                                              0.0098975032
+ OPT| Convergence limit for maximum gradient                        0.0004500000
+ OPT| Maximum gradient is converged                                           NO
+ OPT|
+ OPT| RMS gradient                                                  0.0031081755
+ OPT| Convergence limit for RMS gradient                            0.0003000000
+ OPT| RMS gradient is converged                                               NO
+ OPT| **************************************************************************
+ OPT| Estimated peak process memory after this step [MiB]                    590
+
+ --------------------------
+ OPTIMIZATION STEP:     17
+ --------------------------
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.56669635       1.33115003       8.16361689
+ MM_DIPOLE| Moment [Debye]          3.98214455       3.38344558      20.74984245
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.009405009947082
+
+ OPT| **************************************************************************
+ OPT| Step number                                                             17
+ OPT| Optimization method                                                  FIRE 
+ OPT| Total energy [hartree]                                       -0.0094050099
+ OPT| Effective energy change [hartree]                            -0.0005083501
+ OPT| Decrease in energy                                                     YES
+ OPT| Used time [s]                                                        0.000
+ OPT|
+ OPT| Maximum step size                                             0.0210263030
+ OPT| Convergence limit for maximum step size                       0.0030000000
+ OPT| Maximum step size is converged                                          NO
+ OPT|
+ OPT| RMS step size                                                 0.0067202742
+ OPT| Convergence limit for RMS step size                           0.0015000000
+ OPT| RMS step size is converged                                              NO
+ OPT|
+ OPT| Maximum gradient                                              0.0103302326
+ OPT| Convergence limit for maximum gradient                        0.0004500000
+ OPT| Maximum gradient is converged                                           NO
+ OPT|
+ OPT| RMS gradient                                                  0.0032185114
+ OPT| Convergence limit for RMS gradient                            0.0003000000
+ OPT| RMS gradient is converged                                               NO
+ OPT| **************************************************************************
+ OPT| Estimated peak process memory after this step [MiB]                    590
+
+ --------------------------
+ OPTIMIZATION STEP:     18
+ --------------------------
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.63369935       1.32756816       8.16361689
+ MM_DIPOLE| Moment [Debye]          4.15244916       3.37434136      20.74984245
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.010067353922881
+
+ OPT| **************************************************************************
+ OPT| Step number                                                             18
+ OPT| Optimization method                                                  FIRE 
+ OPT| Total energy [hartree]                                       -0.0100673539
+ OPT| Effective energy change [hartree]                            -0.0006623440
+ OPT| Decrease in energy                                                     YES
+ OPT| Used time [s]                                                        0.000
+ OPT|
+ OPT| Maximum step size                                             0.0265497225
+ OPT| Convergence limit for maximum step size                       0.0030000000
+ OPT| Maximum step size is converged                                          NO
+ OPT|
+ OPT| RMS step size                                                 0.0084332086
+ OPT| Convergence limit for RMS step size                           0.0015000000
+ OPT| RMS step size is converged                                              NO
+ OPT|
+ OPT| Maximum gradient                                              0.0108847258
+ OPT| Convergence limit for maximum gradient                        0.0004500000
+ OPT| Maximum gradient is converged                                           NO
+ OPT|
+ OPT| RMS gradient                                                  0.0033605298
+ OPT| Convergence limit for RMS gradient                            0.0003000000
+ OPT| RMS gradient is converged                                               NO
+ OPT| **************************************************************************
+ OPT| Estimated peak process memory after this step [MiB]                    590
+
+ --------------------------
+ OPTIMIZATION STEP:     19
+ --------------------------
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.71818543       1.32332583       8.16361689
+ MM_DIPOLE| Moment [Debye]          4.36719135       3.36355843      20.74984245
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.010939619083324
+
+ OPT| **************************************************************************
+ OPT| Step number                                                             19
+ OPT| Optimization method                                                  FIRE 
+ OPT| Total energy [hartree]                                       -0.0109396191
+ OPT| Effective energy change [hartree]                            -0.0008722652
+ OPT| Decrease in energy                                                     YES
+ OPT| Used time [s]                                                        0.000
+ OPT|
+ OPT| Maximum step size                                             0.0335726275
+ OPT| Convergence limit for maximum step size                       0.0030000000
+ OPT| Maximum step size is converged                                          NO
+ OPT|
+ OPT| RMS step size                                                 0.0105899092
+ OPT| Convergence limit for RMS step size                           0.0015000000
+ OPT| RMS step size is converged                                              NO
+ OPT|
+ OPT| Maximum gradient                                              0.0116036481
+ OPT| Convergence limit for maximum gradient                        0.0004500000
+ OPT| Maximum gradient is converged                                           NO
+ OPT|
+ OPT| RMS gradient                                                  0.0035331683
+ OPT| Convergence limit for RMS gradient                            0.0003000000
+ OPT| RMS gradient is converged                                               NO
+ OPT| **************************************************************************
+ OPT| Estimated peak process memory after this step [MiB]                    590
+
+ --------------------------
+ OPTIMIZATION STEP:     20
+ --------------------------
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.82490962       1.31809448       8.16361689
+ MM_DIPOLE| Moment [Debye]          4.63845715       3.35026166      20.74984245
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.012101709553640
+
+ OPT| **************************************************************************
+ OPT| Step number                                                             20
+ OPT| Optimization method                                                  FIRE 
+ OPT| Total energy [hartree]                                       -0.0121017096
+ OPT| Effective energy change [hartree]                            -0.0011620905
+ OPT| Decrease in energy                                                     YES
+ OPT| Used time [s]                                                        0.000
+ OPT|
+ OPT| Maximum step size                                             0.0425850183
+ OPT| Convergence limit for maximum step size                       0.0030000000
+ OPT| Maximum step size is converged                                          NO
+ OPT|
+ OPT| RMS step size                                                 0.0133250337
+ OPT| Convergence limit for RMS step size                           0.0015000000
+ OPT| RMS step size is converged                                              NO
+ OPT|
+ OPT| Maximum gradient                                              0.0125475408
+ OPT| Convergence limit for maximum gradient                        0.0004500000
+ OPT| Maximum gradient is converged                                           NO
+ OPT|
+ OPT| RMS gradient                                                  0.0037539022
+ OPT| Convergence limit for RMS gradient                            0.0003000000
+ OPT| RMS gradient is converged                                               NO
+ OPT| **************************************************************************
+ OPT| Estimated peak process memory after this step [MiB]                    590
+
+ --------------------------
+ OPTIMIZATION STEP:     21
+ --------------------------
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.95970582       1.31137063       8.16361689
+ MM_DIPOLE| Moment [Debye]          4.98107489       3.33317137      20.74984245
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.013673168412972
+
+ OPT| **************************************************************************
+ OPT| Step number                                                             21
+ OPT| Optimization method                                                  FIRE 
+ OPT| Total energy [hartree]                                       -0.0136731684
+ OPT| Effective energy change [hartree]                            -0.0015714589
+ OPT| Decrease in energy                                                     YES
+ OPT| Used time [s]                                                        0.000
+ OPT|
+ OPT| Maximum step size                                             0.0542782356
+ OPT| Convergence limit for maximum step size                       0.0030000000
+ OPT| Maximum step size is converged                                          NO
+ OPT|
+ OPT| RMS step size                                                 0.0168177414
+ OPT| Convergence limit for RMS step size                           0.0015000000
+ OPT| RMS step size is converged                                              NO
+ OPT|
+ OPT| Maximum gradient                                              0.0138003769
+ OPT| Convergence limit for maximum gradient                        0.0004500000
+ OPT| Maximum gradient is converged                                           NO
+ OPT|
+ OPT| RMS gradient                                                  0.0040571873
+ OPT| Convergence limit for RMS gradient                            0.0003000000
+ OPT| RMS gradient is converged                                               NO
+ OPT| **************************************************************************
+ OPT| Estimated peak process memory after this step [MiB]                    590
+
+ --------------------------
+ OPTIMIZATION STEP:     22
+ --------------------------
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           2.12986906       1.30265555       8.16361689
+ MM_DIPOLE| Moment [Debye]          5.41358665       3.31101984      20.74984245
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015844536272908
+
+ OPT| **************************************************************************
+ OPT| Step number                                                             22
+ OPT| Optimization method                                                  FIRE 
+ OPT| Total energy [hartree]                                       -0.0158445363
+ OPT| Effective energy change [hartree]                            -0.0021713679
+ OPT| Decrease in energy                                                     YES
+ OPT| Used time [s]                                                        0.000
+ OPT|
+ OPT| Maximum step size                                             0.0696294989
+ OPT| Convergence limit for maximum step size                       0.0030000000
+ OPT| Maximum step size is converged                                          NO
+ OPT|
+ OPT| RMS step size                                                 0.0213184763
+ OPT| Convergence limit for RMS step size                           0.0015000000
+ OPT| RMS step size is converged                                              NO
+ OPT|
+ OPT| Maximum gradient                                              0.0154827358
+ OPT| Convergence limit for maximum gradient                        0.0004500000
+ OPT| Maximum gradient is converged                                           NO
+ OPT|
+ OPT| RMS gradient                                                  0.0044678315
+ OPT| Convergence limit for RMS gradient                            0.0003000000
+ OPT| RMS gradient is converged                                               NO
+ OPT| **************************************************************************
+ OPT| Estimated peak process memory after this step [MiB]                    590
+
+ --------------------------
+ OPTIMIZATION STEP:     23
+ --------------------------
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           2.34556328       1.29158365       8.16361689
+ MM_DIPOLE| Moment [Debye]          5.96182662       3.28287786      20.74984245
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.018928683302015
+
+ OPT| **************************************************************************
+ OPT| Step number                                                             23
+ OPT| Optimization method                                                  FIRE 
+ OPT| Total energy [hartree]                                       -0.0189286833
+ OPT| Effective energy change [hartree]                            -0.0030841470
+ OPT| Decrease in energy                                                     YES
+ OPT| Used time [s]                                                        0.000
+ OPT|
+ OPT| Maximum step size                                             0.0900861741
+ OPT| Convergence limit for maximum step size                       0.0030000000
+ OPT| Maximum step size is converged                                          NO
+ OPT|
+ OPT| RMS step size                                                 0.0272023677
+ OPT| Convergence limit for RMS step size                           0.0015000000
+ OPT| RMS step size is converged                                              NO
+ OPT|
+ OPT| Maximum gradient                                              0.0177938369
+ OPT| Convergence limit for maximum gradient                        0.0004500000
+ OPT| Maximum gradient is converged                                           NO
+ OPT|
+ OPT| RMS gradient                                                  0.0050200146
+ OPT| Convergence limit for RMS gradient                            0.0003000000
+ OPT| RMS gradient is converged                                               NO
+ OPT| **************************************************************************
+ OPT| Estimated peak process memory after this step [MiB]                    590
+
+ --------------------------
+ OPTIMIZATION STEP:     24
+ --------------------------
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           2.62233698       1.27769711       8.16361689
+ MM_DIPOLE| Moment [Debye]          6.66531512       3.24758182      20.74984245
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.023463606277422
+
+ OPT| **************************************************************************
+ OPT| Step number                                                             24
+ OPT| Optimization method                                                  FIRE 
+ OPT| Total energy [hartree]                                       -0.0234636063
+ OPT| Effective energy change [hartree]                            -0.0045349230
+ OPT| Decrease in energy                                                     YES
+ OPT| Used time [s]                                                        0.000
+ OPT|
+ OPT| Maximum step size                                             0.1178946436
+ OPT| Convergence limit for maximum step size                       0.0030000000
+ OPT| Maximum step size is converged                                          NO
+ OPT|
+ OPT| RMS step size                                                 0.0350335299
+ OPT| Convergence limit for RMS step size                           0.0015000000
+ OPT| RMS step size is converged                                              NO
+ OPT|
+ OPT| Maximum gradient                                              0.0211148269
+ OPT| Convergence limit for maximum gradient                        0.0004500000
+ OPT| Maximum gradient is converged                                           NO
+ OPT|
+ OPT| RMS gradient                                                  0.0058341962
+ OPT| Convergence limit for RMS gradient                            0.0003000000
+ OPT| RMS gradient is converged                                               NO
+ OPT| **************************************************************************
+ OPT| Estimated peak process memory after this step [MiB]                    590
+
+ --------------------------
+ OPTIMIZATION STEP:     25
+ --------------------------
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           2.98306628       1.26013085       8.16361689
+ MM_DIPOLE| Moment [Debye]          7.58219747       3.20293284      20.74984245
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.030471821664936
+
+ OPT| **************************************************************************
+ OPT| Step number                                                             25
+ OPT| Optimization method                                                  FIRE 
+ OPT| Total energy [hartree]                                       -0.0304718217
+ OPT| Effective energy change [hartree]                            -0.0070082154
+ OPT| Decrease in energy                                                     YES
+ OPT| Used time [s]                                                        0.000
+ OPT|
+ OPT| Maximum step size                                             0.1566500246
+ OPT| Convergence limit for maximum step size                       0.0030000000
+ OPT| Maximum step size is converged                                          NO
+ OPT|
+ OPT| RMS step size                                                 0.0456971268
+ OPT| Convergence limit for RMS step size                           0.0015000000
+ OPT| RMS step size is converged                                              NO
+ OPT|
+ OPT| Maximum gradient                                              0.0262145177
+ OPT| Convergence limit for maximum gradient                        0.0004500000
+ OPT| Maximum gradient is converged                                           NO
+ OPT|
+ OPT| RMS gradient                                                  0.0070579361
+ OPT| Convergence limit for RMS gradient                            0.0003000000
+ OPT| RMS gradient is converged                                               NO
+ OPT| **************************************************************************
+ OPT| Estimated peak process memory after this step [MiB]                    590
+
+ --------------------------
+ OPTIMIZATION STEP:     26
+ --------------------------
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           3.45970641       1.23774329       8.16361689
+ MM_DIPOLE| Moment [Debye]          8.79369572       3.14602933      20.74984245
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.042098710178533
+
+ OPT| **************************************************************************
+ OPT| Step number                                                             26
+ OPT| Optimization method                                                  FIRE 
+ OPT| Total energy [hartree]                                       -0.0420987102
+ OPT| Effective energy change [hartree]                            -0.0116268885
+ OPT| Decrease in energy                                                     YES
+ OPT| Used time [s]                                                        0.000
+ OPT|
+ OPT| Maximum step size                                             0.2127847673
+ OPT| Convergence limit for maximum step size                       0.0030000000
+ OPT| Maximum step size is converged                                          NO
+ OPT|
+ OPT| RMS step size                                                 0.0607448254
+ OPT| Convergence limit for RMS step size                           0.0015000000
+ OPT| RMS step size is converged                                              NO
+ OPT|
+ OPT| Maximum gradient                                              0.0347639505
+ OPT| Convergence limit for maximum gradient                        0.0004500000
+ OPT| Maximum gradient is converged                                           NO
+ OPT|
+ OPT| RMS gradient                                                  0.0091096612
+ OPT| Convergence limit for RMS gradient                            0.0003000000
+ OPT| RMS gradient is converged                                               NO
+ OPT| **************************************************************************
+ OPT| Estimated peak process memory after this step [MiB]                    590
+
+ --------------------------
+ OPTIMIZATION STEP:     27
+ --------------------------
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           4.10286107       1.20868707       8.16361689
+ MM_DIPOLE| Moment [Debye]         10.42843166       3.07217580      20.74984245
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.063744292876622
+
+ OPT| **************************************************************************
+ OPT| Step number                                                             27
+ OPT| Optimization method                                                  FIRE 
+ OPT| Total energy [hartree]                                       -0.0637442929
+ OPT| Effective energy change [hartree]                            -0.0216455827
+ OPT| Decrease in energy                                                     YES
+ OPT| Used time [s]                                                        0.000
+ OPT|
+ OPT| Maximum step size                                             0.2988006964
+ OPT| Convergence limit for maximum step size                       0.0030000000
+ OPT| Maximum step size is converged                                          NO
+ OPT|
+ OPT| RMS step size                                                 0.0831339366
+ OPT| Convergence limit for RMS step size                           0.0015000000
+ OPT| RMS step size is converged                                              NO
+ OPT|
+ OPT| Maximum gradient                                              0.0514028038
+ OPT| Convergence limit for maximum gradient                        0.0004500000
+ OPT| Maximum gradient is converged                                           NO
+ OPT|
+ OPT| RMS gradient                                                  0.0131368329
+ OPT| Convergence limit for RMS gradient                            0.0003000000
+ OPT| RMS gradient is converged                                               NO
+ OPT| **************************************************************************
+ OPT| Estimated peak process memory after this step [MiB]                    590
+
+ --------------------------
+ OPTIMIZATION STEP:     28
+ --------------------------
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           4.87578641       1.17577569       8.16361689
+ MM_DIPOLE| Moment [Debye]         12.39301173       2.98852344      20.74984245
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.104549166336180
+
+ OPT| **************************************************************************
+ OPT| Step number                                                             28
+ OPT| Optimization method                                                  FIRE 
+ OPT| Total energy [hartree]                                       -0.1045491663
+ OPT| Effective energy change [hartree]                            -0.0408048735
+ OPT| Decrease in energy                                                     YES
+ OPT| Used time [s]                                                        0.000
+ OPT|
+ OPT| Maximum step size                                             0.3770718902
+ OPT| Convergence limit for maximum step size                       0.0030000000
+ OPT| Maximum step size is converged                                          NO
+ OPT|
+ OPT| RMS step size                                                 0.1017740633
+ OPT| Convergence limit for RMS step size                           0.0015000000
+ OPT| RMS step size is converged                                              NO
+ OPT|
+ OPT| Maximum gradient                                              0.0869173919
+ OPT| Convergence limit for maximum gradient                        0.0004500000
+ OPT| Maximum gradient is converged                                           NO
+ OPT|
+ OPT| RMS gradient                                                  0.0218270662
+ OPT| Convergence limit for RMS gradient                            0.0003000000
+ OPT| RMS gradient is converged                                               NO
+ OPT| **************************************************************************
+ OPT| Estimated peak process memory after this step [MiB]                    590
+
+ --------------------------
+ OPTIMIZATION STEP:     29
+ --------------------------
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           5.59699624       1.15154135       8.16361689
+ MM_DIPOLE| Moment [Debye]         14.22614408       2.92692589      20.74984245
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.173654797623483
+
+ OPT| **************************************************************************
+ OPT| Step number                                                             29
+ OPT| Optimization method                                                  FIRE 
+ OPT| Total energy [hartree]                                       -0.1736547976
+ OPT| Effective energy change [hartree]                            -0.0691056313
+ OPT| Decrease in energy                                                     YES
+ OPT| Used time [s]                                                        0.000
+ OPT|
+ OPT| Maximum step size                                             0.3775221141
+ OPT| Convergence limit for maximum step size                       0.0030000000
+ OPT| Maximum step size is converged                                          NO
+ OPT|
+ OPT| RMS step size                                                 0.0983370576
+ OPT| Convergence limit for RMS step size                           0.0015000000
+ OPT| RMS step size is converged                                              NO
+ OPT|
+ OPT| Maximum gradient                                              0.1619571981
+ OPT| Convergence limit for maximum gradient                        0.0004500000
+ OPT| Maximum gradient is converged                                           NO
+ OPT|
+ OPT| RMS gradient                                                  0.0406045404
+ OPT| Convergence limit for RMS gradient                            0.0003000000
+ OPT| RMS gradient is converged                                               NO
+ OPT| **************************************************************************
+ OPT| Estimated peak process memory after this step [MiB]                    590
+
+ --------------------------
+ OPTIMIZATION STEP:     30
+ --------------------------
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           6.25139918       1.14220227       8.16361689
+ MM_DIPOLE| Moment [Debye]         15.88947028       2.90318831      20.74984245
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.316400549138705
+
+ OPT| **************************************************************************
+ OPT| Step number                                                             30
+ OPT| Optimization method                                                  FIRE 
+ OPT| Total energy [hartree]                                       -0.3164005491
+ OPT| Effective energy change [hartree]                            -0.1427457515
+ OPT| Decrease in energy                                                     YES
+ OPT| Used time [s]                                                        0.000
+ OPT|
+ OPT| Maximum step size                                             0.3779038012
+ OPT| Convergence limit for maximum step size                       0.0030000000
+ OPT| Maximum step size is converged                                          NO
+ OPT|
+ OPT| RMS step size                                                 0.0955698343
+ OPT| Convergence limit for RMS step size                           0.0015000000
+ OPT| RMS step size is converged                                              NO
+ OPT|
+ OPT| Maximum gradient                                              0.3813092827
+ OPT| Convergence limit for maximum gradient                        0.0004500000
+ OPT| Maximum gradient is converged                                           NO
+ OPT|
+ OPT| RMS gradient                                                  0.0978695848
+ OPT| Convergence limit for RMS gradient                            0.0003000000
+ OPT| RMS gradient is converged                                               NO
+ OPT| **************************************************************************
+ OPT| Estimated peak process memory after this step [MiB]                    590
+
+ *** MAXIMUM NUMBER OF OPTIMIZATION STEPS REACHED ***
+ ***        EXITING GEOMETRY OPTIMIZATION         ***
+
+ write_final_structure: Optimization not yet converged, writing XYZ file anyway:
+  run-FINAL-1_30.xyz
+
+ write_final_structure: Optimization not yet converged, writing CIF file anyway:
+  run-FINAL-1_30.cif
+
+ write_final_structure: Done!
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                                DBCSR STATISTICS                             -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ COUNTER                                    TOTAL       BLAS       SMM       ACC
+ flops inhomo. stacks                           0       0.0%      0.0%      0.0%
+ flops total                         0.000000E+00       0.0%      0.0%      0.0%
+ flops max/rank                      0.000000E+00       0.0%      0.0%      0.0%
+ matmuls inhomo. stacks                         0       0.0%      0.0%      0.0%
+ matmuls total                                  0       0.0%      0.0%      0.0%
+ number of processed stacks                     0       0.0%      0.0%      0.0%
+ average stack size                                     0.0       0.0       0.0
+ marketing flops                     0.000000E+00
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                      DBCSR MESSAGE PASSING PERFORMANCE                      -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ ROUTINE             CALLS      AVE VOLUME [Bytes]
+ MP_Bcast                1                     12.
+ MP_Allreduce           19                     21.
+ -------------------------------------------------------------------------------
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                             FFT TIMING REPORT                               -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ ROUTINE                          CALLS           SELF TIME          TOTAL TIME
+                                          AVERAGE   MAXIMUM   AVERAGE   MAXIMUM
+ -------------------------------------------------------------------------------
+
+ MEMORY| Estimated peak process memory [MiB]                                 590
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                         MESSAGE PASSING PERFORMANCE                         -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+
+ ROUTINE             CALLS      AVE VOLUME [Bytes]
+ MP_Group                1
+ MP_Bcast               92                    131.
+ MP_Allreduce          365                   2757.
+ -------------------------------------------------------------------------------
+
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                           R E F E R E N C E S                               -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ 
+ CP2K version 2026.2 (Development Version), the CP2K developers group (2026).
+ CP2K is freely available from https://www.cp2k.org/ .
+ 
+ M. Iannuzzi, J. Wilhelm, F. Stein, A. Bussy, H. Elgabarty, D. Golze, A. Hehn, 
+ M. Graml, S. Marek, B. Sertcan Gökmen, C. Schran, H. Forbert, R. Z. 
+ Khaliullin, A. Kozhevnikov, M. Taillefumier, R. Meli, V. V. Rybkin, M. Brehm, 
+ R. Schade, O. Schütt, J. V. Pototschnig, H. Mirhosseini, A. Knüpfer, D. Marx, 
+ M. Krack, J. Hutter, T. D. Kühne.
+ J. Phys. Chem. B 130, 1237-1310 (2026).
+ The CP2K Program Package Made Simple.
+ https://doi.org/10.1021/acs.jpcb.5c05851
+
+ T. D. Kühne, M. Iannuzzi, M. Del Ben, V. V. Rybkin, P. Seewald, F. Stein, T. 
+ Laino, R. Z. Khaliullin, O. Schütt, F. Schiffmann, D. Golze, J. Wilhelm, S. 
+ Chulkov, M. H. Bani-Hashemian, V. Weber, U. Borstnik, M. Taillefumier, A. S. 
+ Jakobovits, A. Lazzaro, H. Pabst, T. Müller, R. Schade, M. Guidon, S. 
+ Andermatt, N. Holmberg, G. K. Schenter, A. Hehn, A. Bussy, F. Belleflamme, G. 
+ Tabacchi, A. Glöß, M. Lass, I. Bethune, C. J. Mundy, C. Plessl, M. Watkins, 
+ J. VandeVondele, M. Krack, J. Hutter.
+ J. Chem. Phys. 152, 194103 (2020).
+ CP2K: An electronic structure and molecular dynamics software package - 
+ Quickstep: Efficient and accurate electronic structure calculations.
+ https://doi.org/10.1063/5.0007045
+
+ O. Schuett, P. Messmer, J. Hutter, J. VandeVondele.
+ Electronic Structure Calculations on Graphics Processing Units, 173-190 (2016).
+ GPU-Accelerated Sparse Matrix-Matrix Multiplication for Linear Scaling Density 
+ Functional Theory.
+ https://doi.org/10.1002/9781118670712.ch8
+
+ U. Borstnik, J. VandeVondele, V. Weber, J. Hutter.
+ Parallel Comput. 40, 47-58 (2014).
+ Sparse matrix multiplication: The distributed block-compressed sparse row 
+ library.
+ https://doi.org/10.1016/j.parco.2014.03.012
+
+ E. Bitzek, P. Koskinen, F. Gahler, M. Moseler, P. Gumbsch.
+ Phys. Rev. Lett. 97, 170201 (2006).
+ Structural relaxation made simple.
+ https://doi.org/10.1103/PhysRevLett.97.170201
+
+ P. P. Ewald.
+ Ann. Phys. 369, 253-287 (1921).
+ Die Berechnung optischer und elektrostatischer Gitterpotentiale.
+ https://doi.org/10.1002/andp.19213690304
+
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                                T I M I N G                                  -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ SUBROUTINE                       CALLS  ASD         SELF TIME        TOTAL TIME
+                                MAXIMUM       AVERAGE  MAXIMUM  AVERAGE  MAXIMUM
+ CP2K                                 1  1.0    0.002    0.002    0.027    0.027
+ cp_geo_opt                           1  2.0    0.000    0.000    0.022    0.022
+ geoopt_fire                          1  3.0    0.001    0.001    0.022    0.022
+ write_restart                       30  4.0    0.013    0.013    0.013    0.013
+ cp_eval_at                          31  4.0    0.001    0.001    0.006    0.006
+ fist_calc_energy_force              31  5.0    0.001    0.001    0.005    0.005
+ ewald_evaluate                      31  6.0    0.003    0.003    0.003    0.003
+ fist_create_force_env                1  2.0    0.000    0.000    0.002    0.002
+ fist_init                            1  3.0    0.000    0.000    0.002    0.002
+ write_trajectory                    60  4.0    0.002    0.002    0.002    0.002
+ topology_control                     1  4.0    0.000    0.000    0.001    0.001
+ force_nonbond                       31  6.0    0.001    0.001    0.001    0.001
+ connectivity_control                 1  5.0    0.000    0.000    0.001    0.001
+ update_input                        30  5.0    0.000    0.000    0.001    0.001
+ read_topology_psf                    1  6.0    0.001    0.001    0.001    0.001
+ update_subsys                       30  6.0    0.000    0.000    0.001    0.001
+ -------------------------------------------------------------------------------
+
+ The number of warnings for this run is : 5
+ 
+ -------------------------------------------------------------------------------
+  **** **** ******  **  PROGRAM ENDED AT                 2026-12-22 17:45:46.776
+ ***** ** ***  *** **   PROGRAM RAN ON                                    login4
+ **    ****   ******    PROGRAM RAN BY                                  user
+ ***** **    ** ** **   PROGRAM PROCESS ID                               3556019
+  **** **  *******  **  PROGRAM STOPPED IN /scratch/...

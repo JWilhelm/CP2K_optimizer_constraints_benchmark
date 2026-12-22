@@ -1,0 +1,1647 @@
+ DBCSR| CPU Multiplication driver                                           XSMM (U)
+ DBCSR| Multrec recursion limit                                              512 (U)
+ DBCSR| Multiplication stack size                                           1000 (D)
+ DBCSR| Maximum elements for images                                    UNLIMITED (U)
+ DBCSR| Multiplicative factor virtual images                                   1 (U)
+ DBCSR| Use multiplication densification                                       T (D)
+ DBCSR| Multiplication size stacks                                             3 (U)
+ DBCSR| Use memory pool for CPU allocation                                     F (U)
+ DBCSR| Number of 3D layers                                               SINGLE (U)
+ DBCSR| Use MPI memory allocation                                              F (U)
+ DBCSR| Use RMA algorithm                                                      F (U)
+ DBCSR| Use Communication thread                                               T (U)
+ DBCSR| Communication thread load                                             87 (D)
+ DBCSR| MPI: My process id                                                     0
+ DBCSR| MPI: Number of processes                                               1
+ DBCSR| OMP: Current number of threads                                         1
+ DBCSR| OMP: Max number of threads                                             1
+ DBCSR| Split modifier for TAS multiplication algorithm                  1.0E+00 (U)
+
+
+  **** **** ******  **  PROGRAM STARTED AT               2026-12-22 17:02:00.956
+ ***** ** ***  *** **   PROGRAM STARTED ON                                login3
+ **    ****   ******    PROGRAM STARTED BY                              user
+ ***** **    ** ** **   PROGRAM PROCESS ID                               2929386
+  **** **  *******  **  PROGRAM STARTED IN /scratch/...
+
+ CP2K| version string:                 CP2K version 2026.2 (Development Version)
+ CP2K| source code revision number:                                   f6f46be501
+ CP2K| cp2kflags: omp libint fftw3 libxc libxc_gpu parallel scalapack spglib ope
+ CP2K|            nblas libwignernj
+ CP2K| is freely available from                            https://www.cp2k.org/
+ CP2K| Program compiled at                                   2026-12-22 16:39:37
+ CP2K| Program compiled on                                                login3
+ CP2K| Program compiled with                                  GCC version 14.3.0
+ CP2K| Program compiled for                                               x86_64
+ CP2K| Program compiled in    /scratch/...
+ CP2K| Program executable     /scratch/...
+ CP2K| Data directory path    /scratch/...
+ CP2K| Input file name                                                   run.inp
+
+ GLOBAL| Force Environment number                                              1
+ GLOBAL| Basis set file name                                           BASIS_SET
+ GLOBAL| Potential file name                                           POTENTIAL
+ GLOBAL| MM Potential file name                                     MM_POTENTIAL
+ GLOBAL| Coordinate file name                                      __STD_INPUT__
+ GLOBAL| Method name                                                        CP2K
+ GLOBAL| Project name                                                        run
+ GLOBAL| Run type                                                       CELL_OPT
+ GLOBAL| FFT library                                                     DEFAULT
+ GLOBAL| Diagonalization library                                       ScaLAPACK
+ GLOBAL| Cholesky decomposition library                                ScaLAPACK
+ GLOBAL| DGEMM library                                                      BLAS
+ GLOBAL| Direct generalized diagonalization                            automatic
+ GLOBAL| Orthonormality check for eigenvectors                          DISABLED
+ GLOBAL| Matrix multiplication library                                 ScaLAPACK
+ GLOBAL| All-to-all communication in single precision                          F
+ GLOBAL| Grid backend                                                       AUTO
+ GLOBAL| Global print level                                               MEDIUM
+ GLOBAL| MPI I/O enabled                                                       T
+ GLOBAL| Total number of message passing processes                             1
+ GLOBAL| Number of distributed systems (nodes)                                 1
+ GLOBAL| Number of threads for this process                                    1
+ GLOBAL| This output is from process                                           0
+ GLOBAL| OpenMP stack size per thread (OMP_STACKSIZE)                    default
+ GLOBAL| CPU model name                          AMD EPYC 9655 96-Core Processor
+
+ MEMORY| system memory details [Kb]
+ MEMORY|                        rank 0           min           max       average
+ MEMORY| MemTotal            526935252     526935252     526935252     526935252
+ MEMORY| MemFree             266012740     266012740     266012740     266012740
+ MEMORY| Buffers                   176           176           176           176
+ MEMORY| Cached              122968832     122968832     122968832     122968832
+ MEMORY| Slab                 33288352      33288352      33288352      33288352
+ MEMORY| SReclaimable         28673084      28673084      28673084      28673084
+ MEMORY| MemLikelyFree       407320224     407320224     407320224     407320224
+
+ GLOBAL| FFT backend in use                                                 FFTW
+ GLOBAL| FFTW guru interface                                                   T
+
+ *** Fundamental physical constants (SI units) ***
+
+ *** Literature: B. J. Mohr and B. N. Taylor,
+ ***             CODATA recommended values of the fundamental physical
+ ***             constants: 2006, Web Version 5.1
+ ***             http://physics.nist.gov/constants
+
+ Speed of light in vacuum (c) [m/s]                         2.99792458000000E+08
+ Magnetic constant or permeability of vacuum [N/A**2]       1.25663706143592E-06
+ Electric constant or permittivity of vacuum [F/m]          8.85418781762039E-12
+ Planck constant (h) [J*s]                                  6.62606896000000E-34
+ Planck constant (h-bar) [J*s]                              1.05457162825177E-34
+ Elementary charge [C]                                      1.60217648700000E-19
+ Electron mass [kg]                                         9.10938215000000E-31
+ Electron g factor [ ]                                     -2.00231930436220E+00
+ Proton mass [kg]                                           1.67262163700000E-27
+ Fine-structure constant                                    7.29735253760000E-03
+ Rydberg constant [1/m]                                     1.09737315685270E+07
+ Avogadro constant [1/mol]                                  6.02214179000000E+23
+ Boltzmann constant [J/K]                                   1.38065040000000E-23
+ Atomic mass unit (u) [kg]                                  1.66053878200000E-27
+ Bohr radius [m]                                            5.29177208590000E-11
+
+ *** Conversion factors ***
+
+ [u] -> [a.u.]                                              1.82288848426455E+03
+ [c] -> [a.u.]                                              1.37035999679000E+02
+ [Angstrom] -> [Bohr] = [a.u.]                              1.88972613288564E+00
+ [a.u.] = [Bohr] -> [Angstrom]                              5.29177208590000E-01
+ [a.u.] -> [s]                                              2.41888432650478E-17
+ [a.u.] -> [fs]                                             2.41888432650478E-02
+ [a.u.] -> [J]                                              4.35974393937059E-18
+ [a.u.] -> [N]                                              8.23872205491840E-08
+ [a.u.] -> [K]                                              3.15774647902944E+05
+ [a.u.] -> [kJ/mol]                                         2.62549961709828E+03
+ [a.u.] -> [kcal/mol]                                       6.27509468713739E+02
+ [a.u.] -> [Pa]                                             2.94210107994716E+13
+ [a.u.] -> [bar]                                            2.94210107994716E+08
+ [a.u.] -> [atm]                                            2.90362800883016E+08
+ [a.u.] -> [m/s]                                            2.18769125413964E+06
+ [a.u.] -> [Angstrom/fs]                                    2.18769125413964E+01
+ [a.u.] -> [eV]                                             2.72113838565563E+01
+ [a.u.] -> [Hz]                                             6.57968392072181E+15
+ [a.u.] -> [1/cm] (wave numbers)                            2.19474631370540E+05
+ [a.u./Bohr**2] -> [1/cm]                                   5.14048714338585E+03
+ 
+
+
+                      ************* ******** ***********   
+                     ************* **********************  
+                     ****     **** ****      ***********   
+                     ******** ****  *******     ****       
+                     *******  ****   *******   ****        
+                     ****     ****       ****  ****        
+                     ****     **** **********  ****        
+                      ****     **** ********    ****       
+                     FRONTIERS IN SIMULATION TECHNOLOGY    
+                                                           
+                        C.J. Mundy, S. Balasubramanian,    
+                     Ken Bagchi, J. Hutter, Ari Seitsonen  
+                      IFW Kuo, T. Laino, J. VandeVondele   
+                                 Version 1.0               
+
+                                                           
+
+
+ EWALD| Summation is done by:                                              EWALD
+ EWALD| Alpha parameter [       ANGSTROM^-1]                              0.4400
+ EWALD| Real Space Cutoff [          ANGSTROM]                            7.6680
+ EWALD| G-space max. Miller index                         25        25        25
+          ----------------------------------------------------------------------
+ COLVARS| COLVAR INPUT INDEX:        1
+ COLVARS| BOND          >>> ATOMS:                                     1       4
+          ----------------------------------------------------------------------
+
+ CELL| Volume [angstrom^3]:                                           972.000000
+ CELL| Vector a [angstrom]:      12.000     0.000     0.000   |a| =    12.000000
+ CELL| Vector b [angstrom]:       0.000     9.000     0.000   |b| =     9.000000
+ CELL| Vector c [angstrom]:       0.000     0.000     9.000   |c| =     9.000000
+ CELL| Angle (b,c), alpha [degree]:                                    90.000000
+ CELL| Angle (a,c), beta  [degree]:                                    90.000000
+ CELL| Angle (a,b), gamma [degree]:                                    90.000000
+ CELL| Numerically orthorhombic:                                             YES
+ CELL| Periodicity                                                           XYZ
+
+ CELL_REF| Volume [angstrom^3]:                                       972.000000
+ CELL_REF| Vector a [angstrom    12.000     0.000     0.000   |a| =    12.000000
+ CELL_REF| Vector b [angstrom     0.000     9.000     0.000   |b| =     9.000000
+ CELL_REF| Vector c [angstrom     0.000     0.000     9.000   |c| =     9.000000
+ CELL_REF| Angle (b,c), alpha [degree]:                                90.000000
+ CELL_REF| Angle (a,c), beta  [degree]:                                90.000000
+ CELL_REF| Angle (a,b), gamma [degree]:                                90.000000
+ CELL_REF| Numerically orthorhombic:                                         YES
+ CELL_REF| Periodicity                                                       XYZ
+
+ GENERATE|  Preliminary Number of Bonds generated:                             4
+ GENERATE| Molecules names have been generated. Now reordering particle set in order to have 
+ GENERATE| atoms belonging to the same molecule in a sequential order.
+ GENERATE|  Achieved consistency in connectivity generation.
+ GENERATE|  Number of Bonds generated:                                         4
+ REORDER |  
+ REORDER |  Reordering Molecules. The Reordering of molecules will override all
+ REORDER |  information regarding molecule names and residue names.
+ REORDER |  New ones will be provided on the basis of the connectivity!
+ REORDER |  Number of unique molecules found:      1.
+ REORDER |  
+
+ GENERATE|  Preliminary Number of Bonds generated:                             4
+ GENERATE|  Achieved consistency in connectivity generation.
+ GENERATE|  Number of Bonds generated:                                         4
+ GENERATE|  Preliminary Number of Bends generated:                             2
+ GENERATE|  Number of Bends generated:                                         2
+ GENERATE|  Number of UB generated:                                            2
+ GENERATE|  Preliminary Number of Torsions generated:                          0
+
+ FORCEFIELD| WARNING: A non Critical ForceField parameter is missing! CP2K GOES!
+ FORCEFIELD| Non critical parameters are:Urey-Bradley,Torsions,Impropers, Opbends and 1-4
+ FORCEFIELD| All missing parameters will not contribute to the potential energy!
+ FORCEFIELD| Activate the print key FF_INFO to have a list of missing parameters
+
+
+ FORCEFIELD| Total charge of the classical system:                  0.0000000000
+
+ FORCEFIELD| WARNING: A non Critical ForceField parameter is missing! CP2K GOES!
+ FORCEFIELD| Non critical parameters are:Urey-Bradley,Torsions,Impropers, Opbends and 1-4
+ FORCEFIELD| All missing parameters will not contribute to the potential energy!
+ FORCEFIELD| Activate the print key FF_INFO to have a list of missing parameters
+
+
+ SPLINE_INFO| Generating 3 splines for NONBONDED14 interactions 
+              Due to 2 different atomic kinds
+  ...1  ...2  ...3
+ SPLINE_INFO| Number of unique splines computed:            1
+
+ SPLINE_INFO| Generating 3 splines for NONBONDED interactions 
+              Due to 2 different atomic kinds
+  ...1  ...2  ...3
+ SPLINE_INFO| Number of unique splines computed:            3
+
+
+ MOLECULE KIND INFORMATION
+
+     1. Molecule kind: MOL1                      Number of atoms:              3
+                     Atom         Atomic kind name
+                        1                        O
+                        2                        H
+                        3                        H
+
+        The name was automatically generated: T
+        Number of molecules:      2
+        Molecule list:                1         2
+        Number of bends:            1
+
+
+ MOLECULE KIND SET INFORMATION               Total Number of bonds:            0
+                                             Total Number of bends:            2
+                                             Total Number of Urey-Bradley:     0
+                                             Total Number of torsions:         0
+                                             Total Number of improper:         0
+                                              Total Number of opbends:         0
+
+
+ MODULE FIST: ATOMIC COORDINATES IN ANGSTROM
+
+   Atom Kind Name            X             Y             Z       q(eff)     Mass
+      1    1 O            4.000000      4.500000      4.500000  -0.8476  15.9994
+      2    2 H            5.000000      4.500000      4.500000   0.4238   1.0079
+      3    2 H            3.749282      5.468060      4.500000   0.4238   1.0079
+      4    1 O            7.300000      4.500000      4.500000  -0.8476  15.9994
+      5    2 H            7.912079      4.500000      5.290796   0.4238   1.0079
+      6    2 H            7.912079      4.500000      3.709204   0.4238   1.0079
+
+
+ PW_GRID| Information for grid number                                          1
+ PW_GRID| Cutoff [a.u.]                                                      5.5
+ PW_GRID| spherical cutoff:                                                  YES
+ PW_GRID| Grid points within cutoff                                         2004
+ PW_GRID|   Bounds   1            -12      12                Points:          25
+ PW_GRID|   Bounds   2            -12      12                Points:          25
+ PW_GRID|   Bounds   3            -12      12                Points:          25
+ PW_GRID| Volume element (a.u.^3)  0.4198         Volume (a.u.^3)      6559.3812
+ PW_GRID| Grid span                                                    HALFSPACE
+
+ CELL_OPT| Pressure tolerance [bar]:                                       100.0
+ CELL_OPT| Keep volume of cell:                                               NO
+ CELL_OPT| Keep angles between the cell vectors:                              NO
+ CELL_OPT| Keep cell symmetry:                                                NO
+ CELL_OPT| Constraint:                                                      NONE
+
+ *******************************************************************************
+ ***                     STARTING   CELL   OPTIMIZATION                      ***
+ ***                           CONJUGATE GRADIENTS                           ***
+ *******************************************************************************
+
+ CELL| Volume [angstrom^3]:                                           972.000000
+ CELL| Vector a [angstrom]:      12.000     0.000     0.000   |a| =    12.000000
+ CELL| Vector b [angstrom]:       0.000     9.000     0.000   |b| =     9.000000
+ CELL| Vector c [angstrom]:       0.000     0.000     9.000   |c| =     9.000000
+ CELL| Angle (b,c), alpha [degree]:                                    90.000000
+ CELL| Angle (a,c), beta  [degree]:                                    90.000000
+ CELL| Angle (a,b), gamma [degree]:                                    90.000000
+ CELL| Numerically orthorhombic:                                             YES
+ CELL| Periodicity                                                           XYZ
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.58046135      -6.43250699      -7.20779342
+ MM_DIPOLE| Moment [Debye]          4.01713169     -16.34980039     -18.32038173
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.008563239219855
+
+ OPT| **************************************************************************
+ OPT| Step number                                                              0
+ OPT| Optimization method                                                     SD
+ OPT| Total energy [hartree]                                       -0.0085632392
+ OPT| Internal pressure [bar]                                     -97.1529533053
+ OPT| Used time [s]                                                        0.000
+ OPT| **************************************************************************
+ OPT| Estimated peak process memory [MiB]                                    589
+
+ --------------------------
+ OPTIMIZATION STEP:      1
+ --------------------------
+
+ CELL| Volume [angstrom^3]:                                           972.000000
+ CELL| Vector a [angstrom]:      12.000     0.000     0.000   |a| =    12.000000
+ CELL| Vector b [angstrom]:       0.000     9.000     0.000   |b| =     9.000000
+ CELL| Vector c [angstrom]:       0.000     0.000     9.000   |c| =     9.000000
+ CELL| Angle (b,c), alpha [degree]:                                    90.000000
+ CELL| Angle (a,c), beta  [degree]:                                    90.000000
+ CELL| Angle (a,b), gamma [degree]:                                    90.000000
+ CELL| Numerically orthorhombic:                                             YES
+ CELL| Periodicity                                                           XYZ
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.58046135      -6.43250699      -7.20779342
+ MM_DIPOLE| Moment [Debye]          4.01713169     -16.34980039     -18.32038173
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.008563239219855
+
+ CELL| Volume [angstrom^3]:                                           971.885241
+ CELL| Vector a [angstrom]:      11.998     0.000     0.000   |a| =    11.997890
+ CELL| Vector b [angstrom]:       0.002     9.000     0.000   |b| =     8.999535
+ CELL| Vector c [angstrom]:       0.000    -0.000     9.001   |c| =     9.000986
+ CELL| Angle (b,c), alpha [degree]:                                    90.000000
+ CELL| Angle (a,c), beta  [degree]:                                    90.000000
+ CELL| Angle (a,b), gamma [degree]:                                    89.990095
+ CELL| Numerically orthorhombic:                                              NO
+ CELL| Periodicity                                                           XYZ
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.79256180       0.76172281      -7.20858268
+ MM_DIPOLE| Moment [Debye]          4.55623721       1.93610608     -18.32238784
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.010099649806329
+
+ CELL| Volume [angstrom^3]:                                           971.699493
+ CELL| Vector a [angstrom]:      11.994     0.000     0.000   |a| =    11.994475
+ CELL| Vector b [angstrom]:       0.004     8.999     0.000   |b| =     8.998783
+ CELL| Vector c [angstrom]:       0.000    -0.000     9.003   |c| =     9.002580
+ CELL| Angle (b,c), alpha [degree]:                                    90.000000
+ CELL| Angle (a,c), beta  [degree]:                                    90.000000
+ CELL| Angle (a,b), gamma [degree]:                                    89.974066
+ CELL| Numerically orthorhombic:                                              NO
+ CELL| Periodicity                                                           XYZ
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           2.13557951       0.73977939      -7.20985973
+ MM_DIPOLE| Moment [Debye]          5.42810116       1.88033147     -18.32563378
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.009956974469428
+
+ *******************************************************************************
+ ***                 MNBRACK - NUMBER OF ENERGY EVALUATIONS :       3        ***
+ *******************************************************************************
+
+ CELL| Volume [angstrom^3]:                                           971.885241
+ CELL| Vector a [angstrom]:      11.998     0.000     0.000   |a| =    11.997890
+ CELL| Vector b [angstrom]:       0.002     9.000     0.000   |b| =     8.999535
+ CELL| Vector c [angstrom]:       0.000    -0.000     9.001   |c| =     9.000986
+ CELL| Angle (b,c), alpha [degree]:                                    90.000000
+ CELL| Angle (a,c), beta  [degree]:                                    90.000000
+ CELL| Angle (a,b), gamma [degree]:                                    89.990095
+ CELL| Numerically orthorhombic:                                              NO
+ CELL| Periodicity                                                           XYZ
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.79256180       0.76172281      -7.20858268
+ MM_DIPOLE| Moment [Debye]          4.55623721       1.93610608     -18.32238784
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.010099649806329
+
+ CELL| Volume [angstrom^3]:                                           971.792377
+ CELL| Vector a [angstrom]:      11.996     0.000     0.000   |a| =    11.996183
+ CELL| Vector b [angstrom]:       0.003     8.999     0.000   |b| =     8.999159
+ CELL| Vector c [angstrom]:       0.000    -0.000     9.002   |c| =     9.001783
+ CELL| Angle (b,c), alpha [degree]:                                    90.000000
+ CELL| Angle (a,c), beta  [degree]:                                    90.000000
+ CELL| Angle (a,b), gamma [degree]:                                    89.982081
+ CELL| Numerically orthorhombic:                                              NO
+ CELL| Periodicity                                                           XYZ
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.96409662       0.75075064      -7.20922120
+ MM_DIPOLE| Moment [Debye]          4.99223517       1.90821761     -18.32401081
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.010381222771533
+
+ CELL| Volume [angstrom^3]:                                           971.803652
+ CELL| Vector a [angstrom]:      11.996     0.000     0.000   |a| =    11.996390
+ CELL| Vector b [angstrom]:       0.003     8.999     0.000   |b| =     8.999204
+ CELL| Vector c [angstrom]:       0.000    -0.000     9.002   |c| =     9.001686
+ CELL| Angle (b,c), alpha [degree]:                                    90.000000
+ CELL| Angle (a,c), beta  [degree]:                                    90.000000
+ CELL| Angle (a,b), gamma [degree]:                                    89.983054
+ CELL| Numerically orthorhombic:                                              NO
+ CELL| Periodicity                                                           XYZ
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.94327494       0.75208262      -7.20914369
+ MM_DIPOLE| Moment [Debye]          4.93931174       1.91160317     -18.32381378
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.010387409530792
+
+ CELL| Volume [angstrom^3]:                                           971.805616
+ CELL| Vector a [angstrom]:      11.996     0.000     0.000   |a| =    11.996426
+ CELL| Vector b [angstrom]:       0.003     8.999     0.000   |b| =     8.999212
+ CELL| Vector c [angstrom]:       0.000    -0.000     9.002   |c| =     9.001669
+ CELL| Angle (b,c), alpha [degree]:                                    90.000000
+ CELL| Angle (a,c), beta  [degree]:                                    90.000000
+ CELL| Angle (a,b), gamma [degree]:                                    89.983223
+ CELL| Numerically orthorhombic:                                              NO
+ CELL| Periodicity                                                           XYZ
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.93964794       0.75231464      -7.20913018
+ MM_DIPOLE| Moment [Debye]          4.93009283       1.91219290     -18.32377946
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.010387406505554
+
+ *******************************************************************************
+ ***                 BRENT   - NUMBER OF ENERGY EVALUATIONS :       4        ***
+ *******************************************************************************
+
+ CELL| Volume [angstrom^3]:                                           971.803652
+ CELL| Vector a [angstrom]:      11.996     0.000     0.000   |a| =    11.996390
+ CELL| Vector b [angstrom]:       0.003     8.999     0.000   |b| =     8.999204
+ CELL| Vector c [angstrom]:       0.000    -0.000     9.002   |c| =     9.001686
+ CELL| Angle (b,c), alpha [degree]:                                    90.000000
+ CELL| Angle (a,c), beta  [degree]:                                    90.000000
+ CELL| Angle (a,b), gamma [degree]:                                    89.983054
+ CELL| Numerically orthorhombic:                                              NO
+ CELL| Periodicity                                                           XYZ
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.94327494       0.75208262      -7.20914369
+ MM_DIPOLE| Moment [Debye]          4.93931174       1.91160317     -18.32381378
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.010387409530792
+
+ OPT| **************************************************************************
+ OPT| Step number                                                              1
+ OPT| Optimization method                                                     SD
+ OPT| Total energy [hartree]                                       -0.0103874095
+ OPT| Internal pressure [bar]                                    -161.0086580978
+ OPT| Effective energy change [hartree]                            -0.0018241703
+ OPT| Decrease in energy                                                     YES
+ OPT| Used time [s]                                                        0.002
+ OPT|
+ OPT| Maximum step size                                             0.1660695156
+ OPT| Convergence limit for maximum step size                       0.0030000000
+ OPT| Maximum step size is converged                                          NO
+ OPT|
+ OPT| RMS step size                                                 0.0558745507
+ OPT| Convergence limit for RMS step size                           0.0015000000
+ OPT| RMS step size is converged                                              NO
+ OPT|
+ OPT| Maximum gradient                                              0.0113965896
+ OPT| Convergence limit for maximum gradient                        0.0004500000
+ OPT| Maximum gradient is converged                                           NO
+ OPT|
+ OPT| RMS gradient                                                  0.0050870229
+ OPT| Convergence limit for RMS gradient                            0.0003000000
+ OPT| RMS gradient is converged                                               NO
+ OPT|
+ OPT| Pressure deviation [bar]                                   -162.0086580978
+ OPT| Pressure tolerance [bar]                                    100.0000000000
+ OPT| Pressure is converged                                                   NO
+ OPT| **************************************************************************
+ OPT| Estimated peak process memory after this step [MiB]                    589
+
+ --------------------------
+ OPTIMIZATION STEP:      2
+ --------------------------
+
+ CELL| Volume [angstrom^3]:                                           971.803652
+ CELL| Vector a [angstrom]:      11.996     0.000     0.000   |a| =    11.996390
+ CELL| Vector b [angstrom]:       0.003     8.999     0.000   |b| =     8.999204
+ CELL| Vector c [angstrom]:       0.000    -0.000     9.002   |c| =     9.001686
+ CELL| Angle (b,c), alpha [degree]:                                    90.000000
+ CELL| Angle (a,c), beta  [degree]:                                    90.000000
+ CELL| Angle (a,b), gamma [degree]:                                    89.983054
+ CELL| Numerically orthorhombic:                                              NO
+ CELL| Periodicity                                                           XYZ
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.94327494       0.75208262      -7.20914369
+ MM_DIPOLE| Moment [Debye]          4.93931174       1.91160317     -18.32381378
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.010387409530792
+
+ CELL| Volume [angstrom^3]:                                           971.728428
+ CELL| Vector a [angstrom]:      11.990     0.000     0.000   |a| =    11.990375
+ CELL| Vector b [angstrom]:       0.003     8.998     0.000   |b| =     8.998074
+ CELL| Vector c [angstrom]:       0.000    -0.000     9.007   |c| =     9.006636
+ CELL| Angle (b,c), alpha [degree]:                                    90.000000
+ CELL| Angle (a,c), beta  [degree]:                                    90.000000
+ CELL| Angle (a,b), gamma [degree]:                                    89.981584
+ CELL| Numerically orthorhombic:                                              NO
+ CELL| Periodicity                                                           XYZ
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           2.14931198       5.29352836      -7.21310818
+ MM_DIPOLE| Moment [Debye]          5.46300561      13.45480574     -18.33389050
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.013260693069512
+
+ CELL| Volume [angstrom^3]:                                           971.605553
+ CELL| Vector a [angstrom]:      11.981     0.000     0.000   |a| =    11.980643
+ CELL| Vector b [angstrom]:       0.003     8.996     0.000   |b| =     8.996244
+ CELL| Vector c [angstrom]:       0.000    -0.000     9.015   |c| =     9.014646
+ CELL| Angle (b,c), alpha [degree]:                                    90.000000
+ CELL| Angle (a,c), beta  [degree]:                                    90.000000
+ CELL| Angle (a,b), gamma [degree]:                                    89.979205
+ CELL| Numerically orthorhombic:                                              NO
+ CELL| Periodicity                                                           XYZ
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           2.48003343       5.17384735      -7.21952286
+ MM_DIPOLE| Moment [Debye]          6.30361561      13.15060699     -18.35019499
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.018708684924450
+
+ CELL| Volume [angstrom^3]:                                           971.403704
+ CELL| Vector a [angstrom]:      11.965     0.000     0.000   |a| =    11.964896
+ CELL| Vector b [angstrom]:       0.004     8.993     0.000   |b| =     8.993284
+ CELL| Vector c [angstrom]:       0.000    -0.000     9.028   |c| =     9.027606
+ CELL| Angle (b,c), alpha [degree]:                                    90.000000
+ CELL| Angle (a,c), beta  [degree]:                                    90.000000
+ CELL| Angle (a,b), gamma [degree]:                                    89.975354
+ CELL| Numerically orthorhombic:                                              NO
+ CELL| Periodicity                                                           XYZ
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           3.01398771       4.98030160      -7.22990202
+ MM_DIPOLE| Moment [Debye]          7.66079190      12.65866280     -18.37657620
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.027714484965939
+
+ CELL| Volume [angstrom^3]:                                           971.069169
+ CELL| Vector a [angstrom]:      11.939     0.000     0.000   |a| =    11.939416
+ CELL| Vector b [angstrom]:       0.005     8.988     0.000   |b| =     8.988494
+ CELL| Vector c [angstrom]:       0.000    -0.000     9.049   |c| =     9.048575
+ CELL| Angle (b,c), alpha [degree]:                                    90.000000
+ CELL| Angle (a,c), beta  [degree]:                                    90.000000
+ CELL| Angle (a,b), gamma [degree]:                                    89.969118
+ CELL| Numerically orthorhombic:                                              NO
+ CELL| Periodicity                                                           XYZ
+
+********************************************************************************
+* Value of r in Input =   1.834257 not in the spline range. Using =   1.917866 *
+********************************************************************************
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           3.87489582       4.66740552      -7.24669587
+ MM_DIPOLE| Moment [Debye]          9.84900184      11.86336038     -18.41926190
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]            0.351357388304961
+
+ *******************************************************************************
+ ***                 MNBRACK - NUMBER OF ENERGY EVALUATIONS :       5        ***
+ *******************************************************************************
+
+ CELL| Volume [angstrom^3]:                                           971.403704
+ CELL| Vector a [angstrom]:      11.965     0.000     0.000   |a| =    11.964896
+ CELL| Vector b [angstrom]:       0.004     8.993     0.000   |b| =     8.993284
+ CELL| Vector c [angstrom]:       0.000    -0.000     9.028   |c| =     9.027606
+ CELL| Angle (b,c), alpha [degree]:                                    90.000000
+ CELL| Angle (a,c), beta  [degree]:                                    90.000000
+ CELL| Angle (a,b), gamma [degree]:                                    89.975354
+ CELL| Numerically orthorhombic:                                              NO
+ CELL| Periodicity                                                           XYZ
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           3.01398771       4.98030160      -7.22990202
+ MM_DIPOLE| Moment [Debye]          7.66079190      12.65866280     -18.37657620
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.027714484965939
+
+ CELL| Volume [angstrom^3]:                                           971.237662
+ CELL| Vector a [angstrom]:      11.952     0.000     0.000   |a| =    11.952156
+ CELL| Vector b [angstrom]:       0.004     8.991     0.000   |b| =     8.990889
+ CELL| Vector c [angstrom]:       0.000    -0.000     9.038   |c| =     9.038091
+ CELL| Angle (b,c), alpha [degree]:                                    90.000000
+ CELL| Angle (a,c), beta  [degree]:                                    90.000000
+ CELL| Angle (a,b), gamma [degree]:                                    89.972237
+ CELL| Numerically orthorhombic:                                              NO
+ CELL| Periodicity                                                           XYZ
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           3.44491272       4.82381222      -7.23829895
+ MM_DIPOLE| Moment [Debye]          8.75609391      12.26090653     -18.39791905
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.001632099985090
+
+ CELL| Volume [angstrom^3]:                                           971.398061
+ CELL| Vector a [angstrom]:      11.964     0.000     0.000   |a| =    11.964460
+ CELL| Vector b [angstrom]:       0.004     8.993     0.000   |b| =     8.993202
+ CELL| Vector c [angstrom]:       0.000    -0.000     9.028   |c| =     9.027965
+ CELL| Angle (b,c), alpha [degree]:                                    90.000000
+ CELL| Angle (a,c), beta  [degree]:                                    90.000000
+ CELL| Angle (a,b), gamma [degree]:                                    89.975248
+ CELL| Numerically orthorhombic:                                              NO
+ CELL| Periodicity                                                           XYZ
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           3.02875440       4.97494340      -7.23018946
+ MM_DIPOLE| Moment [Debye]          7.69832507      12.64504362     -18.37730680
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.027824119670091
+
+ CELL| Volume [angstrom^3]:                                           971.393552
+ CELL| Vector a [angstrom]:      11.964     0.000     0.000   |a| =    11.964111
+ CELL| Vector b [angstrom]:       0.004     8.993     0.000   |b| =     8.993136
+ CELL| Vector c [angstrom]:       0.000    -0.000     9.028   |c| =     9.028251
+ CELL| Angle (b,c), alpha [degree]:                                    90.000000
+ CELL| Angle (a,c), beta  [degree]:                                    90.000000
+ CELL| Angle (a,b), gamma [degree]:                                    89.975163
+ CELL| Numerically orthorhombic:                                              NO
+ CELL| Periodicity                                                           XYZ
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           3.04054613       4.97066447      -7.23041901
+ MM_DIPOLE| Moment [Debye]          7.72829665      12.63416766     -18.37789024
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.027895592614464
+
+ CELL| Volume [angstrom^3]:                                           971.315877
+ CELL| Vector a [angstrom]:      11.958     0.000     0.000   |a| =    11.958134
+ CELL| Vector b [angstrom]:       0.004     8.992     0.000   |b| =     8.992012
+ CELL| Vector c [angstrom]:       0.000    -0.000     9.033   |c| =     9.033171
+ CELL| Angle (b,c), alpha [degree]:                                    90.000000
+ CELL| Angle (a,c), beta  [degree]:                                    90.000000
+ CELL| Angle (a,b), gamma [degree]:                                    89.973700
+ CELL| Numerically orthorhombic:                                              NO
+ CELL| Periodicity                                                           XYZ
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           3.24283311       4.89722924      -7.23435898
+ MM_DIPOLE| Moment [Debye]          8.24245883      12.44751396     -18.38790465
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.025141678919114
+
+ CELL| Volume [angstrom^3]:                                           971.374324
+ CELL| Vector a [angstrom]:      11.963     0.000     0.000   |a| =    11.962628
+ CELL| Vector b [angstrom]:       0.004     8.993     0.000   |b| =     8.992857
+ CELL| Vector c [angstrom]:       0.000    -0.000     9.029   |c| =     9.029472
+ CELL| Angle (b,c), alpha [degree]:                                    90.000000
+ CELL| Angle (a,c), beta  [degree]:                                    90.000000
+ CELL| Angle (a,b), gamma [degree]:                                    89.974800
+ CELL| Numerically orthorhombic:                                              NO
+ CELL| Periodicity                                                           XYZ
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           3.09077155       4.95243671      -7.23139688
+ MM_DIPOLE| Moment [Debye]          7.85595694      12.58783733     -18.38037574
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.028007607800618
+
+ CELL| Volume [angstrom^3]:                                           971.378702
+ CELL| Vector a [angstrom]:      11.963     0.000     0.000   |a| =    11.962965
+ CELL| Vector b [angstrom]:       0.004     8.993     0.000   |b| =     8.992921
+ CELL| Vector c [angstrom]:       0.000    -0.000     9.029   |c| =     9.029195
+ CELL| Angle (b,c), alpha [degree]:                                    90.000000
+ CELL| Angle (a,c), beta  [degree]:                                    90.000000
+ CELL| Angle (a,b), gamma [degree]:                                    89.974882
+ CELL| Numerically orthorhombic:                                              NO
+ CELL| Periodicity                                                           XYZ
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           3.07934297       4.95658466      -7.23117434
+ MM_DIPOLE| Moment [Debye]          7.82690839      12.59838038     -18.37981012
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.028012846156321
+
+ CELL| Volume [angstrom^3]:                                           971.383035
+ CELL| Vector a [angstrom]:      11.963     0.000     0.000   |a| =    11.963300
+ CELL| Vector b [angstrom]:       0.004     8.993     0.000   |b| =     8.992984
+ CELL| Vector c [angstrom]:       0.000    -0.000     9.029   |c| =     9.028919
+ CELL| Angle (b,c), alpha [degree]:                                    90.000000
+ CELL| Angle (a,c), beta  [degree]:                                    90.000000
+ CELL| Angle (a,b), gamma [degree]:                                    89.974964
+ CELL| Numerically orthorhombic:                                              NO
+ CELL| Periodicity                                                           XYZ
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           3.06802803       4.96069120      -7.23095404
+ MM_DIPOLE| Moment [Debye]          7.79814868      12.60881815     -18.37925016
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.027999093249059
+
+ *******************************************************************************
+ ***                 BRENT   - NUMBER OF ENERGY EVALUATIONS :       8        ***
+ *******************************************************************************
+
+ CELL| Volume [angstrom^3]:                                           971.378702
+ CELL| Vector a [angstrom]:      11.963     0.000     0.000   |a| =    11.962965
+ CELL| Vector b [angstrom]:       0.004     8.993     0.000   |b| =     8.992921
+ CELL| Vector c [angstrom]:       0.000    -0.000     9.029   |c| =     9.029195
+ CELL| Angle (b,c), alpha [degree]:                                    90.000000
+ CELL| Angle (a,c), beta  [degree]:                                    90.000000
+ CELL| Angle (a,b), gamma [degree]:                                    89.974882
+ CELL| Numerically orthorhombic:                                              NO
+ CELL| Periodicity                                                           XYZ
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           3.07934297       4.95658466      -7.23117434
+ MM_DIPOLE| Moment [Debye]          7.82690839      12.59838038     -18.37981012
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.028012846156321
+
+ OPT| **************************************************************************
+ OPT| Step number                                                              2
+ OPT| Optimization method                                                     CG
+ OPT| Total energy [hartree]                                       -0.0280128462
+ OPT| Internal pressure [bar]                                     422.0501045939
+ OPT| Effective energy change [hartree]                            -0.0176254366
+ OPT| Decrease in energy                                                     YES
+ OPT| Used time [s]                                                        0.004
+ OPT|
+ OPT| Maximum step size                                             0.9179868861
+ OPT| Convergence limit for maximum step size                       0.0030000000
+ OPT| Maximum step size is converged                                          NO
+ OPT|
+ OPT| RMS step size                                                 0.2483957779
+ OPT| Convergence limit for RMS step size                           0.0015000000
+ OPT| RMS step size is converged                                              NO
+ OPT|
+ OPT| Maximum gradient                                              0.0273667989
+ OPT| Convergence limit for maximum gradient                        0.0004500000
+ OPT| Maximum gradient is converged                                           NO
+ OPT|
+ OPT| RMS gradient                                                  0.0096379587
+ OPT| Convergence limit for RMS gradient                            0.0003000000
+ OPT| RMS gradient is converged                                               NO
+ OPT|
+ OPT| Pressure deviation [bar]                                    421.0501045939
+ OPT| Pressure tolerance [bar]                                    100.0000000000
+ OPT| Pressure is converged                                                   NO
+ OPT| **************************************************************************
+ OPT| Estimated peak process memory after this step [MiB]                    589
+
+ --------------------------
+ OPTIMIZATION STEP:      3
+ --------------------------
+
+ CELL| Volume [angstrom^3]:                                           971.378702
+ CELL| Vector a [angstrom]:      11.963     0.000     0.000   |a| =    11.962965
+ CELL| Vector b [angstrom]:       0.004     8.993     0.000   |b| =     8.992921
+ CELL| Vector c [angstrom]:       0.000    -0.000     9.029   |c| =     9.029195
+ CELL| Angle (b,c), alpha [degree]:                                    90.000000
+ CELL| Angle (a,c), beta  [degree]:                                    90.000000
+ CELL| Angle (a,b), gamma [degree]:                                    89.974882
+ CELL| Numerically orthorhombic:                                              NO
+ CELL| Periodicity                                                           XYZ
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           3.07934297       4.95658466      -7.23117434
+ MM_DIPOLE| Moment [Debye]          7.82690839      12.59838038     -18.37981012
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.028012846156321
+
+ CELL| Volume [angstrom^3]:                                           974.339502
+ CELL| Vector a [angstrom]:      11.946     0.000     0.000   |a| =    11.946310
+ CELL| Vector b [angstrom]:      -0.023     8.999     0.000   |b| =     8.999125
+ CELL| Vector c [angstrom]:       0.000     0.000     9.063   |c| =     9.063119
+ CELL| Angle (b,c), alpha [degree]:                                    90.000000
+ CELL| Angle (a,c), beta  [degree]:                                    90.000000
+ CELL| Angle (a,b), gamma [degree]:                                    90.148511
+ CELL| Numerically orthorhombic:                                              NO
+ CELL| Periodicity                                                           XYZ
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           2.16534021       4.81033898      -7.25834310
+ MM_DIPOLE| Moment [Debye]          5.50374531      12.22666095     -18.44886619
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.007609869097367
+
+ CELL| Volume [angstrom^3]:                                           966.573195
+ CELL| Vector a [angstrom]:      11.990     0.000     0.000   |a| =    11.989914
+ CELL| Vector b [angstrom]:       0.048     8.983     0.000   |b| =     8.983057
+ CELL| Vector c [angstrom]:       0.000    -0.000     8.974   |c| =     8.974304
+ CELL| Angle (b,c), alpha [degree]:                                    90.000000
+ CELL| Angle (a,c), beta  [degree]:                                    90.000000
+ CELL| Angle (a,b), gamma [degree]:                                    89.693441
+ CELL| Numerically orthorhombic:                                              NO
+ CELL| Periodicity                                                           XYZ
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           4.54078715       0.58569085      -7.18721438
+ MM_DIPOLE| Moment [Debye]         11.54152860       1.48867751     -18.26807505
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]            0.119410054329637
+
+ *******************************************************************************
+ ***                 MNBRACK - NUMBER OF ENERGY EVALUATIONS :       3        ***
+ *******************************************************************************
+
+ CELL| Volume [angstrom^3]:                                           971.378702
+ CELL| Vector a [angstrom]:      11.963     0.000     0.000   |a| =    11.962965
+ CELL| Vector b [angstrom]:       0.004     8.993     0.000   |b| =     8.992921
+ CELL| Vector c [angstrom]:       0.000    -0.000     9.029   |c| =     9.029195
+ CELL| Angle (b,c), alpha [degree]:                                    90.000000
+ CELL| Angle (a,c), beta  [degree]:                                    90.000000
+ CELL| Angle (a,b), gamma [degree]:                                    89.974882
+ CELL| Numerically orthorhombic:                                              NO
+ CELL| Periodicity                                                           XYZ
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           3.07934297       4.95658466      -7.23117434
+ MM_DIPOLE| Moment [Debye]          7.82690839      12.59838038     -18.37981012
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.028012846156321
+
+ CELL| Volume [angstrom^3]:                                           972.859979
+ CELL| Vector a [angstrom]:      11.955     0.000     0.000   |a| =    11.954638
+ CELL| Vector b [angstrom]:      -0.010     8.996     0.000   |b| =     8.996013
+ CELL| Vector c [angstrom]:       0.000    -0.000     9.046   |c| =     9.046157
+ CELL| Angle (b,c), alpha [degree]:                                    90.000000
+ CELL| Angle (a,c), beta  [degree]:                                    90.000000
+ CELL| Angle (a,b), gamma [degree]:                                    90.061727
+ CELL| Numerically orthorhombic:                                              NO
+ CELL| Periodicity                                                           XYZ
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           2.62191626       4.88348749      -7.24475872
+ MM_DIPOLE| Moment [Debye]          6.66424577      12.41258592     -18.41433816
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.034565595714449
+
+ CELL| Volume [angstrom^3]:                                           972.383049
+ CELL| Vector a [angstrom]:      11.957     0.000     0.000   |a| =    11.957320
+ CELL| Vector b [angstrom]:      -0.005     8.995     0.000   |b| =     8.995015
+ CELL| Vector c [angstrom]:       0.000    -0.000     9.041   |c| =     9.040693
+ CELL| Angle (b,c), alpha [degree]:                                    90.000000
+ CELL| Angle (a,c), beta  [degree]:                                    90.000000
+ CELL| Angle (a,b), gamma [degree]:                                    90.033760
+ CELL| Numerically orthorhombic:                                              NO
+ CELL| Periodicity                                                           XYZ
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           2.76916121       4.90703781      -7.24038317
+ MM_DIPOLE| Moment [Debye]          7.03850506      12.47244484     -18.40321662
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.036239733894396
+
+ CELL| Volume [angstrom^3]:                                           972.405817
+ CELL| Vector a [angstrom]:      11.957     0.000     0.000   |a| =    11.957192
+ CELL| Vector b [angstrom]:      -0.006     8.995     0.000   |b| =     8.995062
+ CELL| Vector c [angstrom]:       0.000    -0.000     9.041   |c| =     9.040954
+ CELL| Angle (b,c), alpha [degree]:                                    90.000000
+ CELL| Angle (a,c), beta  [degree]:                                    90.000000
+ CELL| Angle (a,b), gamma [degree]:                                    90.035095
+ CELL| Numerically orthorhombic:                                              NO
+ CELL| Periodicity                                                           XYZ
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           2.76213125       4.90591388      -7.24059202
+ MM_DIPOLE| Moment [Debye]          7.02063670      12.46958810     -18.40374745
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.036243939677831
+
+ CELL| Volume [angstrom^3]:                                           972.395550
+ CELL| Vector a [angstrom]:      11.957     0.000     0.000   |a| =    11.957250
+ CELL| Vector b [angstrom]:      -0.005     8.995     0.000   |b| =     8.995041
+ CELL| Vector c [angstrom]:       0.000    -0.000     9.041   |c| =     9.040836
+ CELL| Angle (b,c), alpha [degree]:                                    90.000000
+ CELL| Angle (a,c), beta  [degree]:                                    90.000000
+ CELL| Angle (a,b), gamma [degree]:                                    90.034493
+ CELL| Numerically orthorhombic:                                              NO
+ CELL| Periodicity                                                           XYZ
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           2.76530136       4.90642071      -7.24049784
+ MM_DIPOLE| Moment [Debye]          7.02869430      12.47087634     -18.40350808
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.036243085514860
+
+ *******************************************************************************
+ ***                 BRENT   - NUMBER OF ENERGY EVALUATIONS :       5        ***
+ *******************************************************************************
+
+ CELL| Volume [angstrom^3]:                                           972.405817
+ CELL| Vector a [angstrom]:      11.957     0.000     0.000   |a| =    11.957192
+ CELL| Vector b [angstrom]:      -0.006     8.995     0.000   |b| =     8.995062
+ CELL| Vector c [angstrom]:       0.000    -0.000     9.041   |c| =     9.040954
+ CELL| Angle (b,c), alpha [degree]:                                    90.000000
+ CELL| Angle (a,c), beta  [degree]:                                    90.000000
+ CELL| Angle (a,b), gamma [degree]:                                    90.035095
+ CELL| Numerically orthorhombic:                                              NO
+ CELL| Periodicity                                                           XYZ
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           2.76213125       4.90591388      -7.24059202
+ MM_DIPOLE| Moment [Debye]          7.02063670      12.46958810     -18.40374745
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.036243939677831
+
+ OPT| **************************************************************************
+ OPT| Step number                                                              3
+ OPT| Optimization method                                                     SD
+ OPT| Total energy [hartree]                                       -0.0362439397
+ OPT| Internal pressure [bar]                                     333.1135946256
+ OPT| Effective energy change [hartree]                            -0.0082310935
+ OPT| Decrease in energy                                                     YES
+ OPT| Used time [s]                                                        0.002
+ OPT|
+ OPT| Maximum step size                                             0.1955901582
+ OPT| Convergence limit for maximum step size                       0.0030000000
+ OPT| Maximum step size is converged                                          NO
+ OPT|
+ OPT| RMS step size                                                 0.0688823663
+ OPT| Convergence limit for RMS step size                           0.0015000000
+ OPT| RMS step size is converged                                              NO
+ OPT|
+ OPT| Maximum gradient                                              0.0106492613
+ OPT| Convergence limit for maximum gradient                        0.0004500000
+ OPT| Maximum gradient is converged                                           NO
+ OPT|
+ OPT| RMS gradient                                                  0.0036795763
+ OPT| Convergence limit for RMS gradient                            0.0003000000
+ OPT| RMS gradient is converged                                               NO
+ OPT|
+ OPT| Pressure deviation [bar]                                    332.1135946256
+ OPT| Pressure tolerance [bar]                                    100.0000000000
+ OPT| Pressure is converged                                                   NO
+ OPT| **************************************************************************
+ OPT| Estimated peak process memory after this step [MiB]                    589
+
+ --------------------------
+ OPTIMIZATION STEP:      4
+ --------------------------
+
+ CELL| Volume [angstrom^3]:                                           972.405817
+ CELL| Vector a [angstrom]:      11.957     0.000     0.000   |a| =    11.957192
+ CELL| Vector b [angstrom]:      -0.006     8.995     0.000   |b| =     8.995062
+ CELL| Vector c [angstrom]:       0.000    -0.000     9.041   |c| =     9.040954
+ CELL| Angle (b,c), alpha [degree]:                                    90.000000
+ CELL| Angle (a,c), beta  [degree]:                                    90.000000
+ CELL| Angle (a,b), gamma [degree]:                                    90.035095
+ CELL| Numerically orthorhombic:                                              NO
+ CELL| Periodicity                                                           XYZ
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           2.76213125       4.90591388      -7.24059202
+ MM_DIPOLE| Moment [Debye]          7.02063670      12.46958810     -18.40374745
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.036243939677831
+
+ CELL| Volume [angstrom^3]:                                           973.863791
+ CELL| Vector a [angstrom]:      11.953     0.000     0.000   |a| =    11.953403
+ CELL| Vector b [angstrom]:      -0.009     8.995     0.000   |b| =     8.995024
+ CELL| Vector c [angstrom]:       0.000    -0.000     9.057   |c| =     9.057420
+ CELL| Angle (b,c), alpha [degree]:                                    90.000000
+ CELL| Angle (a,c), beta  [degree]:                                    90.000000
+ CELL| Angle (a,b), gamma [degree]:                                    90.054407
+ CELL| Numerically orthorhombic:                                              NO
+ CELL| Periodicity                                                           XYZ
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           2.86748218       4.94339272      -7.25377942
+ MM_DIPOLE| Moment [Debye]          7.28841202      12.56484980     -18.43726649
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.037796385432163
+
+ CELL| Volume [angstrom^3]:                                           976.220437
+ CELL| Vector a [angstrom]:      11.947     0.000     0.000   |a| =    11.947271
+ CELL| Vector b [angstrom]:      -0.013     8.995     0.000   |b| =     8.994965
+ CELL| Vector c [angstrom]:       0.000     0.000     9.084   |c| =     9.084064
+ CELL| Angle (b,c), alpha [degree]:                                    90.000000
+ CELL| Angle (a,c), beta  [degree]:                                    90.000000
+ CELL| Angle (a,b), gamma [degree]:                                    90.085655
+ CELL| Numerically orthorhombic:                                              NO
+ CELL| Periodicity                                                           XYZ
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           3.03774509       5.00403405      -7.27511709
+ MM_DIPOLE| Moment [Debye]          7.72117712      12.71898467     -18.49150144
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.003872656124121
+
+ *******************************************************************************
+ ***                 MNBRACK - NUMBER OF ENERGY EVALUATIONS :       3        ***
+ *******************************************************************************
+
+ CELL| Volume [angstrom^3]:                                           973.863791
+ CELL| Vector a [angstrom]:      11.953     0.000     0.000   |a| =    11.953403
+ CELL| Vector b [angstrom]:      -0.009     8.995     0.000   |b| =     8.995024
+ CELL| Vector c [angstrom]:       0.000    -0.000     9.057   |c| =     9.057420
+ CELL| Angle (b,c), alpha [degree]:                                    90.000000
+ CELL| Angle (a,c), beta  [degree]:                                    90.000000
+ CELL| Angle (a,b), gamma [degree]:                                    90.054407
+ CELL| Numerically orthorhombic:                                              NO
+ CELL| Periodicity                                                           XYZ
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           2.86748218       4.94339272      -7.25377942
+ MM_DIPOLE| Moment [Debye]          7.28841202      12.56484980     -18.43726649
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.037796385432163
+
+ CELL| Volume [angstrom^3]:                                           973.134946
+ CELL| Vector a [angstrom]:      11.955     0.000     0.000   |a| =    11.955297
+ CELL| Vector b [angstrom]:      -0.007     8.995     0.000   |b| =     8.995043
+ CELL| Vector c [angstrom]:       0.000    -0.000     9.049   |c| =     9.049187
+ CELL| Angle (b,c), alpha [degree]:                                    90.000000
+ CELL| Angle (a,c), beta  [degree]:                                    90.000000
+ CELL| Angle (a,b), gamma [degree]:                                    90.044751
+ CELL| Numerically orthorhombic:                                              NO
+ CELL| Periodicity                                                           XYZ
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           2.81481843       4.92465334      -7.24718572
+ MM_DIPOLE| Moment [Debye]          7.15455413      12.51721906     -18.42050697
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.037891100937795
+
+ CELL| Volume [angstrom^3]:                                           973.437173
+ CELL| Vector a [angstrom]:      11.955     0.000     0.000   |a| =    11.954512
+ CELL| Vector b [angstrom]:      -0.008     8.995     0.000   |b| =     8.995035
+ CELL| Vector c [angstrom]:       0.000    -0.000     9.053   |c| =     9.052601
+ CELL| Angle (b,c), alpha [degree]:                                    90.000000
+ CELL| Angle (a,c), beta  [degree]:                                    90.000000
+ CELL| Angle (a,b), gamma [degree]:                                    90.048755
+ CELL| Numerically orthorhombic:                                              NO
+ CELL| Periodicity                                                           XYZ
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           2.83665661       4.93242303      -7.24991959
+ MM_DIPOLE| Moment [Debye]          7.21006124      12.53696764     -18.42745577
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.038114770712878
+
+ CELL| Volume [angstrom^3]:                                           973.477454
+ CELL| Vector a [angstrom]:      11.954     0.000     0.000   |a| =    11.954407
+ CELL| Vector b [angstrom]:      -0.008     8.995     0.000   |b| =     8.995034
+ CELL| Vector c [angstrom]:       0.000    -0.000     9.053   |c| =     9.053056
+ CELL| Angle (b,c), alpha [degree]:                                    90.000000
+ CELL| Angle (a,c), beta  [degree]:                                    90.000000
+ CELL| Angle (a,b), gamma [degree]:                                    90.049289
+ CELL| Numerically orthorhombic:                                              NO
+ CELL| Periodicity                                                           XYZ
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           2.83956723       4.93345870      -7.25028400
+ MM_DIPOLE| Moment [Debye]          7.21745930      12.53960003     -18.42838201
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.038119011865324
+
+ CELL| Volume [angstrom^3]:                                           973.488168
+ CELL| Vector a [angstrom]:      11.954     0.000     0.000   |a| =    11.954379
+ CELL| Vector b [angstrom]:      -0.008     8.995     0.000   |b| =     8.995034
+ CELL| Vector c [angstrom]:       0.000    -0.000     9.053   |c| =     9.053177
+ CELL| Angle (b,c), alpha [degree]:                                    90.000000
+ CELL| Angle (a,c), beta  [degree]:                                    90.000000
+ CELL| Angle (a,b), gamma [degree]:                                    90.049431
+ CELL| Numerically orthorhombic:                                              NO
+ CELL| Periodicity                                                           XYZ
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           2.84034134       4.93373414      -7.25038092
+ MM_DIPOLE| Moment [Debye]          7.21942689      12.54030015     -18.42862836
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.038119041544659
+
+ CELL| Volume [angstrom^3]:                                           973.498988
+ CELL| Vector a [angstrom]:      11.954     0.000     0.000   |a| =    11.954351
+ CELL| Vector b [angstrom]:      -0.008     8.995     0.000   |b| =     8.995034
+ CELL| Vector c [angstrom]:       0.000    -0.000     9.053   |c| =     9.053299
+ CELL| Angle (b,c), alpha [degree]:                                    90.000000
+ CELL| Angle (a,c), beta  [degree]:                                    90.000000
+ CELL| Angle (a,b), gamma [degree]:                                    90.049574
+ CELL| Numerically orthorhombic:                                              NO
+ CELL| Periodicity                                                           XYZ
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           2.84112318       4.93401235      -7.25047881
+ MM_DIPOLE| Moment [Debye]          7.22141414      12.54100728     -18.42887717
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.038118596117010
+
+ *******************************************************************************
+ ***                 BRENT   - NUMBER OF ENERGY EVALUATIONS :       6        ***
+ *******************************************************************************
+
+ CELL| Volume [angstrom^3]:                                           973.488168
+ CELL| Vector a [angstrom]:      11.954     0.000     0.000   |a| =    11.954379
+ CELL| Vector b [angstrom]:      -0.008     8.995     0.000   |b| =     8.995034
+ CELL| Vector c [angstrom]:       0.000    -0.000     9.053   |c| =     9.053177
+ CELL| Angle (b,c), alpha [degree]:                                    90.000000
+ CELL| Angle (a,c), beta  [degree]:                                    90.000000
+ CELL| Angle (a,b), gamma [degree]:                                    90.049431
+ CELL| Numerically orthorhombic:                                              NO
+ CELL| Periodicity                                                           XYZ
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           2.84034134       4.93373414      -7.25038092
+ MM_DIPOLE| Moment [Debye]          7.21942689      12.54030015     -18.42862836
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.038119041544659
+
+ OPT| **************************************************************************
+ OPT| Step number                                                              4
+ OPT| Optimization method                                                     CG
+ OPT| Total energy [hartree]                                       -0.0381190415
+ OPT| Internal pressure [bar]                                    1140.1996958702
+ OPT| Effective energy change [hartree]                            -0.0018751019
+ OPT| Decrease in energy                                                     YES
+ OPT| Used time [s]                                                        0.002
+ OPT|
+ OPT| Maximum step size                                             0.1206429185
+ OPT| Convergence limit for maximum step size                       0.0030000000
+ OPT| Maximum step size is converged                                          NO
+ OPT|
+ OPT| RMS step size                                                 0.0409046499
+ OPT| Convergence limit for RMS step size                           0.0015000000
+ OPT| RMS step size is converged                                              NO
+ OPT|
+ OPT| Maximum gradient                                              0.0092687524
+ OPT| Convergence limit for maximum gradient                        0.0004500000
+ OPT| Maximum gradient is converged                                           NO
+ OPT|
+ OPT| RMS gradient                                                  0.0032873941
+ OPT| Convergence limit for RMS gradient                            0.0003000000
+ OPT| RMS gradient is converged                                               NO
+ OPT|
+ OPT| Pressure deviation [bar]                                   1139.1996958702
+ OPT| Pressure tolerance [bar]                                    100.0000000000
+ OPT| Pressure is converged                                                   NO
+ OPT| **************************************************************************
+ OPT| Estimated peak process memory after this step [MiB]                    589
+
+ --------------------------
+ OPTIMIZATION STEP:      5
+ --------------------------
+
+ CELL| Volume [angstrom^3]:                                           973.488168
+ CELL| Vector a [angstrom]:      11.954     0.000     0.000   |a| =    11.954379
+ CELL| Vector b [angstrom]:      -0.008     8.995     0.000   |b| =     8.995034
+ CELL| Vector c [angstrom]:       0.000    -0.000     9.053   |c| =     9.053177
+ CELL| Angle (b,c), alpha [degree]:                                    90.000000
+ CELL| Angle (a,c), beta  [degree]:                                    90.000000
+ CELL| Angle (a,b), gamma [degree]:                                    90.049431
+ CELL| Numerically orthorhombic:                                              NO
+ CELL| Periodicity                                                           XYZ
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           2.84034134       4.93373414      -7.25038092
+ MM_DIPOLE| Moment [Debye]          7.21942689      12.54030015     -18.42862836
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.038119041544659
+
+ CELL| Volume [angstrom^3]:                                           975.355848
+ CELL| Vector a [angstrom]:      11.962     0.000     0.000   |a| =    11.961757
+ CELL| Vector b [angstrom]:      -0.009     8.995     0.000   |b| =     8.995021
+ CELL| Vector c [angstrom]:       0.000    -0.000     9.065   |c| =     9.064966
+ CELL| Angle (b,c), alpha [degree]:                                    90.000000
+ CELL| Angle (a,c), beta  [degree]:                                    90.000000
+ CELL| Angle (a,b), gamma [degree]:                                    90.055546
+ CELL| Numerically orthorhombic:                                              NO
+ CELL| Periodicity                                                           XYZ
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           2.85124002       4.93265551      -7.25982216
+ MM_DIPOLE| Moment [Debye]          7.24712856      12.53755855     -18.45262561
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.039092462222660
+
+ CELL| Volume [angstrom^3]:                                           978.381120
+ CELL| Vector a [angstrom]:      11.974     0.000     0.000   |a| =    11.973694
+ CELL| Vector b [angstrom]:      -0.010     8.995     0.000   |b| =     8.995000
+ CELL| Vector c [angstrom]:       0.000     0.000     9.084   |c| =     9.084040
+ CELL| Angle (b,c), alpha [degree]:                                    90.000000
+ CELL| Angle (a,c), beta  [degree]:                                    90.000000
+ CELL| Angle (a,b), gamma [degree]:                                    90.065441
+ CELL| Numerically orthorhombic:                                              NO
+ CELL| Periodicity                                                           XYZ
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           2.86890019       4.93091026      -7.27509842
+ MM_DIPOLE| Moment [Debye]          7.29201624      12.53312255     -18.49145397
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.037402919218693
+
+ *******************************************************************************
+ ***                 MNBRACK - NUMBER OF ENERGY EVALUATIONS :       3        ***
+ *******************************************************************************
+
+ CELL| Volume [angstrom^3]:                                           975.355848
+ CELL| Vector a [angstrom]:      11.962     0.000     0.000   |a| =    11.961757
+ CELL| Vector b [angstrom]:      -0.009     8.995     0.000   |b| =     8.995021
+ CELL| Vector c [angstrom]:       0.000    -0.000     9.065   |c| =     9.064966
+ CELL| Angle (b,c), alpha [degree]:                                    90.000000
+ CELL| Angle (a,c), beta  [degree]:                                    90.000000
+ CELL| Angle (a,b), gamma [degree]:                                    90.055546
+ CELL| Numerically orthorhombic:                                              NO
+ CELL| Periodicity                                                           XYZ
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           2.85124002       4.93265551      -7.25982216
+ MM_DIPOLE| Moment [Debye]          7.24712856      12.53755855     -18.45262561
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.039092462222660
+
+ CELL| Volume [angstrom^3]:                                           976.867974
+ CELL| Vector a [angstrom]:      11.968     0.000     0.000   |a| =    11.967725
+ CELL| Vector b [angstrom]:      -0.009     8.995     0.000   |b| =     8.995010
+ CELL| Vector c [angstrom]:       0.000     0.000     9.075   |c| =     9.074503
+ CELL| Angle (b,c), alpha [degree]:                                    90.000000
+ CELL| Angle (a,c), beta  [degree]:                                    90.000000
+ CELL| Angle (a,b), gamma [degree]:                                    90.060493
+ CELL| Numerically orthorhombic:                                              NO
+ CELL| Periodicity                                                           XYZ
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           2.86006613       4.93178288      -7.26746029
+ MM_DIPOLE| Moment [Debye]          7.26956229      12.53534055     -18.47203979
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.038717457682304
+
+ CELL| Volume [angstrom^3]:                                           975.547389
+ CELL| Vector a [angstrom]:      11.963     0.000     0.000   |a| =    11.962513
+ CELL| Vector b [angstrom]:      -0.009     8.995     0.000   |b| =     8.995019
+ CELL| Vector c [angstrom]:       0.000    -0.000     9.066   |c| =     9.066174
+ CELL| Angle (b,c), alpha [degree]:                                    90.000000
+ CELL| Angle (a,c), beta  [degree]:                                    90.000000
+ CELL| Angle (a,b), gamma [degree]:                                    90.056173
+ CELL| Numerically orthorhombic:                                              NO
+ CELL| Periodicity                                                           XYZ
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           2.85235791       4.93254494      -7.26078997
+ MM_DIPOLE| Moment [Debye]          7.24996996      12.53727751     -18.45508553
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.039100020549037
+
+ CELL| Volume [angstrom^3]:                                           975.526787
+ CELL| Vector a [angstrom]:      11.962     0.000     0.000   |a| =    11.962432
+ CELL| Vector b [angstrom]:      -0.009     8.995     0.000   |b| =     8.995020
+ CELL| Vector c [angstrom]:       0.000    -0.000     9.066   |c| =     9.066044
+ CELL| Angle (b,c), alpha [degree]:                                    90.000000
+ CELL| Angle (a,c), beta  [degree]:                                    90.000000
+ CELL| Angle (a,b), gamma [degree]:                                    90.056105
+ CELL| Numerically orthorhombic:                                              NO
+ CELL| Periodicity                                                           XYZ
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           2.85223767       4.93255684      -7.26068588
+ MM_DIPOLE| Moment [Debye]          7.24966434      12.53730774     -18.45482096
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.039099996150631
+
+ *******************************************************************************
+ ***                 BRENT   - NUMBER OF ENERGY EVALUATIONS :       4        ***
+ *******************************************************************************
+
+ CELL| Volume [angstrom^3]:                                           975.547389
+ CELL| Vector a [angstrom]:      11.963     0.000     0.000   |a| =    11.962513
+ CELL| Vector b [angstrom]:      -0.009     8.995     0.000   |b| =     8.995019
+ CELL| Vector c [angstrom]:       0.000    -0.000     9.066   |c| =     9.066174
+ CELL| Angle (b,c), alpha [degree]:                                    90.000000
+ CELL| Angle (a,c), beta  [degree]:                                    90.000000
+ CELL| Angle (a,b), gamma [degree]:                                    90.056173
+ CELL| Numerically orthorhombic:                                              NO
+ CELL| Periodicity                                                           XYZ
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           2.85235791       4.93254494      -7.26078997
+ MM_DIPOLE| Moment [Debye]          7.24996996      12.53727751     -18.45508553
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.039100020549037
+
+ OPT| **************************************************************************
+ OPT| Step number                                                              5
+ OPT| Optimization method                                                     CG
+ OPT| Total energy [hartree]                                       -0.0391000205
+ OPT| Internal pressure [bar]                                     732.6554462056
+ OPT| Effective energy change [hartree]                            -0.0009809790
+ OPT| Decrease in energy                                                     YES
+ OPT| Used time [s]                                                        0.002
+ OPT|
+ OPT| Maximum step size                                             0.0998850710
+ OPT| Convergence limit for maximum step size                       0.0030000000
+ OPT| Maximum step size is converged                                          NO
+ OPT|
+ OPT| RMS step size                                                 0.0360781787
+ OPT| Convergence limit for RMS step size                           0.0015000000
+ OPT| RMS step size is converged                                              NO
+ OPT|
+ OPT| Maximum gradient                                              0.0095437347
+ OPT| Convergence limit for maximum gradient                        0.0004500000
+ OPT| Maximum gradient is converged                                           NO
+ OPT|
+ OPT| RMS gradient                                                  0.0030464292
+ OPT| Convergence limit for RMS gradient                            0.0003000000
+ OPT| RMS gradient is converged                                               NO
+ OPT|
+ OPT| Pressure deviation [bar]                                    731.6554462056
+ OPT| Pressure tolerance [bar]                                    100.0000000000
+ OPT| Pressure is converged                                                   NO
+ OPT| **************************************************************************
+ OPT| Estimated peak process memory after this step [MiB]                    589
+
+ --------------------------
+ OPTIMIZATION STEP:      6
+ --------------------------
+
+ CELL| Volume [angstrom^3]:                                           975.547389
+ CELL| Vector a [angstrom]:      11.963     0.000     0.000   |a| =    11.962513
+ CELL| Vector b [angstrom]:      -0.009     8.995     0.000   |b| =     8.995019
+ CELL| Vector c [angstrom]:       0.000    -0.000     9.066   |c| =     9.066174
+ CELL| Angle (b,c), alpha [degree]:                                    90.000000
+ CELL| Angle (a,c), beta  [degree]:                                    90.000000
+ CELL| Angle (a,b), gamma [degree]:                                    90.056173
+ CELL| Numerically orthorhombic:                                              NO
+ CELL| Periodicity                                                           XYZ
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           2.85235791       4.93254494      -7.26078997
+ MM_DIPOLE| Moment [Debye]          7.24996996      12.53727751     -18.45508553
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.039100020549037
+
+ CELL| Volume [angstrom^3]:                                           977.483824
+ CELL| Vector a [angstrom]:      11.973     0.000     0.000   |a| =    11.972845
+ CELL| Vector b [angstrom]:      -0.011     8.995     0.000   |b| =     8.995102
+ CELL| Vector c [angstrom]:       0.000     0.000     9.076   |c| =     9.076250
+ CELL| Angle (b,c), alpha [degree]:                                    90.000000
+ CELL| Angle (a,c), beta  [degree]:                                    90.000000
+ CELL| Angle (a,b), gamma [degree]:                                    90.069757
+ CELL| Numerically orthorhombic:                                              NO
+ CELL| Periodicity                                                           XYZ
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           2.92764997       4.91189929      -7.26885913
+ MM_DIPOLE| Moment [Debye]          7.44134328      12.48480150     -18.47559529
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.040242256082397
+
+ CELL| Volume [angstrom^3]:                                           980.621080
+ CELL| Vector a [angstrom]:      11.990     0.000     0.000   |a| =    11.989563
+ CELL| Vector b [angstrom]:      -0.014     8.995     0.000   |b| =     8.995237
+ CELL| Vector c [angstrom]:       0.000     0.000     9.093   |c| =     9.092552
+ CELL| Angle (b,c), alpha [degree]:                                    90.000000
+ CELL| Angle (a,c), beta  [degree]:                                    90.000000
+ CELL| Angle (a,b), gamma [degree]:                                    90.091737
+ CELL| Numerically orthorhombic:                                              NO
+ CELL| Periodicity                                                           XYZ
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           3.04976627       4.87849314      -7.28191531
+ MM_DIPOLE| Moment [Debye]          7.75173192      12.39989155     -18.50878079
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.041956229057237
+
+ CELL| Volume [angstrom^3]:                                          1011.733683
+ CELL| Vector a [angstrom]:      12.154     0.000     0.000   |a| =    12.153941
+ CELL| Vector b [angstrom]:      -0.048     8.997     0.000   |b| =     8.996634
+ CELL| Vector c [angstrom]:      -0.000     0.000     9.253   |c| =     9.252845
+ CELL| Angle (b,c), alpha [degree]:                                    90.000000
+ CELL| Angle (a,c), beta  [degree]:                                    90.000000
+ CELL| Angle (a,b), gamma [degree]:                                    90.307812
+ CELL| Numerically orthorhombic:                                              NO
+ CELL| Periodicity                                                           XYZ
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           4.33312164      -7.26906548       4.74552210
+ MM_DIPOLE| Moment [Debye]         11.01369558     -18.47611978      12.06191290
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.030247935073545
+
+ *******************************************************************************
+ ***                 MNBRACK - NUMBER OF ENERGY EVALUATIONS :       4        ***
+ *******************************************************************************
+
+ CELL| Volume [angstrom^3]:                                           980.621080
+ CELL| Vector a [angstrom]:      11.990     0.000     0.000   |a| =    11.989563
+ CELL| Vector b [angstrom]:      -0.014     8.995     0.000   |b| =     8.995237
+ CELL| Vector c [angstrom]:       0.000     0.000     9.093   |c| =     9.092552
+ CELL| Angle (b,c), alpha [degree]:                                    90.000000
+ CELL| Angle (a,c), beta  [degree]:                                    90.000000
+ CELL| Angle (a,b), gamma [degree]:                                    90.091737
+ CELL| Numerically orthorhombic:                                              NO
+ CELL| Periodicity                                                           XYZ
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           3.04976627       4.87849314      -7.28191531
+ MM_DIPOLE| Moment [Debye]          7.75173192      12.39989155     -18.50878079
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.041956229057237
+
+ CELL| Volume [angstrom^3]:                                           996.117024
+ CELL| Vector a [angstrom]:      12.072     0.000     0.000   |a| =    12.071752
+ CELL| Vector b [angstrom]:      -0.031     8.996     0.000   |b| =     8.995919
+ CELL| Vector c [angstrom]:      -0.000     0.000     9.173   |c| =     9.172699
+ CELL| Angle (b,c), alpha [degree]:                                    90.000000
+ CELL| Angle (a,c), beta  [degree]:                                    90.000000
+ CELL| Angle (a,b), gamma [degree]:                                    90.199783
+ CELL| Numerically orthorhombic:                                              NO
+ CELL| Periodicity                                                           XYZ
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           3.69655496      -7.10395749      -7.34610185
+ MM_DIPOLE| Moment [Debye]          9.39570463     -18.05645716     -18.67192667
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.046186957744576
+
+ CELL| Volume [angstrom^3]:                                           993.714303
+ CELL| Vector a [angstrom]:      12.059     0.000     0.000   |a| =    12.059050
+ CELL| Vector b [angstrom]:      -0.029     8.996     0.000   |b| =     8.995812
+ CELL| Vector c [angstrom]:      -0.000     0.000     9.160   |c| =     9.160312
+ CELL| Angle (b,c), alpha [degree]:                                    90.000000
+ CELL| Angle (a,c), beta  [degree]:                                    90.000000
+ CELL| Angle (a,b), gamma [degree]:                                    90.183086
+ CELL| Numerically orthorhombic:                                              NO
+ CELL| Periodicity                                                           XYZ
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           3.59895225      -7.07844281      -7.33618208
+ MM_DIPOLE| Moment [Debye]          9.14762332     -17.99160532     -18.64671314
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.046223668180193
+
+ CELL| Volume [angstrom^3]:                                           994.630656
+ CELL| Vector a [angstrom]:      12.064     0.000     0.000   |a| =    12.063897
+ CELL| Vector b [angstrom]:      -0.030     8.996     0.000   |b| =     8.995853
+ CELL| Vector c [angstrom]:      -0.000     0.000     9.165   |c| =     9.165038
+ CELL| Angle (b,c), alpha [degree]:                                    90.000000
+ CELL| Angle (a,c), beta  [degree]:                                    90.000000
+ CELL| Angle (a,b), gamma [degree]:                                    90.189456
+ CELL| Numerically orthorhombic:                                              NO
+ CELL| Periodicity                                                           XYZ
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           3.63616541      -7.08817718      -7.33996670
+ MM_DIPOLE| Moment [Debye]          9.24220973     -18.01634762     -18.65633268
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.046252217341418
+
+ CELL| Volume [angstrom^3]:                                           994.822417
+ CELL| Vector a [angstrom]:      12.065     0.000     0.000   |a| =    12.064910
+ CELL| Vector b [angstrom]:      -0.030     8.996     0.000   |b| =     8.995861
+ CELL| Vector c [angstrom]:      -0.000     0.000     9.166   |c| =     9.166027
+ CELL| Angle (b,c), alpha [degree]:                                    90.000000
+ CELL| Angle (a,c), beta  [degree]:                                    90.000000
+ CELL| Angle (a,b), gamma [degree]:                                    90.190789
+ CELL| Numerically orthorhombic:                                              NO
+ CELL| Periodicity                                                           XYZ
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           3.64395448      -7.09021369       4.70099539
+ MM_DIPOLE| Moment [Debye]          9.26200757     -18.02152390      11.94873731
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.046251798496837
+
+ *******************************************************************************
+ ***                 BRENT   - NUMBER OF ENERGY EVALUATIONS :       5        ***
+ *******************************************************************************
+
+ CELL| Volume [angstrom^3]:                                           994.630656
+ CELL| Vector a [angstrom]:      12.064     0.000     0.000   |a| =    12.063897
+ CELL| Vector b [angstrom]:      -0.030     8.996     0.000   |b| =     8.995853
+ CELL| Vector c [angstrom]:      -0.000     0.000     9.165   |c| =     9.165038
+ CELL| Angle (b,c), alpha [degree]:                                    90.000000
+ CELL| Angle (a,c), beta  [degree]:                                    90.000000
+ CELL| Angle (a,b), gamma [degree]:                                    90.189456
+ CELL| Numerically orthorhombic:                                              NO
+ CELL| Periodicity                                                           XYZ
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           3.63616541      -7.08817718      -7.33996670
+ MM_DIPOLE| Moment [Debye]          9.24220973     -18.01634762     -18.65633268
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.046252217341418
+
+ OPT| **************************************************************************
+ OPT| Step number                                                              6
+ OPT| Optimization method                                                     CG
+ OPT| Total energy [hartree]                                       -0.0462522173
+ OPT| Internal pressure [bar]                                    2129.0396278389
+ OPT| Effective energy change [hartree]                            -0.0071521968
+ OPT| Decrease in energy                                                     YES
+ OPT| Used time [s]                                                        0.003
+ OPT|
+ OPT| Maximum step size                                             0.7249308161
+ OPT| Convergence limit for maximum step size                       0.0030000000
+ OPT| Maximum step size is converged                                          NO
+ OPT|
+ OPT| RMS step size                                                 0.2832068049
+ OPT| Convergence limit for RMS step size                           0.0015000000
+ OPT| RMS step size is converged                                              NO
+ OPT|
+ OPT| Maximum gradient                                              0.0381253040
+ OPT| Convergence limit for maximum gradient                        0.0004500000
+ OPT| Maximum gradient is converged                                           NO
+ OPT|
+ OPT| RMS gradient                                                  0.0115808980
+ OPT| Convergence limit for RMS gradient                            0.0003000000
+ OPT| RMS gradient is converged                                               NO
+ OPT|
+ OPT| Pressure deviation [bar]                                   2128.0396278389
+ OPT| Pressure tolerance [bar]                                    100.0000000000
+ OPT| Pressure is converged                                                   NO
+ OPT| **************************************************************************
+ OPT| Estimated peak process memory after this step [MiB]                    589
+
+ --------------------------
+ OPTIMIZATION STEP:      7
+ --------------------------
+
+ CELL| Volume [angstrom^3]:                                           994.630656
+ CELL| Vector a [angstrom]:      12.064     0.000     0.000   |a| =    12.063897
+ CELL| Vector b [angstrom]:      -0.030     8.996     0.000   |b| =     8.995853
+ CELL| Vector c [angstrom]:      -0.000     0.000     9.165   |c| =     9.165038
+ CELL| Angle (b,c), alpha [degree]:                                    90.000000
+ CELL| Angle (a,c), beta  [degree]:                                    90.000000
+ CELL| Angle (a,b), gamma [degree]:                                    90.189456
+ CELL| Numerically orthorhombic:                                              NO
+ CELL| Periodicity                                                           XYZ
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           3.63616541      -7.08817718      -7.33996670
+ MM_DIPOLE| Moment [Debye]          9.24220973     -18.01634762     -18.65633268
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.046252217341418
+
+ CELL| Volume [angstrom^3]:                                          1000.604408
+ CELL| Vector a [angstrom]:      12.122     0.000     0.000   |a| =    12.121928
+ CELL| Vector b [angstrom]:      -0.036     9.003     0.000   |b| =     9.002595
+ CELL| Vector c [angstrom]:       0.000     0.000     9.169   |c| =     9.169096
+ CELL| Angle (b,c), alpha [degree]:                                    90.000000
+ CELL| Angle (a,c), beta  [degree]:                                    90.000000
+ CELL| Angle (a,b), gamma [degree]:                                    90.231653
+ CELL| Numerically orthorhombic:                                              NO
+ CELL| Periodicity                                                           XYZ
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           2.51845407      -7.25890279       4.70256982
+ MM_DIPOLE| Moment [Debye]          6.40127113     -18.45028878      11.95273910
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]            0.024276982565452
+
+ CELL| Volume [angstrom^3]:                                           984.990423
+ CELL| Vector a [angstrom]:      11.970     0.000     0.000   |a| =    11.969999
+ CELL| Vector b [angstrom]:      -0.019     8.985     0.000   |b| =     8.984954
+ CELL| Vector c [angstrom]:      -0.000    -0.000     9.158   |c| =     9.158471
+ CELL| Angle (b,c), alpha [degree]:                                    90.000000
+ CELL| Angle (a,c), beta  [degree]:                                    90.000000
+ CELL| Angle (a,b), gamma [degree]:                                    90.121047
+ CELL| Numerically orthorhombic:                                              NO
+ CELL| Periodicity                                                           XYZ
+
+ *** WARNING in fist_neighbor_lists.F:612 :: During subcell and neighbor ***
+ *** list generation for fist_neighbor_list_control:list_control, the    ***
+ *** particles with index <4> and <2> are found at distance [au]         ***
+ *** 0.38139258E+00 that is less than [au]  0.20041872E+01. Check the    ***
+ *** geometry and force method, and if there is atomic motion, the step  ***
+ *** size and velocity!                                                  ***
+
+
+ *******************************************************************************
+ *   ___                                                                       *
+ *  /   \                                                                      *
+ * [ABORT]                                                                     *
+ *  \___/           Geometry check failed due to close atomic contacts         *
+ *    |                                                                        *
+ *  O/|                                                                        *
+ * /| |                                                                        *
+ * / \                                               fist_neighbor_lists.F:616 *
+ *******************************************************************************
+
+
+ ===== Routine Calling Stack ===== 
+
+           13 build_nonbonded_neighbor_lists
+           12 build_fist_neighbor_lists
+           11 list_control
+           10 fist_calc_energy_force
+            9 cp_eval_at
+            8 cg_eval1d
+            7 cg_mnbrak
+            6 linmin_gold
+            5 cg_linmin
+            4 cp_cg_main
+            3 geoopt_cg
+            2 cp_cell_opt
+            1 CP2K

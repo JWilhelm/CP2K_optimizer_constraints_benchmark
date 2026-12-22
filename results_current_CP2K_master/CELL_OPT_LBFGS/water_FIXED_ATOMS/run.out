@@ -1,0 +1,2095 @@
+ DBCSR| CPU Multiplication driver                                           XSMM (U)
+ DBCSR| Multrec recursion limit                                              512 (U)
+ DBCSR| Multiplication stack size                                           1000 (D)
+ DBCSR| Maximum elements for images                                    UNLIMITED (U)
+ DBCSR| Multiplicative factor virtual images                                   1 (U)
+ DBCSR| Use multiplication densification                                       T (D)
+ DBCSR| Multiplication size stacks                                             3 (U)
+ DBCSR| Use memory pool for CPU allocation                                     F (U)
+ DBCSR| Number of 3D layers                                               SINGLE (U)
+ DBCSR| Use MPI memory allocation                                              F (U)
+ DBCSR| Use RMA algorithm                                                      F (U)
+ DBCSR| Use Communication thread                                               T (U)
+ DBCSR| Communication thread load                                             87 (D)
+ DBCSR| MPI: My process id                                                     0
+ DBCSR| MPI: Number of processes                                               1
+ DBCSR| OMP: Current number of threads                                         1
+ DBCSR| OMP: Max number of threads                                             1
+ DBCSR| Split modifier for TAS multiplication algorithm                  1.0E+00 (U)
+
+
+  **** **** ******  **  PROGRAM STARTED AT               2026-12-22 17:09:13.860
+ ***** ** ***  *** **   PROGRAM STARTED ON                                login4
+ **    ****   ******    PROGRAM STARTED BY                              user
+ ***** **    ** ** **   PROGRAM PROCESS ID                               1843806
+  **** **  *******  **  PROGRAM STARTED IN /scratch/...
+
+ CP2K| version string:                 CP2K version 2026.2 (Development Version)
+ CP2K| source code revision number:                                   f6f46be501
+ CP2K| cp2kflags: omp libint fftw3 libxc libxc_gpu parallel scalapack spglib ope
+ CP2K|            nblas libwignernj
+ CP2K| is freely available from                            https://www.cp2k.org/
+ CP2K| Program compiled at                                   2026-12-22 16:39:37
+ CP2K| Program compiled on                                                login3
+ CP2K| Program compiled with                                  GCC version 14.3.0
+ CP2K| Program compiled for                                               x86_64
+ CP2K| Program compiled in    /scratch/...
+ CP2K| Program executable     /scratch/...
+ CP2K| Data directory path    /scratch/...
+ CP2K| Input file name                                                   run.inp
+
+ GLOBAL| Force Environment number                                              1
+ GLOBAL| Basis set file name                                           BASIS_SET
+ GLOBAL| Potential file name                                           POTENTIAL
+ GLOBAL| MM Potential file name                                     MM_POTENTIAL
+ GLOBAL| Coordinate file name                                      __STD_INPUT__
+ GLOBAL| Method name                                                        CP2K
+ GLOBAL| Project name                                                        run
+ GLOBAL| Run type                                                       CELL_OPT
+ GLOBAL| FFT library                                                     DEFAULT
+ GLOBAL| Diagonalization library                                       ScaLAPACK
+ GLOBAL| Cholesky decomposition library                                ScaLAPACK
+ GLOBAL| DGEMM library                                                      BLAS
+ GLOBAL| Direct generalized diagonalization                            automatic
+ GLOBAL| Orthonormality check for eigenvectors                          DISABLED
+ GLOBAL| Matrix multiplication library                                 ScaLAPACK
+ GLOBAL| All-to-all communication in single precision                          F
+ GLOBAL| Grid backend                                                       AUTO
+ GLOBAL| Global print level                                               MEDIUM
+ GLOBAL| MPI I/O enabled                                                       T
+ GLOBAL| Total number of message passing processes                             1
+ GLOBAL| Number of distributed systems (nodes)                                 1
+ GLOBAL| Number of threads for this process                                    1
+ GLOBAL| This output is from process                                           0
+ GLOBAL| OpenMP stack size per thread (OMP_STACKSIZE)                    default
+ GLOBAL| CPU model name                          AMD EPYC 9655 96-Core Processor
+
+ MEMORY| system memory details [Kb]
+ MEMORY|                        rank 0           min           max       average
+ MEMORY| MemTotal            526933628     526933628     526933628     526933628
+ MEMORY| MemFree             155558056     155558056     155558056     155558056
+ MEMORY| Buffers                  2108          2108          2108          2108
+ MEMORY| Cached              105359220     105359220     105359220     105359220
+ MEMORY| Slab                 45012352      45012352      45012352      45012352
+ MEMORY| SReclaimable         38628624      38628624      38628624      38628624
+ MEMORY| MemLikelyFree       288738516     288738516     288738516     288738516
+
+ GLOBAL| FFT backend in use                                                 FFTW
+ GLOBAL| FFTW guru interface                                                   T
+
+ *** Fundamental physical constants (SI units) ***
+
+ *** Literature: B. J. Mohr and B. N. Taylor,
+ ***             CODATA recommended values of the fundamental physical
+ ***             constants: 2006, Web Version 5.1
+ ***             http://physics.nist.gov/constants
+
+ Speed of light in vacuum (c) [m/s]                         2.99792458000000E+08
+ Magnetic constant or permeability of vacuum [N/A**2]       1.25663706143592E-06
+ Electric constant or permittivity of vacuum [F/m]          8.85418781762039E-12
+ Planck constant (h) [J*s]                                  6.62606896000000E-34
+ Planck constant (h-bar) [J*s]                              1.05457162825177E-34
+ Elementary charge [C]                                      1.60217648700000E-19
+ Electron mass [kg]                                         9.10938215000000E-31
+ Electron g factor [ ]                                     -2.00231930436220E+00
+ Proton mass [kg]                                           1.67262163700000E-27
+ Fine-structure constant                                    7.29735253760000E-03
+ Rydberg constant [1/m]                                     1.09737315685270E+07
+ Avogadro constant [1/mol]                                  6.02214179000000E+23
+ Boltzmann constant [J/K]                                   1.38065040000000E-23
+ Atomic mass unit (u) [kg]                                  1.66053878200000E-27
+ Bohr radius [m]                                            5.29177208590000E-11
+
+ *** Conversion factors ***
+
+ [u] -> [a.u.]                                              1.82288848426455E+03
+ [c] -> [a.u.]                                              1.37035999679000E+02
+ [Angstrom] -> [Bohr] = [a.u.]                              1.88972613288564E+00
+ [a.u.] = [Bohr] -> [Angstrom]                              5.29177208590000E-01
+ [a.u.] -> [s]                                              2.41888432650478E-17
+ [a.u.] -> [fs]                                             2.41888432650478E-02
+ [a.u.] -> [J]                                              4.35974393937059E-18
+ [a.u.] -> [N]                                              8.23872205491840E-08
+ [a.u.] -> [K]                                              3.15774647902944E+05
+ [a.u.] -> [kJ/mol]                                         2.62549961709828E+03
+ [a.u.] -> [kcal/mol]                                       6.27509468713739E+02
+ [a.u.] -> [Pa]                                             2.94210107994716E+13
+ [a.u.] -> [bar]                                            2.94210107994716E+08
+ [a.u.] -> [atm]                                            2.90362800883016E+08
+ [a.u.] -> [m/s]                                            2.18769125413964E+06
+ [a.u.] -> [Angstrom/fs]                                    2.18769125413964E+01
+ [a.u.] -> [eV]                                             2.72113838565563E+01
+ [a.u.] -> [Hz]                                             6.57968392072181E+15
+ [a.u.] -> [1/cm] (wave numbers)                            2.19474631370540E+05
+ [a.u./Bohr**2] -> [1/cm]                                   5.14048714338585E+03
+ 
+
+
+                      ************* ******** ***********   
+                     ************* **********************  
+                     ****     **** ****      ***********   
+                     ******** ****  *******     ****       
+                     *******  ****   *******   ****        
+                     ****     ****       ****  ****        
+                     ****     **** **********  ****        
+                      ****     **** ********    ****       
+                     FRONTIERS IN SIMULATION TECHNOLOGY    
+                                                           
+                        C.J. Mundy, S. Balasubramanian,    
+                     Ken Bagchi, J. Hutter, Ari Seitsonen  
+                      IFW Kuo, T. Laino, J. VandeVondele   
+                                 Version 1.0               
+
+                                                           
+
+
+ EWALD| Summation is done by:                                              EWALD
+ EWALD| Alpha parameter [       ANGSTROM^-1]                              0.4400
+ EWALD| Real Space Cutoff [          ANGSTROM]                            7.6680
+ EWALD| G-space max. Miller index                         25        25        25
+          ----------------------------------------------------------------------
+ COLVARS| COLVAR INPUT INDEX:        1
+ COLVARS| BOND          >>> ATOMS:                                     1       4
+          ----------------------------------------------------------------------
+
+ CELL| Volume [angstrom^3]:                                           972.000000
+ CELL| Vector a [angstrom]:      12.000     0.000     0.000   |a| =    12.000000
+ CELL| Vector b [angstrom]:       0.000     9.000     0.000   |b| =     9.000000
+ CELL| Vector c [angstrom]:       0.000     0.000     9.000   |c| =     9.000000
+ CELL| Angle (b,c), alpha [degree]:                                    90.000000
+ CELL| Angle (a,c), beta  [degree]:                                    90.000000
+ CELL| Angle (a,b), gamma [degree]:                                    90.000000
+ CELL| Numerically orthorhombic:                                             YES
+ CELL| Periodicity                                                           XYZ
+
+ CELL_REF| Volume [angstrom^3]:                                       972.000000
+ CELL_REF| Vector a [angstrom    12.000     0.000     0.000   |a| =    12.000000
+ CELL_REF| Vector b [angstrom     0.000     9.000     0.000   |b| =     9.000000
+ CELL_REF| Vector c [angstrom     0.000     0.000     9.000   |c| =     9.000000
+ CELL_REF| Angle (b,c), alpha [degree]:                                90.000000
+ CELL_REF| Angle (a,c), beta  [degree]:                                90.000000
+ CELL_REF| Angle (a,b), gamma [degree]:                                90.000000
+ CELL_REF| Numerically orthorhombic:                                         YES
+ CELL_REF| Periodicity                                                       XYZ
+
+ GENERATE|  Preliminary Number of Bonds generated:                             4
+ GENERATE| Molecules names have been generated. Now reordering particle set in order to have 
+ GENERATE| atoms belonging to the same molecule in a sequential order.
+ GENERATE|  Achieved consistency in connectivity generation.
+ GENERATE|  Number of Bonds generated:                                         4
+ REORDER |  
+ REORDER |  Reordering Molecules. The Reordering of molecules will override all
+ REORDER |  information regarding molecule names and residue names.
+ REORDER |  New ones will be provided on the basis of the connectivity!
+ REORDER |  Number of unique molecules found:      1.
+ REORDER |  
+
+ GENERATE|  Preliminary Number of Bonds generated:                             4
+ GENERATE|  Achieved consistency in connectivity generation.
+ GENERATE|  Number of Bonds generated:                                         4
+ GENERATE|  Preliminary Number of Bends generated:                             2
+ GENERATE|  Number of Bends generated:                                         2
+ GENERATE|  Number of UB generated:                                            2
+ GENERATE|  Preliminary Number of Torsions generated:                          0
+
+ FORCEFIELD| WARNING: A non Critical ForceField parameter is missing! CP2K GOES!
+ FORCEFIELD| Non critical parameters are:Urey-Bradley,Torsions,Impropers, Opbends and 1-4
+ FORCEFIELD| All missing parameters will not contribute to the potential energy!
+ FORCEFIELD| Activate the print key FF_INFO to have a list of missing parameters
+
+
+ FORCEFIELD| Total charge of the classical system:                  0.0000000000
+
+ FORCEFIELD| WARNING: A non Critical ForceField parameter is missing! CP2K GOES!
+ FORCEFIELD| Non critical parameters are:Urey-Bradley,Torsions,Impropers, Opbends and 1-4
+ FORCEFIELD| All missing parameters will not contribute to the potential energy!
+ FORCEFIELD| Activate the print key FF_INFO to have a list of missing parameters
+
+
+ SPLINE_INFO| Generating 3 splines for NONBONDED14 interactions 
+              Due to 2 different atomic kinds
+  ...1  ...2  ...3
+ SPLINE_INFO| Number of unique splines computed:            1
+
+ SPLINE_INFO| Generating 3 splines for NONBONDED interactions 
+              Due to 2 different atomic kinds
+  ...1  ...2  ...3
+ SPLINE_INFO| Number of unique splines computed:            3
+
+
+ MOLECULE KIND INFORMATION
+
+     1. Molecule kind: MOL1                      Number of atoms:              3
+                     Atom         Atomic kind name
+                        1                        O
+                        2                        H
+                        3                        H
+
+        The name was automatically generated: T
+        Number of molecules:      2
+        Molecule list:                1         2
+        Number of bonds:            2
+        Number of bends:            1
+
+
+ MOLECULE KIND SET INFORMATION               Total Number of bonds:            4
+                                             Total Number of bends:            2
+                                             Total Number of Urey-Bradley:     0
+                                             Total Number of torsions:         0
+                                             Total Number of improper:         0
+                                              Total Number of opbends:         0
+
+
+ MODULE FIST: ATOMIC COORDINATES IN ANGSTROM
+
+   Atom Kind Name            X             Y             Z       q(eff)     Mass
+      1    1 O            4.000000      4.500000      4.500000  -0.8476  15.9994
+      2    2 H            5.000000      4.500000      4.500000   0.4238   1.0079
+      3    2 H            3.749282      5.468060      4.500000   0.4238   1.0079
+      4    1 O            7.300000      4.500000      4.500000  -0.8476  15.9994
+      5    2 H            7.912079      4.500000      5.290796   0.4238   1.0079
+      6    2 H            7.912079      4.500000      3.709204   0.4238   1.0079
+
+
+ PW_GRID| Information for grid number                                          1
+ PW_GRID| Cutoff [a.u.]                                                      5.5
+ PW_GRID| spherical cutoff:                                                  YES
+ PW_GRID| Grid points within cutoff                                         2004
+ PW_GRID|   Bounds   1            -12      12                Points:          25
+ PW_GRID|   Bounds   2            -12      12                Points:          25
+ PW_GRID|   Bounds   3            -12      12                Points:          25
+ PW_GRID| Volume element (a.u.^3)  0.4198         Volume (a.u.^3)      6559.3812
+ PW_GRID| Grid span                                                    HALFSPACE
+
+ CELL_OPT| Pressure tolerance [bar]:                                       100.0
+ CELL_OPT| Keep volume of cell:                                               NO
+ CELL_OPT| Keep angles between the cell vectors:                              NO
+ CELL_OPT| Keep cell symmetry:                                                NO
+ CELL_OPT| Constraint:                                                      NONE
+
+ *******************************************************************************
+ ***                     STARTING   CELL   OPTIMIZATION                      ***
+ ***                                 L-BFGS                                  ***
+ *******************************************************************************
+
+ L-BFGS| RUNNING THE L-BFGS-B CODE
+ L-BFGS| Machine precision = 2.220D-16
+
+ L-BFGS| N =           24    M =            5
+ L-BFGS| This problem is unconstrained.
+
+ L-BFGS| At X0         0 variables are exactly at the bounds
+
+ --------------------------
+ OPTIMIZATION STEP:      1
+ --------------------------
+
+ CELL| Volume [angstrom^3]:                                           972.000000
+ CELL| Vector a [angstrom]:      12.000     0.000     0.000   |a| =    12.000000
+ CELL| Vector b [angstrom]:       0.000     9.000     0.000   |b| =     9.000000
+ CELL| Vector c [angstrom]:       0.000     0.000     9.000   |c| =     9.000000
+ CELL| Angle (b,c), alpha [degree]:                                    90.000000
+ CELL| Angle (a,c), beta  [degree]:                                    90.000000
+ CELL| Angle (a,b), gamma [degree]:                                    90.000000
+ CELL| Numerically orthorhombic:                                             YES
+ CELL| Periodicity                                                           XYZ
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.58046135      -6.43250699      -7.20779342
+ MM_DIPOLE| Moment [Debye]          4.01713169     -16.34980039     -18.32038173
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.003308638031251
+
+ L-BFGS| At iterate    0    f= -3.30864D-03    |proj g|=  3.19721D-02
+
+ CELL| Volume [angstrom^3]:                                           961.857579
+ CELL| Vector a [angstrom]:      11.958     0.000     0.000   |a| =    11.957825
+ CELL| Vector b [angstrom]:       0.009     8.972     0.000   |b| =     8.972259
+ CELL| Vector c [angstrom]:      -0.000    -0.000     8.965   |c| =     8.965138
+ CELL| Angle (b,c), alpha [degree]:                                    90.000000
+ CELL| Angle (a,c), beta  [degree]:                                    90.000000
+ CELL| Angle (a,b), gamma [degree]:                                    89.941744
+ CELL| Numerically orthorhombic:                                              NO
+ CELL| Periodicity                                                           XYZ
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           0.96633884       0.54556812       7.17987396
+ MM_DIPOLE| Moment [Debye]          2.45618811       1.38669572      18.24941757
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]            0.198553516361927
+
+ CELL| Volume [angstrom^3]:                                           970.793650
+ CELL| Vector a [angstrom]:      11.995     0.000     0.000   |a| =    11.994999
+ CELL| Vector b [angstrom]:       0.001     8.997     0.000   |b| =     8.996710
+ CELL| Vector c [angstrom]:      -0.000    -0.000     8.996   |c| =     8.995866
+ CELL| Angle (b,c), alpha [degree]:                                    90.000000
+ CELL| Angle (a,c), beta  [degree]:                                    90.000000
+ CELL| Angle (a,b), gamma [degree]:                                    89.993111
+ CELL| Numerically orthorhombic:                                              NO
+ CELL| Periodicity                                                           XYZ
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.50744016       0.74797364       7.20448281
+ MM_DIPOLE| Moment [Debye]          3.83153035       1.90115918      18.31196702
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.007234657379060
+
+ L-BFGS| At iterate    1    f= -7.23466D-03    |proj g|=  1.26632D-02
+
+ OPT| **************************************************************************
+ OPT| Step number                                                              1
+ OPT| Optimization method                                                  LBFGS
+ OPT| Total energy [hartree]                                       -0.0072346574
+ OPT| Internal pressure [bar]                                    -720.9511286018
+ OPT| Effective energy change [hartree]                            -0.0039260193
+ OPT| Decrease in energy                                                     YES
+ OPT| Used time [s]                                                        0.001
+ OPT|
+ OPT| Maximum step size                                             0.0574370867
+ OPT| Convergence limit for maximum step size                       0.0030000000
+ OPT| Maximum step size is converged                                          NO
+ OPT|
+ OPT| RMS step size                                                 0.0242044296
+ OPT| Convergence limit for RMS step size                           0.0015000000
+ OPT| RMS step size is converged                                              NO
+ OPT|
+ OPT| Maximum gradient                                              0.0126631796
+ OPT| Convergence limit for maximum gradient                        0.0004500000
+ OPT| Maximum gradient is converged                                           NO
+ OPT|
+ OPT| RMS gradient                                                  0.0041328290
+ OPT| Convergence limit for RMS gradient                            0.0003000000
+ OPT| RMS gradient is converged                                               NO
+ OPT|
+ OPT| Pressure deviation [bar]                                   -721.9511286018
+ OPT| Pressure tolerance [bar]                                    100.0000000000
+ OPT| Pressure is converged                                                   NO
+ OPT| **************************************************************************
+ OPT| Estimated peak process memory after this step [MiB]                    589
+
+ --------------------------
+ OPTIMIZATION STEP:      2
+ --------------------------
+
+ CELL| Volume [angstrom^3]:                                           970.493182
+ CELL| Vector a [angstrom]:      11.993     0.000     0.000   |a| =    11.993389
+ CELL| Vector b [angstrom]:       0.002     8.996     0.000   |b| =     8.995641
+ CELL| Vector c [angstrom]:      -0.000     0.000     8.995   |c| =     8.995358
+ CELL| Angle (b,c), alpha [degree]:                                    89.999990
+ CELL| Angle (a,c), beta  [degree]:                                    90.002250
+ CELL| Angle (a,b), gamma [degree]:                                    89.990146
+ CELL| Numerically orthorhombic:                                              NO
+ CELL| Periodicity                                                           XYZ
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.52121297      -1.85364332      -7.21719102
+ MM_DIPOLE| Moment [Debye]          3.86653733      -4.71149092     -18.34426805
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.007630814040224
+
+ L-BFGS| At iterate    2    f= -7.63081D-03    |proj g|=  5.71120D-03
+
+ OPT| **************************************************************************
+ OPT| Step number                                                              2
+ OPT| Optimization method                                                  LBFGS
+ OPT| Total energy [hartree]                                       -0.0076308140
+ OPT| Internal pressure [bar]                                    -476.9610915839
+ OPT| Effective energy change [hartree]                            -0.0003961567
+ OPT| Decrease in energy                                                     YES
+ OPT| Used time [s]                                                        0.000
+ OPT|
+ OPT| Maximum step size                                             0.0185850803
+ OPT| Convergence limit for maximum step size                       0.0030000000
+ OPT| Maximum step size is converged                                          NO
+ OPT|
+ OPT| RMS step size                                                 0.0072057296
+ OPT| Convergence limit for RMS step size                           0.0015000000
+ OPT| RMS step size is converged                                              NO
+ OPT|
+ OPT| Maximum gradient                                              0.0057112002
+ OPT| Convergence limit for maximum gradient                        0.0004500000
+ OPT| Maximum gradient is converged                                           NO
+ OPT|
+ OPT| RMS gradient                                                  0.0016892402
+ OPT| Convergence limit for RMS gradient                            0.0003000000
+ OPT| RMS gradient is converged                                               NO
+ OPT|
+ OPT| Pressure deviation [bar]                                   -477.9610915839
+ OPT| Pressure tolerance [bar]                                    100.0000000000
+ OPT| Pressure is converged                                                   NO
+ OPT| **************************************************************************
+ OPT| Estimated peak process memory after this step [MiB]                    589
+
+ --------------------------
+ OPTIMIZATION STEP:      3
+ --------------------------
+
+ CELL| Volume [angstrom^3]:                                           970.273595
+ CELL| Vector a [angstrom]:      11.992     0.000     0.000   |a| =    11.991850
+ CELL| Vector b [angstrom]:       0.002     8.995     0.000   |b| =     8.995301
+ CELL| Vector c [angstrom]:      -0.000     0.000     8.995   |c| =     8.994817
+ CELL| Angle (b,c), alpha [degree]:                                    89.999989
+ CELL| Angle (a,c), beta  [degree]:                                    90.001342
+ CELL| Angle (a,b), gamma [degree]:                                    89.988147
+ CELL| Numerically orthorhombic:                                              NO
+ CELL| Periodicity                                                           XYZ
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.53334232       0.73081073      -7.21098348
+ MM_DIPOLE| Moment [Debye]          3.89736706       1.85753541     -18.32849008
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.007733362293312
+
+ L-BFGS| At iterate    3    f= -7.73336D-03    |proj g|=  2.35395D-03
+
+ OPT| **************************************************************************
+ OPT| Step number                                                              3
+ OPT| Optimization method                                                  LBFGS
+ OPT| Total energy [hartree]                                       -0.0077333623
+ OPT| Internal pressure [bar]                                    -410.7608500605
+ OPT| Effective energy change [hartree]                            -0.0001025483
+ OPT| Decrease in energy                                                     YES
+ OPT| Used time [s]                                                        0.000
+ OPT|
+ OPT| Maximum step size                                             0.0134635031
+ OPT| Convergence limit for maximum step size                       0.0030000000
+ OPT| Maximum step size is converged                                          NO
+ OPT|
+ OPT| RMS step size                                                 0.0041496303
+ OPT| Convergence limit for RMS step size                           0.0015000000
+ OPT| RMS step size is converged                                              NO
+ OPT|
+ OPT| Maximum gradient                                              0.0023539455
+ OPT| Convergence limit for maximum gradient                        0.0004500000
+ OPT| Maximum gradient is converged                                           NO
+ OPT|
+ OPT| RMS gradient                                                  0.0010551816
+ OPT| Convergence limit for RMS gradient                            0.0003000000
+ OPT| RMS gradient is converged                                               NO
+ OPT|
+ OPT| Pressure deviation [bar]                                   -411.7608500605
+ OPT| Pressure tolerance [bar]                                    100.0000000000
+ OPT| Pressure is converged                                                   NO
+ OPT| **************************************************************************
+ OPT| Estimated peak process memory after this step [MiB]                    589
+
+ --------------------------
+ OPTIMIZATION STEP:      4
+ --------------------------
+
+ CELL| Volume [angstrom^3]:                                           969.957105
+ CELL| Vector a [angstrom]:      11.989     0.000     0.000   |a| =    11.989076
+ CELL| Vector b [angstrom]:       0.002     8.995     0.000   |b| =     8.995340
+ CELL| Vector c [angstrom]:      -0.000     0.000     8.994   |c| =     8.993924
+ CELL| Angle (b,c), alpha [degree]:                                    89.999976
+ CELL| Angle (a,c), beta  [degree]:                                    90.001551
+ CELL| Angle (a,b), gamma [degree]:                                    89.985684
+ CELL| Numerically orthorhombic:                                              NO
+ CELL| Periodicity                                                           XYZ
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.54846130       7.92817438      -7.21068926
+ MM_DIPOLE| Moment [Debye]          3.93579568      20.15140732     -18.32774224
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.007808750101239
+
+ L-BFGS| At iterate    4    f= -7.80875D-03    |proj g|=  1.93471D-03
+
+ OPT| **************************************************************************
+ OPT| Step number                                                              4
+ OPT| Optimization method                                                  LBFGS
+ OPT| Total energy [hartree]                                       -0.0078087501
+ OPT| Internal pressure [bar]                                    -386.6497817866
+ OPT| Effective energy change [hartree]                            -0.0000753878
+ OPT| Decrease in energy                                                     YES
+ OPT| Used time [s]                                                        0.000
+ OPT|
+ OPT| Maximum step size                                             0.0128652462
+ OPT| Convergence limit for maximum step size                       0.0030000000
+ OPT| Maximum step size is converged                                          NO
+ OPT|
+ OPT| RMS step size                                                 0.0048259704
+ OPT| Convergence limit for RMS step size                           0.0015000000
+ OPT| RMS step size is converged                                              NO
+ OPT|
+ OPT| Maximum gradient                                              0.0019347101
+ OPT| Convergence limit for maximum gradient                        0.0004500000
+ OPT| Maximum gradient is converged                                           NO
+ OPT|
+ OPT| RMS gradient                                                  0.0008069179
+ OPT| Convergence limit for RMS gradient                            0.0003000000
+ OPT| RMS gradient is converged                                               NO
+ OPT|
+ OPT| Pressure deviation [bar]                                   -387.6497817866
+ OPT| Pressure tolerance [bar]                                    100.0000000000
+ OPT| Pressure is converged                                                   NO
+ OPT| **************************************************************************
+ OPT| Estimated peak process memory after this step [MiB]                    589
+
+ --------------------------
+ OPTIMIZATION STEP:      5
+ --------------------------
+
+ CELL| Volume [angstrom^3]:                                           969.354076
+ CELL| Vector a [angstrom]:      11.982     0.000     0.000   |a| =    11.982043
+ CELL| Vector b [angstrom]:       0.003     8.995     0.000   |b| =     8.995475
+ CELL| Vector c [angstrom]:      -0.000     0.000     8.993   |c| =     8.993474
+ CELL| Angle (b,c), alpha [degree]:                                    89.999943
+ CELL| Angle (a,c), beta  [degree]:                                    90.002095
+ CELL| Angle (a,b), gamma [degree]:                                    89.980911
+ CELL| Numerically orthorhombic:                                              NO
+ CELL| Periodicity                                                           XYZ
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.56185411       7.91207742      -7.21191843
+ MM_DIPOLE| Moment [Debye]          3.96983680      20.11049293     -18.33086647
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.007890047579050
+
+ L-BFGS| At iterate    5    f= -7.89005D-03    |proj g|=  1.81211D-03
+
+ OPT| **************************************************************************
+ OPT| Step number                                                              5
+ OPT| Optimization method                                                  LBFGS
+ OPT| Total energy [hartree]                                       -0.0078900476
+ OPT| Internal pressure [bar]                                    -403.1643340426
+ OPT| Effective energy change [hartree]                            -0.0000812975
+ OPT| Decrease in energy                                                     YES
+ OPT| Used time [s]                                                        0.000
+ OPT|
+ OPT| Maximum step size                                             0.0149702980
+ OPT| Convergence limit for maximum step size                       0.0030000000
+ OPT| Maximum step size is converged                                          NO
+ OPT|
+ OPT| RMS step size                                                 0.0069573713
+ OPT| Convergence limit for RMS step size                           0.0015000000
+ OPT| RMS step size is converged                                              NO
+ OPT|
+ OPT| Maximum gradient                                              0.0018121100
+ OPT| Convergence limit for maximum gradient                        0.0004500000
+ OPT| Maximum gradient is converged                                           NO
+ OPT|
+ OPT| RMS gradient                                                  0.0007469127
+ OPT| Convergence limit for RMS gradient                            0.0003000000
+ OPT| RMS gradient is converged                                               NO
+ OPT|
+ OPT| Pressure deviation [bar]                                   -404.1643340426
+ OPT| Pressure tolerance [bar]                                    100.0000000000
+ OPT| Pressure is converged                                                   NO
+ OPT| **************************************************************************
+ OPT| Estimated peak process memory after this step [MiB]                    589
+
+ --------------------------
+ OPTIMIZATION STEP:      6
+ --------------------------
+
+ CELL| Volume [angstrom^3]:                                           967.691600
+ CELL| Vector a [angstrom]:      11.961     0.000     0.000   |a| =    11.961411
+ CELL| Vector b [angstrom]:       0.005     8.996     0.000   |b| =     8.995705
+ CELL| Vector c [angstrom]:      -0.001     0.000     8.993   |c| =     8.993307
+ CELL| Angle (b,c), alpha [degree]:                                    89.999737
+ CELL| Angle (a,c), beta  [degree]:                                    90.004945
+ CELL| Angle (a,b), gamma [degree]:                                    89.968486
+ CELL| Numerically orthorhombic:                                              NO
+ CELL| Periodicity                                                           XYZ
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.58605022       7.86516314      -7.22307615
+ MM_DIPOLE| Moment [Debye]          4.03133716      19.99124875     -18.35922657
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.008047187686375
+
+ L-BFGS| At iterate    6    f= -8.04719D-03    |proj g|=  3.10212D-03
+
+ OPT| **************************************************************************
+ OPT| Step number                                                              6
+ OPT| Optimization method                                                  LBFGS
+ OPT| Total energy [hartree]                                       -0.0080471877
+ OPT| Internal pressure [bar]                                    -457.8650109931
+ OPT| Effective energy change [hartree]                            -0.0001571401
+ OPT| Decrease in energy                                                     YES
+ OPT| Used time [s]                                                        0.000
+ OPT|
+ OPT| Maximum step size                                             0.0409312473
+ OPT| Convergence limit for maximum step size                       0.0030000000
+ OPT| Maximum step size is converged                                          NO
+ OPT|
+ OPT| RMS step size                                                 0.0180417539
+ OPT| Convergence limit for RMS step size                           0.0015000000
+ OPT| RMS step size is converged                                              NO
+ OPT|
+ OPT| Maximum gradient                                              0.0031021154
+ OPT| Convergence limit for maximum gradient                        0.0004500000
+ OPT| Maximum gradient is converged                                           NO
+ OPT|
+ OPT| RMS gradient                                                  0.0011684540
+ OPT| Convergence limit for RMS gradient                            0.0003000000
+ OPT| RMS gradient is converged                                               NO
+ OPT|
+ OPT| Pressure deviation [bar]                                   -458.8650109931
+ OPT| Pressure tolerance [bar]                                    100.0000000000
+ OPT| Pressure is converged                                                   NO
+ OPT| **************************************************************************
+ OPT| Estimated peak process memory after this step [MiB]                    589
+
+ --------------------------
+ OPTIMIZATION STEP:      7
+ --------------------------
+
+ CELL| Volume [angstrom^3]:                                           964.242227
+ CELL| Vector a [angstrom]:      11.919     0.000     0.000   |a| =    11.918592
+ CELL| Vector b [angstrom]:       0.009     8.995     0.000   |b| =     8.995297
+ CELL| Vector c [angstrom]:      -0.002     0.000     8.994   |c| =     8.993855
+ CELL| Angle (b,c), alpha [degree]:                                    89.999053
+ CELL| Angle (a,c), beta  [degree]:                                    90.010826
+ CELL| Angle (a,b), gamma [degree]:                                    89.944457
+ CELL| Numerically orthorhombic:                                              NO
+ CELL| Periodicity                                                           XYZ
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.61417008       7.76791841      -7.24605283
+ MM_DIPOLE| Moment [Debye]          4.10281072      19.74407731     -18.41762745
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.008292224782216
+
+ L-BFGS| At iterate    7    f= -8.29222D-03    |proj g|=  6.20437D-03
+
+ OPT| **************************************************************************
+ OPT| Step number                                                              7
+ OPT| Optimization method                                                  LBFGS
+ OPT| Total energy [hartree]                                       -0.0082922248
+ OPT| Internal pressure [bar]                                    -392.9633761533
+ OPT| Effective energy change [hartree]                            -0.0002450371
+ OPT| Decrease in energy                                                     YES
+ OPT| Used time [s]                                                        0.000
+ OPT|
+ OPT| Maximum step size                                             0.0834324363
+ OPT| Convergence limit for maximum step size                       0.0030000000
+ OPT| Maximum step size is converged                                          NO
+ OPT|
+ OPT| RMS step size                                                 0.0349817890
+ OPT| Convergence limit for RMS step size                           0.0015000000
+ OPT| RMS step size is converged                                              NO
+ OPT|
+ OPT| Maximum gradient                                              0.0062043705
+ OPT| Convergence limit for maximum gradient                        0.0004500000
+ OPT| Maximum gradient is converged                                           NO
+ OPT|
+ OPT| RMS gradient                                                  0.0017769921
+ OPT| Convergence limit for RMS gradient                            0.0003000000
+ OPT| RMS gradient is converged                                               NO
+ OPT|
+ OPT| Pressure deviation [bar]                                   -393.9633761533
+ OPT| Pressure tolerance [bar]                                    100.0000000000
+ OPT| Pressure is converged                                                   NO
+ OPT| **************************************************************************
+ OPT| Estimated peak process memory after this step [MiB]                    589
+
+ --------------------------
+ OPTIMIZATION STEP:      8
+ --------------------------
+
+ CELL| Volume [angstrom^3]:                                           957.608896
+ CELL| Vector a [angstrom]:      11.832     0.000     0.000   |a| =    11.831574
+ CELL| Vector b [angstrom]:       0.015     8.996     0.000   |b| =     8.995626
+ CELL| Vector c [angstrom]:      -0.004     0.001     8.997   |c| =     8.997356
+ CELL| Angle (b,c), alpha [degree]:                                    89.995804
+ CELL| Angle (a,c), beta  [degree]:                                    90.025652
+ CELL| Angle (a,b), gamma [degree]:                                    89.901622
+ CELL| Numerically orthorhombic:                                              NO
+ CELL| Periodicity                                                           XYZ
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.66728651       7.60163488      -7.31244854
+ MM_DIPOLE| Moment [Debye]          4.23781919      19.32142678     -18.58638850
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.007874858625022
+
+ CELL| Volume [angstrom^3]:                                           962.030887
+ CELL| Vector a [angstrom]:      11.890     0.000     0.000   |a| =    11.889574
+ CELL| Vector b [angstrom]:       0.011     8.995     0.000   |b| =     8.995406
+ CELL| Vector c [angstrom]:      -0.002     0.000     8.995   |c| =     8.995023
+ CELL| Angle (b,c), alpha [degree]:                                    89.997967
+ CELL| Angle (a,c), beta  [degree]:                                    90.015771
+ CELL| Angle (a,b), gamma [degree]:                                    89.930172
+ CELL| Numerically orthorhombic:                                              NO
+ CELL| Periodicity                                                           XYZ
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.63200049       7.71247034      -7.26818816
+ MM_DIPOLE| Moment [Debye]          4.14813110      19.60314240     -18.47388984
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.008414847394074
+
+ L-BFGS| At iterate    8    f= -8.41485D-03    |proj g|=  7.65386D-03
+
+ OPT| **************************************************************************
+ OPT| Step number                                                              8
+ OPT| Optimization method                                                  LBFGS
+ OPT| Total energy [hartree]                                       -0.0084148474
+ OPT| Internal pressure [bar]                                    -689.1340490896
+ OPT| Effective energy change [hartree]                            -0.0001226226
+ OPT| Decrease in energy                                                     YES
+ OPT| Used time [s]                                                        0.000
+ OPT|
+ OPT| Maximum step size                                             0.0548352025
+ OPT| Convergence limit for maximum step size                       0.0030000000
+ OPT| Maximum step size is converged                                          NO
+ OPT|
+ OPT| RMS step size                                                 0.0225726867
+ OPT| Convergence limit for RMS step size                           0.0015000000
+ OPT| RMS step size is converged                                              NO
+ OPT|
+ OPT| Maximum gradient                                              0.0076538588
+ OPT| Convergence limit for maximum gradient                        0.0004500000
+ OPT| Maximum gradient is converged                                           NO
+ OPT|
+ OPT| RMS gradient                                                  0.0023153756
+ OPT| Convergence limit for RMS gradient                            0.0003000000
+ OPT| RMS gradient is converged                                               NO
+ OPT|
+ OPT| Pressure deviation [bar]                                   -690.1340490896
+ OPT| Pressure tolerance [bar]                                    100.0000000000
+ OPT| Pressure is converged                                                   NO
+ OPT| **************************************************************************
+ OPT| Estimated peak process memory after this step [MiB]                    589
+
+ --------------------------
+ OPTIMIZATION STEP:      9
+ --------------------------
+
+ CELL| Volume [angstrom^3]:                                           958.600874
+ CELL| Vector a [angstrom]:      11.845     0.000     0.000   |a| =    11.845065
+ CELL| Vector b [angstrom]:       0.014     8.995     0.000   |b| =     8.994853
+ CELL| Vector c [angstrom]:      -0.004     0.001     8.997   |c| =     8.997191
+ CELL| Angle (b,c), alpha [degree]:                                    89.996435
+ CELL| Angle (a,c), beta  [degree]:                                    90.022587
+ CELL| Angle (a,b), gamma [degree]:                                    89.909189
+ CELL| Numerically orthorhombic:                                              NO
+ CELL| Periodicity                                                           XYZ
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.62758735       7.63181306      -7.29635922
+ MM_DIPOLE| Moment [Debye]          4.13691401      19.39813208     -18.54549353
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.008733680266617
+
+ L-BFGS| At iterate    9    f= -8.73368D-03    |proj g|=  4.87977D-03
+
+ OPT| **************************************************************************
+ OPT| Step number                                                              9
+ OPT| Optimization method                                                  LBFGS
+ OPT| Total energy [hartree]                                       -0.0087336803
+ OPT| Internal pressure [bar]                                    -700.9688862213
+ OPT| Effective energy change [hartree]                            -0.0003188329
+ OPT| Decrease in energy                                                     YES
+ OPT| Used time [s]                                                        0.000
+ OPT|
+ OPT| Maximum step size                                             0.0945357725
+ OPT| Convergence limit for maximum step size                       0.0030000000
+ OPT| Maximum step size is converged                                          NO
+ OPT|
+ OPT| RMS step size                                                 0.0333886696
+ OPT| Convergence limit for RMS step size                           0.0015000000
+ OPT| RMS step size is converged                                              NO
+ OPT|
+ OPT| Maximum gradient                                              0.0048797720
+ OPT| Convergence limit for maximum gradient                        0.0004500000
+ OPT| Maximum gradient is converged                                           NO
+ OPT|
+ OPT| RMS gradient                                                  0.0018606233
+ OPT| Convergence limit for RMS gradient                            0.0003000000
+ OPT| RMS gradient is converged                                               NO
+ OPT|
+ OPT| Pressure deviation [bar]                                   -701.9688862213
+ OPT| Pressure tolerance [bar]                                    100.0000000000
+ OPT| Pressure is converged                                                   NO
+ OPT| **************************************************************************
+ OPT| Estimated peak process memory after this step [MiB]                    589
+
+ --------------------------
+ OPTIMIZATION STEP:     10
+ --------------------------
+
+ CELL| Volume [angstrom^3]:                                           953.125344
+ CELL| Vector a [angstrom]:      11.776     0.000     0.000   |a| =    11.776398
+ CELL| Vector b [angstrom]:       0.019     8.992     0.000   |b| =     8.991987
+ CELL| Vector c [angstrom]:      -0.005     0.001     9.001   |c| =     9.000837
+ CELL| Angle (b,c), alpha [degree]:                                    89.995315
+ CELL| Angle (a,c), beta  [degree]:                                    90.033952
+ CELL| Angle (a,b), gamma [degree]:                                    89.881386
+ CELL| Numerically orthorhombic:                                              NO
+ CELL| Periodicity                                                           XYZ
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.62233204       7.54879193      -7.32001517
+ MM_DIPOLE| Moment [Debye]          4.12355634      19.18711342     -18.60562096
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.008948469327363
+
+ L-BFGS| At iterate   10    f= -8.94847D-03    |proj g|=  6.27463D-03
+
+ OPT| **************************************************************************
+ OPT| Step number                                                             10
+ OPT| Optimization method                                                  LBFGS
+ OPT| Total energy [hartree]                                       -0.0089484693
+ OPT| Internal pressure [bar]                                    -479.5019094497
+ OPT| Effective energy change [hartree]                            -0.0002147891
+ OPT| Decrease in energy                                                     YES
+ OPT| Used time [s]                                                        0.000
+ OPT|
+ OPT| Maximum step size                                             0.1364043777
+ OPT| Convergence limit for maximum step size                       0.0030000000
+ OPT| Maximum step size is converged                                          NO
+ OPT|
+ OPT| RMS step size                                                 0.0459481533
+ OPT| Convergence limit for RMS step size                           0.0015000000
+ OPT| RMS step size is converged                                              NO
+ OPT|
+ OPT| Maximum gradient                                              0.0062746276
+ OPT| Convergence limit for maximum gradient                        0.0004500000
+ OPT| Maximum gradient is converged                                           NO
+ OPT|
+ OPT| RMS gradient                                                  0.0026710132
+ OPT| Convergence limit for RMS gradient                            0.0003000000
+ OPT| RMS gradient is converged                                               NO
+ OPT|
+ OPT| Pressure deviation [bar]                                   -480.5019094497
+ OPT| Pressure tolerance [bar]                                    100.0000000000
+ OPT| Pressure is converged                                                   NO
+ OPT| **************************************************************************
+ OPT| Estimated peak process memory after this step [MiB]                    589
+
+ --------------------------
+ OPTIMIZATION STEP:     11
+ --------------------------
+
+ CELL| Volume [angstrom^3]:                                           951.605937
+ CELL| Vector a [angstrom]:      11.757     0.000     0.000   |a| =    11.756737
+ CELL| Vector b [angstrom]:       0.020     8.992     0.000   |b| =     8.991917
+ CELL| Vector c [angstrom]:      -0.006     0.001     9.002   |c| =     9.001589
+ CELL| Angle (b,c), alpha [degree]:                                    89.994186
+ CELL| Angle (a,c), beta  [degree]:                                    90.041028
+ CELL| Angle (a,b), gamma [degree]:                                    89.875238
+ CELL| Numerically orthorhombic:                                              NO
+ CELL| Periodicity                                                           XYZ
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.60538193       7.55159230      -7.33839504
+ MM_DIPOLE| Moment [Debye]          4.08047346      19.19423124     -18.65233792
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.009120764704687
+
+ L-BFGS| At iterate   11    f= -9.12076D-03    |proj g|=  4.46963D-03
+
+ OPT| **************************************************************************
+ OPT| Step number                                                             11
+ OPT| Optimization method                                                  LBFGS
+ OPT| Total energy [hartree]                                       -0.0091207647
+ OPT| Internal pressure [bar]                                    -327.1741271090
+ OPT| Effective energy change [hartree]                            -0.0001722954
+ OPT| Decrease in energy                                                     YES
+ OPT| Used time [s]                                                        0.000
+ OPT|
+ OPT| Maximum step size                                             0.0404985800
+ OPT| Convergence limit for maximum step size                       0.0030000000
+ OPT| Maximum step size is converged                                          NO
+ OPT|
+ OPT| RMS step size                                                 0.0133593884
+ OPT| Convergence limit for RMS step size                           0.0015000000
+ OPT| RMS step size is converged                                              NO
+ OPT|
+ OPT| Maximum gradient                                              0.0044696336
+ OPT| Convergence limit for maximum gradient                        0.0004500000
+ OPT| Maximum gradient is converged                                           NO
+ OPT|
+ OPT| RMS gradient                                                  0.0015399648
+ OPT| Convergence limit for RMS gradient                            0.0003000000
+ OPT| RMS gradient is converged                                               NO
+ OPT|
+ OPT| Pressure deviation [bar]                                   -328.1741271090
+ OPT| Pressure tolerance [bar]                                    100.0000000000
+ OPT| Pressure is converged                                                   NO
+ OPT| **************************************************************************
+ OPT| Estimated peak process memory after this step [MiB]                    589
+
+ --------------------------
+ OPTIMIZATION STEP:     12
+ --------------------------
+
+ CELL| Volume [angstrom^3]:                                           949.302253
+ CELL| Vector a [angstrom]:      11.728     0.000     0.000   |a| =    11.727876
+ CELL| Vector b [angstrom]:       0.022     8.992     0.000   |b| =     8.991759
+ CELL| Vector c [angstrom]:      -0.007     0.001     9.002   |c| =     9.002059
+ CELL| Angle (b,c), alpha [degree]:                                    89.993781
+ CELL| Angle (a,c), beta  [degree]:                                    90.046616
+ CELL| Angle (a,b), gamma [degree]:                                    89.862985
+ CELL| Numerically orthorhombic:                                              NO
+ CELL| Periodicity                                                           XYZ
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.61140087       4.93113539      -7.34704886
+ MM_DIPOLE| Moment [Debye]          4.09577208      12.53369479     -18.67433373
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.009226036232960
+
+ L-BFGS| At iterate   12    f= -9.22604D-03    |proj g|=  2.49700D-03
+
+ OPT| **************************************************************************
+ OPT| Step number                                                             12
+ OPT| Optimization method                                                  LBFGS
+ OPT| Total energy [hartree]                                       -0.0092260362
+ OPT| Internal pressure [bar]                                    -552.9273858040
+ OPT| Effective energy change [hartree]                            -0.0001052715
+ OPT| Decrease in energy                                                     YES
+ OPT| Used time [s]                                                        0.000
+ OPT|
+ OPT| Maximum step size                                             0.0545395688
+ OPT| Convergence limit for maximum step size                       0.0030000000
+ OPT| Maximum step size is converged                                          NO
+ OPT|
+ OPT| RMS step size                                                 0.0197887970
+ OPT| Convergence limit for RMS step size                           0.0015000000
+ OPT| RMS step size is converged                                              NO
+ OPT|
+ OPT| Maximum gradient                                              0.0024970032
+ OPT| Convergence limit for maximum gradient                        0.0004500000
+ OPT| Maximum gradient is converged                                           NO
+ OPT|
+ OPT| RMS gradient                                                  0.0010410128
+ OPT| Convergence limit for RMS gradient                            0.0003000000
+ OPT| RMS gradient is converged                                               NO
+ OPT|
+ OPT| Pressure deviation [bar]                                   -553.9273858040
+ OPT| Pressure tolerance [bar]                                    100.0000000000
+ OPT| Pressure is converged                                                   NO
+ OPT| **************************************************************************
+ OPT| Estimated peak process memory after this step [MiB]                    589
+
+ --------------------------
+ OPTIMIZATION STEP:     13
+ --------------------------
+
+ CELL| Volume [angstrom^3]:                                           945.377276
+ CELL| Vector a [angstrom]:      11.680     0.000     0.000   |a| =    11.680461
+ CELL| Vector b [angstrom]:       0.024     8.991     0.000   |b| =     8.990572
+ CELL| Vector c [angstrom]:      -0.009     0.001     9.002   |c| =     9.002428
+ CELL| Angle (b,c), alpha [degree]:                                    89.993564
+ CELL| Angle (a,c), beta  [degree]:                                    90.059176
+ CELL| Angle (a,b), gamma [degree]:                                    89.846038
+ CELL| Numerically orthorhombic:                                              NO
+ CELL| Periodicity                                                           XYZ
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.63648821       7.50386366      -7.35481003
+ MM_DIPOLE| Moment [Debye]          4.15953774      19.07291717     -18.69406065
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.009405735792199
+
+ L-BFGS| At iterate   13    f= -9.40574D-03    |proj g|=  3.23698D-03
+
+ OPT| **************************************************************************
+ OPT| Step number                                                             13
+ OPT| Optimization method                                                  LBFGS
+ OPT| Total energy [hartree]                                       -0.0094057358
+ OPT| Internal pressure [bar]                                    -537.9461383310
+ OPT| Effective energy change [hartree]                            -0.0001796996
+ OPT| Decrease in energy                                                     YES
+ OPT| Used time [s]                                                        0.000
+ OPT|
+ OPT| Maximum step size                                             0.0896011845
+ OPT| Convergence limit for maximum step size                       0.0030000000
+ OPT| Maximum step size is converged                                          NO
+ OPT|
+ OPT| RMS step size                                                 0.0294300511
+ OPT| Convergence limit for RMS step size                           0.0015000000
+ OPT| RMS step size is converged                                              NO
+ OPT|
+ OPT| Maximum gradient                                              0.0032369759
+ OPT| Convergence limit for maximum gradient                        0.0004500000
+ OPT| Maximum gradient is converged                                           NO
+ OPT|
+ OPT| RMS gradient                                                  0.0012700698
+ OPT| Convergence limit for RMS gradient                            0.0003000000
+ OPT| RMS gradient is converged                                               NO
+ OPT|
+ OPT| Pressure deviation [bar]                                   -538.9461383310
+ OPT| Pressure tolerance [bar]                                    100.0000000000
+ OPT| Pressure is converged                                                   NO
+ OPT| **************************************************************************
+ OPT| Estimated peak process memory after this step [MiB]                    589
+
+ --------------------------
+ OPTIMIZATION STEP:     14
+ --------------------------
+
+ CELL| Volume [angstrom^3]:                                           931.689863
+ CELL| Vector a [angstrom]:      11.514     0.000     0.000   |a| =    11.513563
+ CELL| Vector b [angstrom]:       0.033     8.986     0.000   |b| =     8.985896
+ CELL| Vector c [angstrom]:      -0.017     0.001     9.005   |c| =     9.005420
+ CELL| Angle (b,c), alpha [degree]:                                    89.991102
+ CELL| Angle (a,c), beta  [degree]:                                    90.106152
+ CELL| Angle (a,b), gamma [degree]:                                    89.787748
+ CELL| Numerically orthorhombic:                                              NO
+ CELL| Periodicity                                                           XYZ
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.69378881       7.44183094      -7.40847578
+ MM_DIPOLE| Moment [Debye]          4.30518133      18.91524573     -18.83046538
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.009672978259185
+
+ L-BFGS| At iterate   14    f= -9.67298D-03    |proj g|=  6.54791D-03
+
+ OPT| **************************************************************************
+ OPT| Step number                                                             14
+ OPT| Optimization method                                                  LBFGS
+ OPT| Total energy [hartree]                                       -0.0096729783
+ OPT| Internal pressure [bar]                                    -978.4080746211
+ OPT| Effective energy change [hartree]                            -0.0002672425
+ OPT| Decrease in energy                                                     YES
+ OPT| Used time [s]                                                        0.000
+ OPT|
+ OPT| Maximum step size                                             0.3153923584
+ OPT| Convergence limit for maximum step size                       0.0030000000
+ OPT| Maximum step size is converged                                          NO
+ OPT|
+ OPT| RMS step size                                                 0.1025635797
+ OPT| Convergence limit for RMS step size                           0.0015000000
+ OPT| RMS step size is converged                                              NO
+ OPT|
+ OPT| Maximum gradient                                              0.0065479090
+ OPT| Convergence limit for maximum gradient                        0.0004500000
+ OPT| Maximum gradient is converged                                           NO
+ OPT|
+ OPT| RMS gradient                                                  0.0027381964
+ OPT| Convergence limit for RMS gradient                            0.0003000000
+ OPT| RMS gradient is converged                                               NO
+ OPT|
+ OPT| Pressure deviation [bar]                                   -979.4080746211
+ OPT| Pressure tolerance [bar]                                    100.0000000000
+ OPT| Pressure is converged                                                   NO
+ OPT| **************************************************************************
+ OPT| Estimated peak process memory after this step [MiB]                    589
+
+ --------------------------
+ OPTIMIZATION STEP:     15
+ --------------------------
+
+ CELL| Volume [angstrom^3]:                                           925.106570
+ CELL| Vector a [angstrom]:      11.436     0.000     0.000   |a| =    11.436339
+ CELL| Vector b [angstrom]:       0.036     8.982     0.000   |b| =     8.982238
+ CELL| Vector c [angstrom]:      -0.022     0.002     9.006   |c| =     9.005855
+ CELL| Angle (b,c), alpha [degree]:                                    89.990875
+ CELL| Angle (a,c), beta  [degree]:                                    90.137742
+ CELL| Angle (a,b), gamma [degree]:                                    89.770093
+ CELL| Numerically orthorhombic:                                              NO
+ CELL| Periodicity                                                           XYZ
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.69088212       0.32242989      -7.40918350
+ MM_DIPOLE| Moment [Debye]          4.29779325       0.81953495     -18.83226421
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.010050789086692
+
+ L-BFGS| At iterate   15    f= -1.00508D-02    |proj g|=  1.37990D-02
+
+ OPT| **************************************************************************
+ OPT| Step number                                                             15
+ OPT| Optimization method                                                  LBFGS
+ OPT| Total energy [hartree]                                       -0.0100507891
+ OPT| Internal pressure [bar]                                    -406.1221465828
+ OPT| Effective energy change [hartree]                            -0.0003778108
+ OPT| Decrease in energy                                                     YES
+ OPT| Used time [s]                                                        0.000
+ OPT|
+ OPT| Maximum step size                                             0.1459326582
+ OPT| Convergence limit for maximum step size                       0.0030000000
+ OPT| Maximum step size is converged                                          NO
+ OPT|
+ OPT| RMS step size                                                 0.0467585457
+ OPT| Convergence limit for RMS step size                           0.0015000000
+ OPT| RMS step size is converged                                              NO
+ OPT|
+ OPT| Maximum gradient                                              0.0137990361
+ OPT| Convergence limit for maximum gradient                        0.0004500000
+ OPT| Maximum gradient is converged                                           NO
+ OPT|
+ OPT| RMS gradient                                                  0.0039402774
+ OPT| Convergence limit for RMS gradient                            0.0003000000
+ OPT| RMS gradient is converged                                               NO
+ OPT|
+ OPT| Pressure deviation [bar]                                   -407.1221465828
+ OPT| Pressure tolerance [bar]                                    100.0000000000
+ OPT| Pressure is converged                                                   NO
+ OPT| **************************************************************************
+ OPT| Estimated peak process memory after this step [MiB]                    589
+
+ --------------------------
+ OPTIMIZATION STEP:     16
+ --------------------------
+
+ CELL| Volume [angstrom^3]:                                           921.432884
+ CELL| Vector a [angstrom]:      11.392     0.000     0.000   |a| =    11.392191
+ CELL| Vector b [angstrom]:       0.037     8.980     0.000   |b| =     8.980043
+ CELL| Vector c [angstrom]:      -0.025     0.002     9.007   |c| =     9.007069
+ CELL| Angle (b,c), alpha [degree]:                                    89.989934
+ CELL| Angle (a,c), beta  [degree]:                                    90.159002
+ CELL| Angle (a,b), gamma [degree]:                                    89.762221
+ CELL| Numerically orthorhombic:                                              NO
+ CELL| Periodicity                                                           XYZ
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.68827925      -2.21056563      -7.42788443
+ MM_DIPOLE| Moment [Debye]          4.29117741      -5.61869685     -18.87979723
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.010444831103743
+
+ L-BFGS| At iterate   16    f= -1.04448D-02    |proj g|=  7.85226D-03
+
+ OPT| **************************************************************************
+ OPT| Step number                                                             16
+ OPT| Optimization method                                                  LBFGS
+ OPT| Total energy [hartree]                                       -0.0104448311
+ OPT| Internal pressure [bar]                                    -294.9429694887
+ OPT| Effective energy change [hartree]                            -0.0003940420
+ OPT| Decrease in energy                                                     YES
+ OPT| Used time [s]                                                        0.000
+ OPT|
+ OPT| Maximum step size                                             0.0834272566
+ OPT| Convergence limit for maximum step size                       0.0030000000
+ OPT| Maximum step size is converged                                          NO
+ OPT|
+ OPT| RMS step size                                                 0.0268282746
+ OPT| Convergence limit for RMS step size                           0.0015000000
+ OPT| RMS step size is converged                                              NO
+ OPT|
+ OPT| Maximum gradient                                              0.0078522633
+ OPT| Convergence limit for maximum gradient                        0.0004500000
+ OPT| Maximum gradient is converged                                           NO
+ OPT|
+ OPT| RMS gradient                                                  0.0022990197
+ OPT| Convergence limit for RMS gradient                            0.0003000000
+ OPT| RMS gradient is converged                                               NO
+ OPT|
+ OPT| Pressure deviation [bar]                                   -295.9429694887
+ OPT| Pressure tolerance [bar]                                    100.0000000000
+ OPT| Pressure is converged                                                   NO
+ OPT| **************************************************************************
+ OPT| Estimated peak process memory after this step [MiB]                    589
+
+ --------------------------
+ OPTIMIZATION STEP:     17
+ --------------------------
+
+ CELL| Volume [angstrom^3]:                                           914.085915
+ CELL| Vector a [angstrom]:      11.304     0.000     0.000   |a| =    11.303830
+ CELL| Vector b [angstrom]:       0.039     8.976     0.000   |b| =     8.975686
+ CELL| Vector c [angstrom]:      -0.032     0.002     9.009   |c| =     9.009500
+ CELL| Angle (b,c), alpha [degree]:                                    89.988920
+ CELL| Angle (a,c), beta  [degree]:                                    90.205601
+ CELL| Angle (a,b), gamma [degree]:                                    89.751203
+ CELL| Numerically orthorhombic:                                              NO
+ CELL| Periodicity                                                           XYZ
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.68571427      -6.67269862      -7.45938912
+ MM_DIPOLE| Moment [Debye]          4.28465789     -16.96030655     -18.95987417
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.010759568546876
+
+ L-BFGS| At iterate   17    f= -1.07596D-02    |proj g|=  7.17246D-03
+
+ OPT| **************************************************************************
+ OPT| Step number                                                             17
+ OPT| Optimization method                                                  LBFGS
+ OPT| Total energy [hartree]                                       -0.0107595685
+ OPT| Internal pressure [bar]                                    -375.5910149224
+ OPT| Effective energy change [hartree]                            -0.0003147374
+ OPT| Decrease in energy                                                     YES
+ OPT| Used time [s]                                                        0.000
+ OPT|
+ OPT| Maximum step size                                             0.1669781509
+ OPT| Convergence limit for maximum step size                       0.0030000000
+ OPT| Maximum step size is converged                                          NO
+ OPT|
+ OPT| RMS step size                                                 0.0554969592
+ OPT| Convergence limit for RMS step size                           0.0015000000
+ OPT| RMS step size is converged                                              NO
+ OPT|
+ OPT| Maximum gradient                                              0.0071724608
+ OPT| Convergence limit for maximum gradient                        0.0004500000
+ OPT| Maximum gradient is converged                                           NO
+ OPT|
+ OPT| RMS gradient                                                  0.0020942278
+ OPT| Convergence limit for RMS gradient                            0.0003000000
+ OPT| RMS gradient is converged                                               NO
+ OPT|
+ OPT| Pressure deviation [bar]                                   -376.5910149224
+ OPT| Pressure tolerance [bar]                                    100.0000000000
+ OPT| Pressure is converged                                                   NO
+ OPT| **************************************************************************
+ OPT| Estimated peak process memory after this step [MiB]                    589
+
+ --------------------------
+ OPTIMIZATION STEP:     18
+ --------------------------
+
+ CELL| Volume [angstrom^3]:                                           920.061867
+ CELL| Vector a [angstrom]:      11.376     0.000     0.000   |a| =    11.375974
+ CELL| Vector b [angstrom]:       0.034     8.978     0.000   |b| =     8.978211
+ CELL| Vector c [angstrom]:      -0.030     0.002     9.008   |c| =     9.008328
+ CELL| Angle (b,c), alpha [degree]:                                    89.989381
+ CELL| Angle (a,c), beta  [degree]:                                    90.188331
+ CELL| Angle (a,b), gamma [degree]:                                    89.780179
+ CELL| Numerically orthorhombic:                                              NO
+ CELL| Periodicity                                                           XYZ
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.66260235      -6.64110537      -7.43896802
+ MM_DIPOLE| Moment [Debye]          4.22591325     -16.88000453     -18.90796892
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.010781635381453
+
+ L-BFGS| At iterate   18    f= -1.07816D-02    |proj g|=  6.35580D-03
+
+ OPT| **************************************************************************
+ OPT| Step number                                                             18
+ OPT| Optimization method                                                  LBFGS
+ OPT| Total energy [hartree]                                       -0.0107816354
+ OPT| Internal pressure [bar]                                     -81.6037791366
+ OPT| Effective energy change [hartree]                            -0.0000220668
+ OPT| Decrease in energy                                                     YES
+ OPT| Used time [s]                                                        0.000
+ OPT|
+ OPT| Maximum step size                                             0.1363328641
+ OPT| Convergence limit for maximum step size                       0.0030000000
+ OPT| Maximum step size is converged                                          NO
+ OPT|
+ OPT| RMS step size                                                 0.0457897437
+ OPT| Convergence limit for RMS step size                           0.0015000000
+ OPT| RMS step size is converged                                              NO
+ OPT|
+ OPT| Maximum gradient                                              0.0063557961
+ OPT| Convergence limit for maximum gradient                        0.0004500000
+ OPT| Maximum gradient is converged                                           NO
+ OPT|
+ OPT| RMS gradient                                                  0.0019793704
+ OPT| Convergence limit for RMS gradient                            0.0003000000
+ OPT| RMS gradient is converged                                               NO
+ OPT|
+ OPT| Pressure deviation [bar]                                    -82.6037791366
+ OPT| Pressure tolerance [bar]                                    100.0000000000
+ OPT| Pressure is converged                                                  YES
+ OPT| **************************************************************************
+ OPT| Estimated peak process memory after this step [MiB]                    589
+
+ --------------------------
+ OPTIMIZATION STEP:     19
+ --------------------------
+
+ CELL| Volume [angstrom^3]:                                           916.399344
+ CELL| Vector a [angstrom]:      11.331     0.000     0.000   |a| =    11.331359
+ CELL| Vector b [angstrom]:       0.036     8.977     0.000   |b| =     8.976931
+ CELL| Vector c [angstrom]:      -0.032     0.002     9.009   |c| =     9.009095
+ CELL| Angle (b,c), alpha [degree]:                                    89.988383
+ CELL| Angle (a,c), beta  [degree]:                                    90.203762
+ CELL| Angle (a,b), gamma [degree]:                                    89.768963
+ CELL| Numerically orthorhombic:                                              NO
+ CELL| Periodicity                                                           XYZ
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.73000180       7.75115692      -7.44238991
+ MM_DIPOLE| Moment [Debye]          4.39722556      19.70147388     -18.91666648
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.010907018353602
+
+ L-BFGS| At iterate   19    f= -1.09070D-02    |proj g|=  2.22684D-03
+
+ OPT| **************************************************************************
+ OPT| Step number                                                             19
+ OPT| Optimization method                                                  LBFGS
+ OPT| Total energy [hartree]                                       -0.0109070184
+ OPT| Internal pressure [bar]                                    -287.9144858531
+ OPT| Effective energy change [hartree]                            -0.0001253830
+ OPT| Decrease in energy                                                     YES
+ OPT| Used time [s]                                                        0.000
+ OPT|
+ OPT| Maximum step size                                             0.0843104239
+ OPT| Convergence limit for maximum step size                       0.0030000000
+ OPT| Maximum step size is converged                                          NO
+ OPT|
+ OPT| RMS step size                                                 0.0259608852
+ OPT| Convergence limit for RMS step size                           0.0015000000
+ OPT| RMS step size is converged                                              NO
+ OPT|
+ OPT| Maximum gradient                                              0.0022268405
+ OPT| Convergence limit for maximum gradient                        0.0004500000
+ OPT| Maximum gradient is converged                                           NO
+ OPT|
+ OPT| RMS gradient                                                  0.0006228888
+ OPT| Convergence limit for RMS gradient                            0.0003000000
+ OPT| RMS gradient is converged                                               NO
+ OPT|
+ OPT| Pressure deviation [bar]                                   -288.9144858531
+ OPT| Pressure tolerance [bar]                                    100.0000000000
+ OPT| Pressure is converged                                                   NO
+ OPT| **************************************************************************
+ OPT| Estimated peak process memory after this step [MiB]                    589
+
+ --------------------------
+ OPTIMIZATION STEP:     20
+ --------------------------
+
+ CELL| Volume [angstrom^3]:                                           914.242419
+ CELL| Vector a [angstrom]:      11.305     0.000     0.000   |a| =    11.305164
+ CELL| Vector b [angstrom]:       0.036     8.976     0.000   |b| =     8.975921
+ CELL| Vector c [angstrom]:      -0.034     0.002     9.010   |c| =     9.009738
+ CELL| Angle (b,c), alpha [degree]:                                    89.987587
+ CELL| Angle (a,c), beta  [degree]:                                    90.218370
+ CELL| Angle (a,b), gamma [degree]:                                    89.768686
+ CELL| Numerically orthorhombic:                                              NO
+ CELL| Periodicity                                                           XYZ
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.67264221      -6.58653066      -7.44149423
+ MM_DIPOLE| Moment [Debye]          4.25143203     -16.74128948     -18.91438990
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.010943269250132
+
+ L-BFGS| At iterate   20    f= -1.09433D-02    |proj g|=  2.31489D-03
+
+ OPT| **************************************************************************
+ OPT| Step number                                                             20
+ OPT| Optimization method                                                  LBFGS
+ OPT| Total energy [hartree]                                       -0.0109432693
+ OPT| Internal pressure [bar]                                    -378.7788978943
+ OPT| Effective energy change [hartree]                            -0.0000362509
+ OPT| Decrease in energy                                                     YES
+ OPT| Used time [s]                                                        0.000
+ OPT|
+ OPT| Maximum step size                                             0.0495009040
+ OPT| Convergence limit for maximum step size                       0.0030000000
+ OPT| Maximum step size is converged                                          NO
+ OPT|
+ OPT| RMS step size                                                 0.0155695528
+ OPT| Convergence limit for RMS step size                           0.0015000000
+ OPT| RMS step size is converged                                              NO
+ OPT|
+ OPT| Maximum gradient                                              0.0023148893
+ OPT| Convergence limit for maximum gradient                        0.0004500000
+ OPT| Maximum gradient is converged                                           NO
+ OPT|
+ OPT| RMS gradient                                                  0.0006946746
+ OPT| Convergence limit for RMS gradient                            0.0003000000
+ OPT| RMS gradient is converged                                               NO
+ OPT|
+ OPT| Pressure deviation [bar]                                   -379.7788978943
+ OPT| Pressure tolerance [bar]                                    100.0000000000
+ OPT| Pressure is converged                                                   NO
+ OPT| **************************************************************************
+ OPT| Estimated peak process memory after this step [MiB]                    589
+
+ --------------------------
+ OPTIMIZATION STEP:     21
+ --------------------------
+
+ CELL| Volume [angstrom^3]:                                           913.761102
+ CELL| Vector a [angstrom]:      11.299     0.000     0.000   |a| =    11.299318
+ CELL| Vector b [angstrom]:       0.035     8.975     0.000   |b| =     8.975497
+ CELL| Vector c [angstrom]:      -0.036     0.002     9.010   |c| =     9.010080
+ CELL| Angle (b,c), alpha [degree]:                                    89.986840
+ CELL| Angle (a,c), beta  [degree]:                                    90.226769
+ CELL| Angle (a,b), gamma [degree]:                                    89.776106
+ CELL| Numerically orthorhombic:                                              NO
+ CELL| Periodicity                                                           XYZ
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.66393191      -6.55842244      -7.43196017
+ MM_DIPOLE| Moment [Debye]          4.22929265     -16.66984552     -18.89015673
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.010973539650676
+
+ L-BFGS| At iterate   21    f= -1.09735D-02    |proj g|=  1.61582D-03
+
+ OPT| **************************************************************************
+ OPT| Step number                                                             21
+ OPT| Optimization method                                                  LBFGS
+ OPT| Total energy [hartree]                                       -0.0109735397
+ OPT| Internal pressure [bar]                                    -287.4640173333
+ OPT| Effective energy change [hartree]                            -0.0000302704
+ OPT| Decrease in energy                                                     YES
+ OPT| Used time [s]                                                        0.000
+ OPT|
+ OPT| Maximum step size                                             0.0229635033
+ OPT| Convergence limit for maximum step size                       0.0030000000
+ OPT| Maximum step size is converged                                          NO
+ OPT|
+ OPT| RMS step size                                                 0.0075160472
+ OPT| Convergence limit for RMS step size                           0.0015000000
+ OPT| RMS step size is converged                                              NO
+ OPT|
+ OPT| Maximum gradient                                              0.0016158205
+ OPT| Convergence limit for maximum gradient                        0.0004500000
+ OPT| Maximum gradient is converged                                           NO
+ OPT|
+ OPT| RMS gradient                                                  0.0006831963
+ OPT| Convergence limit for RMS gradient                            0.0003000000
+ OPT| RMS gradient is converged                                               NO
+ OPT|
+ OPT| Pressure deviation [bar]                                   -288.4640173333
+ OPT| Pressure tolerance [bar]                                    100.0000000000
+ OPT| Pressure is converged                                                   NO
+ OPT| **************************************************************************
+ OPT| Estimated peak process memory after this step [MiB]                    589
+
+ --------------------------
+ OPTIMIZATION STEP:     22
+ --------------------------
+
+ CELL| Volume [angstrom^3]:                                           913.051497
+ CELL| Vector a [angstrom]:      11.290     0.000     0.000   |a| =    11.290307
+ CELL| Vector b [angstrom]:       0.034     8.975     0.000   |b| =     8.975152
+ CELL| Vector c [angstrom]:      -0.037     0.002     9.011   |c| =     9.010617
+ CELL| Angle (b,c), alpha [degree]:                                    89.986054
+ CELL| Angle (a,c), beta  [degree]:                                    90.237527
+ CELL| Angle (a,b), gamma [degree]:                                    89.783827
+ CELL| Numerically orthorhombic:                                              NO
+ CELL| Periodicity                                                           XYZ
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.65546693      -6.53382579      -7.42740088
+ MM_DIPOLE| Moment [Debye]          4.20777683     -16.60732706     -18.87856818
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.011000424512346
+
+ L-BFGS| At iterate   22    f= -1.10004D-02    |proj g|=  1.41627D-03
+
+ OPT| **************************************************************************
+ OPT| Step number                                                             22
+ OPT| Optimization method                                                  LBFGS
+ OPT| Total energy [hartree]                                       -0.0110004245
+ OPT| Internal pressure [bar]                                    -297.6630499628
+ OPT| Effective energy change [hartree]                            -0.0000268849
+ OPT| Decrease in energy                                                     YES
+ OPT| Used time [s]                                                        0.000
+ OPT|
+ OPT| Maximum step size                                             0.0197470148
+ OPT| Convergence limit for maximum step size                       0.0030000000
+ OPT| Maximum step size is converged                                          NO
+ OPT|
+ OPT| RMS step size                                                 0.0074343406
+ OPT| Convergence limit for RMS step size                           0.0015000000
+ OPT| RMS step size is converged                                              NO
+ OPT|
+ OPT| Maximum gradient                                              0.0014162674
+ OPT| Convergence limit for maximum gradient                        0.0004500000
+ OPT| Maximum gradient is converged                                           NO
+ OPT|
+ OPT| RMS gradient                                                  0.0005799727
+ OPT| Convergence limit for RMS gradient                            0.0003000000
+ OPT| RMS gradient is converged                                               NO
+ OPT|
+ OPT| Pressure deviation [bar]                                   -298.6630499628
+ OPT| Pressure tolerance [bar]                                    100.0000000000
+ OPT| Pressure is converged                                                   NO
+ OPT| **************************************************************************
+ OPT| Estimated peak process memory after this step [MiB]                    589
+
+ --------------------------
+ OPTIMIZATION STEP:     23
+ --------------------------
+
+ CELL| Volume [angstrom^3]:                                           907.941879
+ CELL| Vector a [angstrom]:      11.229     0.000     0.000   |a| =    11.228719
+ CELL| Vector b [angstrom]:       0.032     8.972     0.000   |b| =     8.972279
+ CELL| Vector c [angstrom]:      -0.045     0.003     9.012   |c| =     9.012250
+ CELL| Angle (b,c), alpha [degree]:                                    89.983030
+ CELL| Angle (a,c), beta  [degree]:                                    90.285451
+ CELL| Angle (a,b), gamma [degree]:                                    89.796292
+ CELL| Numerically orthorhombic:                                              NO
+ CELL| Periodicity                                                           XYZ
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.64602617      -3.91257336      -7.42705669
+ MM_DIPOLE| Moment [Debye]          4.18378080      -9.94476857     -18.87769334
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.011064625747252
+
+ L-BFGS| At iterate   23    f= -1.10646D-02    |proj g|=  2.81731D-03
+
+ OPT| **************************************************************************
+ OPT| Step number                                                             23
+ OPT| Optimization method                                                  LBFGS
+ OPT| Total energy [hartree]                                       -0.0110646257
+ OPT| Internal pressure [bar]                                    -108.0551407820
+ OPT| Effective energy change [hartree]                            -0.0000642012
+ OPT| Decrease in energy                                                     YES
+ OPT| Used time [s]                                                        0.000
+ OPT|
+ OPT| Maximum step size                                             0.1163841912
+ OPT| Convergence limit for maximum step size                       0.0030000000
+ OPT| Maximum step size is converged                                          NO
+ OPT|
+ OPT| RMS step size                                                 0.0298613057
+ OPT| Convergence limit for RMS step size                           0.0015000000
+ OPT| RMS step size is converged                                              NO
+ OPT|
+ OPT| Maximum gradient                                              0.0028173132
+ OPT| Convergence limit for maximum gradient                        0.0004500000
+ OPT| Maximum gradient is converged                                           NO
+ OPT|
+ OPT| RMS gradient                                                  0.0007232038
+ OPT| Convergence limit for RMS gradient                            0.0003000000
+ OPT| RMS gradient is converged                                               NO
+ OPT|
+ OPT| Pressure deviation [bar]                                   -109.0551407820
+ OPT| Pressure tolerance [bar]                                    100.0000000000
+ OPT| Pressure is converged                                                   NO
+ OPT| **************************************************************************
+ OPT| Estimated peak process memory after this step [MiB]                    589
+
+ --------------------------
+ OPTIMIZATION STEP:     24
+ --------------------------
+
+ CELL| Volume [angstrom^3]:                                           904.462125
+ CELL| Vector a [angstrom]:      11.186     0.000     0.000   |a| =    11.185891
+ CELL| Vector b [angstrom]:       0.030     8.971     0.000   |b| =     8.970926
+ CELL| Vector c [angstrom]:      -0.051     0.003     9.013   |c| =     9.013468
+ CELL| Angle (b,c), alpha [degree]:                                    89.979518
+ CELL| Angle (a,c), beta  [degree]:                                    90.325390
+ CELL| Angle (a,b), gamma [degree]:                                    89.810362
+ CELL| Numerically orthorhombic:                                              NO
+ CELL| Periodicity                                                           XYZ
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.62887315      -3.89423171      -7.42172591
+ MM_DIPOLE| Moment [Debye]          4.14018220      -9.89814875     -18.86414385
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.011111073000982
+
+ L-BFGS| At iterate   24    f= -1.11111D-02    |proj g|=  4.41504D-03
+
+ OPT| **************************************************************************
+ OPT| Step number                                                             24
+ OPT| Optimization method                                                  LBFGS
+ OPT| Total energy [hartree]                                       -0.0111110730
+ OPT| Internal pressure [bar]                                     -23.2166199189
+ OPT| Effective energy change [hartree]                            -0.0000464473
+ OPT| Decrease in energy                                                     YES
+ OPT| Used time [s]                                                        0.000
+ OPT|
+ OPT| Maximum step size                                             0.0809334354
+ OPT| Convergence limit for maximum step size                       0.0030000000
+ OPT| Maximum step size is converged                                          NO
+ OPT|
+ OPT| RMS step size                                                 0.0207490850
+ OPT| Convergence limit for RMS step size                           0.0015000000
+ OPT| RMS step size is converged                                              NO
+ OPT|
+ OPT| Maximum gradient                                              0.0044150365
+ OPT| Convergence limit for maximum gradient                        0.0004500000
+ OPT| Maximum gradient is converged                                           NO
+ OPT|
+ OPT| RMS gradient                                                  0.0011555955
+ OPT| Convergence limit for RMS gradient                            0.0003000000
+ OPT| RMS gradient is converged                                               NO
+ OPT|
+ OPT| Pressure deviation [bar]                                    -24.2166199189
+ OPT| Pressure tolerance [bar]                                    100.0000000000
+ OPT| Pressure is converged                                                  YES
+ OPT| **************************************************************************
+ OPT| Estimated peak process memory after this step [MiB]                    589
+
+ --------------------------
+ OPTIMIZATION STEP:     25
+ --------------------------
+
+ CELL| Volume [angstrom^3]:                                           902.136930
+ CELL| Vector a [angstrom]:      11.158     0.000     0.000   |a| =    11.157528
+ CELL| Vector b [angstrom]:       0.029     8.970     0.000   |b| =     8.969620
+ CELL| Vector c [angstrom]:      -0.055     0.004     9.014   |c| =     9.014482
+ CELL| Angle (b,c), alpha [degree]:                                    89.977204
+ CELL| Angle (a,c), beta  [degree]:                                    90.349221
+ CELL| Angle (a,b), gamma [degree]:                                    89.816361
+ CELL| Numerically orthorhombic:                                              NO
+ CELL| Periodicity                                                           XYZ
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.61948410      -6.47415218      -7.42105112
+ MM_DIPOLE| Moment [Debye]          4.11631761     -16.45565188     -18.86242871
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.011162867109243
+
+ L-BFGS| At iterate   25    f= -1.11629D-02    |proj g|=  2.88583D-03
+
+ OPT| **************************************************************************
+ OPT| Step number                                                             25
+ OPT| Optimization method                                                  LBFGS
+ OPT| Total energy [hartree]                                       -0.0111628671
+ OPT| Internal pressure [bar]                                     -60.4063110330
+ OPT| Effective energy change [hartree]                            -0.0000517941
+ OPT| Decrease in energy                                                     YES
+ OPT| Used time [s]                                                        0.000
+ OPT|
+ OPT| Maximum step size                                             0.0535975991
+ OPT| Convergence limit for maximum step size                       0.0030000000
+ OPT| Maximum step size is converged                                          NO
+ OPT|
+ OPT| RMS step size                                                 0.0132619848
+ OPT| Convergence limit for RMS step size                           0.0015000000
+ OPT| RMS step size is converged                                              NO
+ OPT|
+ OPT| Maximum gradient                                              0.0028858296
+ OPT| Convergence limit for maximum gradient                        0.0004500000
+ OPT| Maximum gradient is converged                                           NO
+ OPT|
+ OPT| RMS gradient                                                  0.0008233029
+ OPT| Convergence limit for RMS gradient                            0.0003000000
+ OPT| RMS gradient is converged                                               NO
+ OPT|
+ OPT| Pressure deviation [bar]                                    -61.4063110330
+ OPT| Pressure tolerance [bar]                                    100.0000000000
+ OPT| Pressure is converged                                                  YES
+ OPT| **************************************************************************
+ OPT| Estimated peak process memory after this step [MiB]                    589
+
+ --------------------------
+ OPTIMIZATION STEP:     26
+ --------------------------
+
+ CELL| Volume [angstrom^3]:                                           894.552230
+ CELL| Vector a [angstrom]:      11.065     0.000     0.000   |a| =    11.065313
+ CELL| Vector b [angstrom]:       0.026     8.965     0.000   |b| =     8.965129
+ CELL| Vector c [angstrom]:      -0.067     0.005     9.018   |c| =     9.017778
+ CELL| Angle (b,c), alpha [degree]:                                    89.967850
+ CELL| Angle (a,c), beta  [degree]:                                    90.428208
+ CELL| Angle (a,b), gamma [degree]:                                    89.831995
+ CELL| Numerically orthorhombic:                                              NO
+ CELL| Periodicity                                                           XYZ
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.65045085       0.66207176      -7.42014244
+ MM_DIPOLE| Moment [Debye]          4.19502723       1.68281841     -18.86011906
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.011305910603368
+
+ L-BFGS| At iterate   26    f= -1.13059D-02    |proj g|=  2.87186D-03
+
+ OPT| **************************************************************************
+ OPT| Step number                                                             26
+ OPT| Optimization method                                                  LBFGS
+ OPT| Total energy [hartree]                                       -0.0113059106
+ OPT| Internal pressure [bar]                                    -136.7969815444
+ OPT| Effective energy change [hartree]                            -0.0001430435
+ OPT| Decrease in energy                                                     YES
+ OPT| Used time [s]                                                        0.000
+ OPT|
+ OPT| Maximum step size                                             0.1742605976
+ OPT| Convergence limit for maximum step size                       0.0030000000
+ OPT| Maximum step size is converged                                          NO
+ OPT|
+ OPT| RMS step size                                                 0.0442673098
+ OPT| Convergence limit for RMS step size                           0.0015000000
+ OPT| RMS step size is converged                                              NO
+ OPT|
+ OPT| Maximum gradient                                              0.0028718585
+ OPT| Convergence limit for maximum gradient                        0.0004500000
+ OPT| Maximum gradient is converged                                           NO
+ OPT|
+ OPT| RMS gradient                                                  0.0009017985
+ OPT| Convergence limit for RMS gradient                            0.0003000000
+ OPT| RMS gradient is converged                                               NO
+ OPT|
+ OPT| Pressure deviation [bar]                                   -137.7969815444
+ OPT| Pressure tolerance [bar]                                    100.0000000000
+ OPT| Pressure is converged                                                   NO
+ OPT| **************************************************************************
+ OPT| Estimated peak process memory after this step [MiB]                    589
+
+ --------------------------
+ OPTIMIZATION STEP:     27
+ --------------------------
+
+ CELL| Volume [angstrom^3]:                                           892.314846
+ CELL| Vector a [angstrom]:      11.038     0.000     0.000   |a| =    11.038052
+ CELL| Vector b [angstrom]:       0.024     8.963     0.000   |b| =     8.963392
+ CELL| Vector c [angstrom]:      -0.072     0.006     9.019   |c| =     9.019221
+ CELL| Angle (b,c), alpha [degree]:                                    89.962810
+ CELL| Angle (a,c), beta  [degree]:                                    90.460378
+ CELL| Angle (a,b), gamma [degree]:                                    89.844464
+ CELL| Numerically orthorhombic:                                              NO
+ CELL| Periodicity                                                           XYZ
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.65047878       0.63224189      -7.40684784
+ MM_DIPOLE| Moment [Debye]          4.19509822       1.60699845     -18.82632756
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.011383646294784
+
+ L-BFGS| At iterate   27    f= -1.13836D-02    |proj g|=  3.47335D-03
+
+ OPT| **************************************************************************
+ OPT| Step number                                                             27
+ OPT| Optimization method                                                  LBFGS
+ OPT| Total energy [hartree]                                       -0.0113836463
+ OPT| Internal pressure [bar]                                     -90.9039188796
+ OPT| Effective energy change [hartree]                            -0.0000777357
+ OPT| Decrease in energy                                                     YES
+ OPT| Used time [s]                                                        0.000
+ OPT|
+ OPT| Maximum step size                                             0.0515171251
+ OPT| Convergence limit for maximum step size                       0.0030000000
+ OPT| Maximum step size is converged                                          NO
+ OPT|
+ OPT| RMS step size                                                 0.0177523828
+ OPT| Convergence limit for RMS step size                           0.0015000000
+ OPT| RMS step size is converged                                              NO
+ OPT|
+ OPT| Maximum gradient                                              0.0034733477
+ OPT| Convergence limit for maximum gradient                        0.0004500000
+ OPT| Maximum gradient is converged                                           NO
+ OPT|
+ OPT| RMS gradient                                                  0.0008573700
+ OPT| Convergence limit for RMS gradient                            0.0003000000
+ OPT| RMS gradient is converged                                               NO
+ OPT|
+ OPT| Pressure deviation [bar]                                    -91.9039188796
+ OPT| Pressure tolerance [bar]                                    100.0000000000
+ OPT| Pressure is converged                                                  YES
+ OPT| **************************************************************************
+ OPT| Estimated peak process memory after this step [MiB]                    589
+
+ --------------------------
+ OPTIMIZATION STEP:     28
+ --------------------------
+
+ CELL| Volume [angstrom^3]:                                           891.808149
+ CELL| Vector a [angstrom]:      11.031     0.000     0.000   |a| =    11.031039
+ CELL| Vector b [angstrom]:       0.021     8.962     0.000   |b| =     8.962219
+ CELL| Vector c [angstrom]:      -0.077     0.007     9.021   |c| =     9.021044
+ CELL| Angle (b,c), alpha [degree]:                                    89.955481
+ CELL| Angle (a,c), beta  [degree]:                                    90.491201
+ CELL| Angle (a,b), gamma [degree]:                                    89.862806
+ CELL| Numerically orthorhombic:                                              NO
+ CELL| Periodicity                                                           XYZ
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.53029407       0.56800453       7.05311998
+ MM_DIPOLE| Moment [Debye]          3.88961919       1.44372337      17.92724112
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.011486737427371
+
+ L-BFGS| At iterate   28    f= -1.14867D-02    |proj g|=  6.82491D-03
+
+ OPT| **************************************************************************
+ OPT| Step number                                                             28
+ OPT| Optimization method                                                  LBFGS
+ OPT| Total energy [hartree]                                       -0.0114867374
+ OPT| Internal pressure [bar]                                    -339.5574703244
+ OPT| Effective energy change [hartree]                            -0.0001030911
+ OPT| Decrease in energy                                                     YES
+ OPT| Used time [s]                                                        0.000
+ OPT|
+ OPT| Maximum step size                                             0.0710811599
+ OPT| Convergence limit for maximum step size                       0.0030000000
+ OPT| Maximum step size is converged                                          NO
+ OPT|
+ OPT| RMS step size                                                 0.0290891941
+ OPT| Convergence limit for RMS step size                           0.0015000000
+ OPT| RMS step size is converged                                              NO
+ OPT|
+ OPT| Maximum gradient                                              0.0068249072
+ OPT| Convergence limit for maximum gradient                        0.0004500000
+ OPT| Maximum gradient is converged                                           NO
+ OPT|
+ OPT| RMS gradient                                                  0.0016371639
+ OPT| Convergence limit for RMS gradient                            0.0003000000
+ OPT| RMS gradient is converged                                               NO
+ OPT|
+ OPT| Pressure deviation [bar]                                   -340.5574703244
+ OPT| Pressure tolerance [bar]                                    100.0000000000
+ OPT| Pressure is converged                                                   NO
+ OPT| **************************************************************************
+ OPT| Estimated peak process memory after this step [MiB]                    589
+
+ --------------------------
+ OPTIMIZATION STEP:     29
+ --------------------------
+
+ CELL| Volume [angstrom^3]:                                           888.635915
+ CELL| Vector a [angstrom]:      10.993     0.000     0.000   |a| =    10.992999
+ CELL| Vector b [angstrom]:       0.015     8.959     0.000   |b| =     8.958686
+ CELL| Vector c [angstrom]:      -0.088     0.009     9.023   |c| =     9.023706
+ CELL| Angle (b,c), alpha [degree]:                                    89.945581
+ CELL| Angle (a,c), beta  [degree]:                                    90.560071
+ CELL| Angle (a,b), gamma [degree]:                                    89.901810
+ CELL| Numerically orthorhombic:                                              NO
+ CELL| Periodicity                                                           XYZ
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.62117396       0.51609420      -7.37163643
+ MM_DIPOLE| Moment [Debye]          4.12061279       1.31178050     -18.73682910
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.011668912592336
+
+ L-BFGS| At iterate   29    f= -1.16689D-02    |proj g|=  2.30624D-03
+
+ OPT| **************************************************************************
+ OPT| Step number                                                             29
+ OPT| Optimization method                                                  LBFGS
+ OPT| Total energy [hartree]                                       -0.0116689126
+ OPT| Internal pressure [bar]                                    -173.5247192423
+ OPT| Effective energy change [hartree]                            -0.0001821752
+ OPT| Decrease in energy                                                     YES
+ OPT| Used time [s]                                                        0.000
+ OPT|
+ OPT| Maximum step size                                             0.0987955594
+ OPT| Convergence limit for maximum step size                       0.0030000000
+ OPT| Maximum step size is converged                                          NO
+ OPT|
+ OPT| RMS step size                                                 0.0382233813
+ OPT| Convergence limit for RMS step size                           0.0015000000
+ OPT| RMS step size is converged                                              NO
+ OPT|
+ OPT| Maximum gradient                                              0.0023062400
+ OPT| Convergence limit for maximum gradient                        0.0004500000
+ OPT| Maximum gradient is converged                                           NO
+ OPT|
+ OPT| RMS gradient                                                  0.0008576164
+ OPT| Convergence limit for RMS gradient                            0.0003000000
+ OPT| RMS gradient is converged                                               NO
+ OPT|
+ OPT| Pressure deviation [bar]                                   -174.5247192423
+ OPT| Pressure tolerance [bar]                                    100.0000000000
+ OPT| Pressure is converged                                                   NO
+ OPT| **************************************************************************
+ OPT| Estimated peak process memory after this step [MiB]                    589
+
+ --------------------------
+ OPTIMIZATION STEP:     30
+ --------------------------
+
+ CELL| Volume [angstrom^3]:                                           886.663467
+ CELL| Vector a [angstrom]:      10.969     0.000     0.000   |a| =    10.969270
+ CELL| Vector b [angstrom]:       0.010     8.956     0.000   |b| =     8.956105
+ CELL| Vector c [angstrom]:      -0.097     0.010     9.025   |c| =     9.025839
+ CELL| Angle (b,c), alpha [degree]:                                    89.936483
+ CELL| Angle (a,c), beta  [degree]:                                    90.616501
+ CELL| Angle (a,b), gamma [degree]:                                    89.935810
+ CELL| Numerically orthorhombic:                                              NO
+ CELL| Periodicity                                                           XYZ
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.60226242       7.64016100      -7.35786727
+ MM_DIPOLE| Moment [Debye]          4.07254446      19.41935040     -18.70183139
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.011755389043942
+
+ L-BFGS| At iterate   30    f= -1.17554D-02    |proj g|=  2.57472D-03
+
+ OPT| **************************************************************************
+ OPT| Step number                                                             30
+ OPT| Optimization method                                                  LBFGS
+ OPT| Total energy [hartree]                                       -0.0117553890
+ OPT| Internal pressure [bar]                                    -261.1923683894
+ OPT| Effective energy change [hartree]                            -0.0000864765
+ OPT| Decrease in energy                                                     YES
+ OPT| Used time [s]                                                        0.000
+ OPT|
+ OPT| Maximum step size                                             0.0873709707
+ OPT| Convergence limit for maximum step size                       0.0030000000
+ OPT| Maximum step size is converged                                          NO
+ OPT|
+ OPT| RMS step size                                                 0.0338953025
+ OPT| Convergence limit for RMS step size                           0.0015000000
+ OPT| RMS step size is converged                                              NO
+ OPT|
+ OPT| Maximum gradient                                              0.0025747183
+ OPT| Convergence limit for maximum gradient                        0.0004500000
+ OPT| Maximum gradient is converged                                           NO
+ OPT|
+ OPT| RMS gradient                                                  0.0008402544
+ OPT| Convergence limit for RMS gradient                            0.0003000000
+ OPT| RMS gradient is converged                                               NO
+ OPT|
+ OPT| Pressure deviation [bar]                                   -262.1923683894
+ OPT| Pressure tolerance [bar]                                    100.0000000000
+ OPT| Pressure is converged                                                   NO
+ OPT| **************************************************************************
+ OPT| Estimated peak process memory after this step [MiB]                    589
+
+ *** MAXIMUM NUMBER OF OPTIMIZATION STEPS REACHED ***
+ ***        EXITING GEOMETRY OPTIMIZATION         ***
+
+ write_final_structure: Optimization not yet converged, writing XYZ file anyway:
+  run-FINAL-1_30.xyz
+
+ write_final_structure: Optimization not yet converged, writing CIF file anyway:
+  run-FINAL-1_30.cif
+
+ write_final_structure: Done!
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                                DBCSR STATISTICS                             -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ COUNTER                                    TOTAL       BLAS       SMM       ACC
+ flops inhomo. stacks                           0       0.0%      0.0%      0.0%
+ flops total                         0.000000E+00       0.0%      0.0%      0.0%
+ flops max/rank                      0.000000E+00       0.0%      0.0%      0.0%
+ matmuls inhomo. stacks                         0       0.0%      0.0%      0.0%
+ matmuls total                                  0       0.0%      0.0%      0.0%
+ number of processed stacks                     0       0.0%      0.0%      0.0%
+ average stack size                                     0.0       0.0       0.0
+ marketing flops                     0.000000E+00
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                      DBCSR MESSAGE PASSING PERFORMANCE                      -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ ROUTINE             CALLS      AVE VOLUME [Bytes]
+ MP_Bcast                1                     12.
+ MP_Allreduce           19                     21.
+ -------------------------------------------------------------------------------
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                             FFT TIMING REPORT                               -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ ROUTINE                          CALLS           SELF TIME          TOTAL TIME
+                                          AVERAGE   MAXIMUM   AVERAGE   MAXIMUM
+ -------------------------------------------------------------------------------
+
+ MEMORY| Estimated peak process memory [MiB]                                 589
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                         MESSAGE PASSING PERFORMANCE                         -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+
+ ROUTINE             CALLS      AVE VOLUME [Bytes]
+ MP_Group                1
+ MP_Bcast              338                     59.
+ MP_Allreduce          448                   2403.
+ -------------------------------------------------------------------------------
+
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                           R E F E R E N C E S                               -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ 
+ CP2K version 2026.2 (Development Version), the CP2K developers group (2026).
+ CP2K is freely available from https://www.cp2k.org/ .
+ 
+ M. Iannuzzi, J. Wilhelm, F. Stein, A. Bussy, H. Elgabarty, D. Golze, A. Hehn, 
+ M. Graml, S. Marek, B. Sertcan Gökmen, C. Schran, H. Forbert, R. Z. 
+ Khaliullin, A. Kozhevnikov, M. Taillefumier, R. Meli, V. V. Rybkin, M. Brehm, 
+ R. Schade, O. Schütt, J. V. Pototschnig, H. Mirhosseini, A. Knüpfer, D. Marx, 
+ M. Krack, J. Hutter, T. D. Kühne.
+ J. Phys. Chem. B 130, 1237-1310 (2026).
+ The CP2K Program Package Made Simple.
+ https://doi.org/10.1021/acs.jpcb.5c05851
+
+ T. D. Kühne, M. Iannuzzi, M. Del Ben, V. V. Rybkin, P. Seewald, F. Stein, T. 
+ Laino, R. Z. Khaliullin, O. Schütt, F. Schiffmann, D. Golze, J. Wilhelm, S. 
+ Chulkov, M. H. Bani-Hashemian, V. Weber, U. Borstnik, M. Taillefumier, A. S. 
+ Jakobovits, A. Lazzaro, H. Pabst, T. Müller, R. Schade, M. Guidon, S. 
+ Andermatt, N. Holmberg, G. K. Schenter, A. Hehn, A. Bussy, F. Belleflamme, G. 
+ Tabacchi, A. Glöß, M. Lass, I. Bethune, C. J. Mundy, C. Plessl, M. Watkins, 
+ J. VandeVondele, M. Krack, J. Hutter.
+ J. Chem. Phys. 152, 194103 (2020).
+ CP2K: An electronic structure and molecular dynamics software package - 
+ Quickstep: Efficient and accurate electronic structure calculations.
+ https://doi.org/10.1063/5.0007045
+
+ O. Schuett, P. Messmer, J. Hutter, J. VandeVondele.
+ Electronic Structure Calculations on Graphics Processing Units, 173-190 (2016).
+ GPU-Accelerated Sparse Matrix-Matrix Multiplication for Linear Scaling Density 
+ Functional Theory.
+ https://doi.org/10.1002/9781118670712.ch8
+
+ U. Borstnik, J. VandeVondele, V. Weber, J. Hutter.
+ Parallel Comput. 40, 47-58 (2014).
+ Sparse matrix multiplication: The distributed block-compressed sparse row 
+ library.
+ https://doi.org/10.1016/j.parco.2014.03.012
+
+ R. H. Byrd, P. H. Lu, J. Nocedal, C. Y. Zhu.
+ SIAM J. Sci. Comput. 16, 1190-1208 (1995).
+ A Limited Memory Algorithm for Bound Constrained Optimization.
+ https://doi.org/10.1137/0916069
+
+ P. P. Ewald.
+ Ann. Phys. 369, 253-287 (1921).
+ Die Berechnung optischer und elektrostatischer Gitterpotentiale.
+ https://doi.org/10.1002/andp.19213690304
+
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                                T I M I N G                                  -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ SUBROUTINE                       CALLS  ASD         SELF TIME        TOTAL TIME
+                                MAXIMUM       AVERAGE  MAXIMUM  AVERAGE  MAXIMUM
+ CP2K                                 1  1.0    0.002    0.002    0.043    0.043
+ cp_cell_opt                          1  2.0    0.000    0.000    0.039    0.039
+ geoopt_lbfgs                         1  3.0    0.000    0.000    0.039    0.039
+ cp_opt_gopt_step                    30  4.0    0.002    0.002    0.037    0.037
+ write_restart                       30  5.0    0.025    0.025    0.026    0.026
+ cp_eval_at                          33  5.0    0.002    0.002    0.008    0.008
+ fist_calc_energy_force              33  6.0    0.002    0.002    0.006    0.006
+ ewald_evaluate                      33  7.0    0.003    0.003    0.003    0.003
+ write_trajectory                    60  5.0    0.002    0.002    0.002    0.002
+ fist_create_force_env                1  2.0    0.000    0.000    0.002    0.002
+ fist_init                            1  3.0    0.000    0.000    0.002    0.002
+ force_nonbond                       33  7.0    0.001    0.001    0.001    0.001
+ -------------------------------------------------------------------------------
+
+ The number of warnings for this run is : 0
+ 
+ -------------------------------------------------------------------------------
+  **** **** ******  **  PROGRAM ENDED AT                 2026-12-22 17:09:20.936
+ ***** ** ***  *** **   PROGRAM RAN ON                                    login4
+ **    ****   ******    PROGRAM RAN BY                                  user
+ ***** **    ** ** **   PROGRAM PROCESS ID                               1843806
+  **** **  *******  **  PROGRAM STOPPED IN /scratch/...

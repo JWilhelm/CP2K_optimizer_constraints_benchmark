@@ -1,0 +1,1324 @@
+ DBCSR| CPU Multiplication driver                                           XSMM (U)
+ DBCSR| Multrec recursion limit                                              512 (U)
+ DBCSR| Multiplication stack size                                           1000 (D)
+ DBCSR| Maximum elements for images                                    UNLIMITED (U)
+ DBCSR| Multiplicative factor virtual images                                   1 (U)
+ DBCSR| Use multiplication densification                                       T (D)
+ DBCSR| Multiplication size stacks                                             3 (U)
+ DBCSR| Use memory pool for CPU allocation                                     F (U)
+ DBCSR| Number of 3D layers                                               SINGLE (U)
+ DBCSR| Use MPI memory allocation                                              F (U)
+ DBCSR| Use RMA algorithm                                                      F (U)
+ DBCSR| Use Communication thread                                               T (U)
+ DBCSR| Communication thread load                                             87 (D)
+ DBCSR| MPI: My process id                                                     0
+ DBCSR| MPI: Number of processes                                               1
+ DBCSR| OMP: Current number of threads                                         1
+ DBCSR| OMP: Max number of threads                                             1
+ DBCSR| Split modifier for TAS multiplication algorithm                  1.0E+00 (U)
+
+
+  **** **** ******  **  PROGRAM STARTED AT               2026-12-22 17:46:34.175
+ ***** ** ***  *** **   PROGRAM STARTED ON                                login4
+ **    ****   ******    PROGRAM STARTED BY                              user
+ ***** **    ** ** **   PROGRAM PROCESS ID                               3562853
+  **** **  *******  **  PROGRAM STARTED IN /scratch/...
+
+ CP2K| version string:                 CP2K version 2026.2 (Development Version)
+ CP2K| source code revision number:                                   f6f46be501
+ CP2K| cp2kflags: omp libint fftw3 libxc libxc_gpu parallel scalapack spglib ope
+ CP2K|            nblas libwignernj
+ CP2K| is freely available from                            https://www.cp2k.org/
+ CP2K| Program compiled at                                   2026-12-22 17:40:50
+ CP2K| Program compiled on                                                login3
+ CP2K| Program compiled with                                  GCC version 14.3.0
+ CP2K| Program compiled for                                               x86_64
+ CP2K| Program compiled in    /scratch/...
+ CP2K| Program executable     /scratch/...
+ CP2K| Data directory path    /scratch/...
+ CP2K| Input file name                                                   run.inp
+
+ GLOBAL| Force Environment number                                              1
+ GLOBAL| Basis set file name                                           BASIS_SET
+ GLOBAL| Potential file name                                           POTENTIAL
+ GLOBAL| MM Potential file name                                     MM_POTENTIAL
+ GLOBAL| Coordinate file name                                      __STD_INPUT__
+ GLOBAL| Method name                                                        CP2K
+ GLOBAL| Project name                                                        run
+ GLOBAL| Run type                                                             MD
+ GLOBAL| FFT library                                                     DEFAULT
+ GLOBAL| Diagonalization library                                       ScaLAPACK
+ GLOBAL| Cholesky decomposition library                                ScaLAPACK
+ GLOBAL| DGEMM library                                                      BLAS
+ GLOBAL| Direct generalized diagonalization                            automatic
+ GLOBAL| Orthonormality check for eigenvectors                          DISABLED
+ GLOBAL| Matrix multiplication library                                 ScaLAPACK
+ GLOBAL| All-to-all communication in single precision                          F
+ GLOBAL| Grid backend                                                       AUTO
+ GLOBAL| Global print level                                               MEDIUM
+ GLOBAL| MPI I/O enabled                                                       T
+ GLOBAL| Total number of message passing processes                             1
+ GLOBAL| Number of distributed systems (nodes)                                 1
+ GLOBAL| Number of threads for this process                                    1
+ GLOBAL| This output is from process                                           0
+ GLOBAL| OpenMP stack size per thread (OMP_STACKSIZE)                    default
+ GLOBAL| CPU model name                          AMD EPYC 9655 96-Core Processor
+
+ MEMORY| system memory details [Kb]
+ MEMORY|                        rank 0           min           max       average
+ MEMORY| MemTotal            526933628     526933628     526933628     526933628
+ MEMORY| MemFree             113546644     113546644     113546644     113546644
+ MEMORY| Buffers                   564           564           564           564
+ MEMORY| Cached               77039348      77039348      77039348      77039348
+ MEMORY| Slab                 39108908      39108908      39108908      39108908
+ MEMORY| SReclaimable         33077860      33077860      33077860      33077860
+ MEMORY| MemLikelyFree       213411424     213411424     213411424     213411424
+
+ GLOBAL| FFT backend in use                                                 FFTW
+ GLOBAL| FFTW guru interface                                                   T
+
+ *** Fundamental physical constants (SI units) ***
+
+ *** Literature: B. J. Mohr and B. N. Taylor,
+ ***             CODATA recommended values of the fundamental physical
+ ***             constants: 2006, Web Version 5.1
+ ***             http://physics.nist.gov/constants
+
+ Speed of light in vacuum (c) [m/s]                         2.99792458000000E+08
+ Magnetic constant or permeability of vacuum [N/A**2]       1.25663706143592E-06
+ Electric constant or permittivity of vacuum [F/m]          8.85418781762039E-12
+ Planck constant (h) [J*s]                                  6.62606896000000E-34
+ Planck constant (h-bar) [J*s]                              1.05457162825177E-34
+ Elementary charge [C]                                      1.60217648700000E-19
+ Electron mass [kg]                                         9.10938215000000E-31
+ Electron g factor [ ]                                     -2.00231930436220E+00
+ Proton mass [kg]                                           1.67262163700000E-27
+ Fine-structure constant                                    7.29735253760000E-03
+ Rydberg constant [1/m]                                     1.09737315685270E+07
+ Avogadro constant [1/mol]                                  6.02214179000000E+23
+ Boltzmann constant [J/K]                                   1.38065040000000E-23
+ Atomic mass unit (u) [kg]                                  1.66053878200000E-27
+ Bohr radius [m]                                            5.29177208590000E-11
+
+ *** Conversion factors ***
+
+ [u] -> [a.u.]                                              1.82288848426455E+03
+ [c] -> [a.u.]                                              1.37035999679000E+02
+ [Angstrom] -> [Bohr] = [a.u.]                              1.88972613288564E+00
+ [a.u.] = [Bohr] -> [Angstrom]                              5.29177208590000E-01
+ [a.u.] -> [s]                                              2.41888432650478E-17
+ [a.u.] -> [fs]                                             2.41888432650478E-02
+ [a.u.] -> [J]                                              4.35974393937059E-18
+ [a.u.] -> [N]                                              8.23872205491840E-08
+ [a.u.] -> [K]                                              3.15774647902944E+05
+ [a.u.] -> [kJ/mol]                                         2.62549961709828E+03
+ [a.u.] -> [kcal/mol]                                       6.27509468713739E+02
+ [a.u.] -> [Pa]                                             2.94210107994716E+13
+ [a.u.] -> [bar]                                            2.94210107994716E+08
+ [a.u.] -> [atm]                                            2.90362800883016E+08
+ [a.u.] -> [m/s]                                            2.18769125413964E+06
+ [a.u.] -> [Angstrom/fs]                                    2.18769125413964E+01
+ [a.u.] -> [eV]                                             2.72113838565563E+01
+ [a.u.] -> [Hz]                                             6.57968392072181E+15
+ [a.u.] -> [1/cm] (wave numbers)                            2.19474631370540E+05
+ [a.u./Bohr**2] -> [1/cm]                                   5.14048714338585E+03
+ 
+
+
+                      ************* ******** ***********   
+                     ************* **********************  
+                     ****     **** ****      ***********   
+                     ******** ****  *******     ****       
+                     *******  ****   *******   ****        
+                     ****     ****       ****  ****        
+                     ****     **** **********  ****        
+                      ****     **** ********    ****       
+                     FRONTIERS IN SIMULATION TECHNOLOGY    
+                                                           
+                        C.J. Mundy, S. Balasubramanian,    
+                     Ken Bagchi, J. Hutter, Ari Seitsonen  
+                      IFW Kuo, T. Laino, J. VandeVondele   
+                                 Version 1.0               
+
+                                                           
+
+
+ EWALD| Summation is done by:                                              EWALD
+ EWALD| Alpha parameter [       ANGSTROM^-1]                              0.4400
+ EWALD| Real Space Cutoff [          ANGSTROM]                            7.6680
+ EWALD| G-space max. Miller index                         25        25        25
+          ----------------------------------------------------------------------
+ COLVARS| COLVAR INPUT INDEX:        1
+ COLVARS| BOND          >>> ATOMS:                                     1       4
+          ----------------------------------------------------------------------
+
+ CELL| Volume [angstrom^3]:                                           972.000000
+ CELL| Vector a [angstrom]:      12.000     0.000     0.000   |a| =    12.000000
+ CELL| Vector b [angstrom]:       0.000     9.000     0.000   |b| =     9.000000
+ CELL| Vector c [angstrom]:       0.000     0.000     9.000   |c| =     9.000000
+ CELL| Angle (b,c), alpha [degree]:                                    90.000000
+ CELL| Angle (a,c), beta  [degree]:                                    90.000000
+ CELL| Angle (a,b), gamma [degree]:                                    90.000000
+ CELL| Numerically orthorhombic:                                             YES
+ CELL| Periodicity                                                           XYZ
+
+ CELL_REF| Volume [angstrom^3]:                                       972.000000
+ CELL_REF| Vector a [angstrom    12.000     0.000     0.000   |a| =    12.000000
+ CELL_REF| Vector b [angstrom     0.000     9.000     0.000   |b| =     9.000000
+ CELL_REF| Vector c [angstrom     0.000     0.000     9.000   |c| =     9.000000
+ CELL_REF| Angle (b,c), alpha [degree]:                                90.000000
+ CELL_REF| Angle (a,c), beta  [degree]:                                90.000000
+ CELL_REF| Angle (a,b), gamma [degree]:                                90.000000
+ CELL_REF| Numerically orthorhombic:                                         YES
+ CELL_REF| Periodicity                                                       XYZ
+
+ GENERATE|  Preliminary Number of Bonds generated:                             4
+ GENERATE| Molecules names have been generated. Now reordering particle set in order to have 
+ GENERATE| atoms belonging to the same molecule in a sequential order.
+ GENERATE|  Achieved consistency in connectivity generation.
+ GENERATE|  Number of Bonds generated:                                         4
+ REORDER |  
+ REORDER |  Reordering Molecules. The Reordering of molecules will override all
+ REORDER |  information regarding molecule names and residue names.
+ REORDER |  New ones will be provided on the basis of the connectivity!
+ REORDER |  Number of unique molecules found:      1.
+ REORDER |  
+
+ GENERATE|  Preliminary Number of Bonds generated:                             4
+ GENERATE|  Achieved consistency in connectivity generation.
+ GENERATE|  Number of Bonds generated:                                         4
+ GENERATE|  Preliminary Number of Bends generated:                             2
+ GENERATE|  Number of Bends generated:                                         2
+ GENERATE|  Number of UB generated:                                            2
+ GENERATE|  Preliminary Number of Torsions generated:                          0
+
+ FORCEFIELD| WARNING: A non Critical ForceField parameter is missing! CP2K GOES!
+ FORCEFIELD| Non critical parameters are:Urey-Bradley,Torsions,Impropers, Opbends and 1-4
+ FORCEFIELD| All missing parameters will not contribute to the potential energy!
+ FORCEFIELD| Activate the print key FF_INFO to have a list of missing parameters
+
+
+ FORCEFIELD| Total charge of the classical system:                  0.0000000000
+
+ FORCEFIELD| WARNING: A non Critical ForceField parameter is missing! CP2K GOES!
+ FORCEFIELD| Non critical parameters are:Urey-Bradley,Torsions,Impropers, Opbends and 1-4
+ FORCEFIELD| All missing parameters will not contribute to the potential energy!
+ FORCEFIELD| Activate the print key FF_INFO to have a list of missing parameters
+
+
+ SPLINE_INFO| Generating 3 splines for NONBONDED14 interactions 
+              Due to 2 different atomic kinds
+  ...1  ...2  ...3
+ SPLINE_INFO| Number of unique splines computed:            1
+
+ SPLINE_INFO| Generating 3 splines for NONBONDED interactions 
+              Due to 2 different atomic kinds
+  ...1  ...2  ...3
+ SPLINE_INFO| Number of unique splines computed:            3
+
+
+ MOLECULE KIND INFORMATION
+
+     1. Molecule kind: MOL1                      Number of atoms:              3
+                     Atom         Atomic kind name
+                        1                        O
+                        2                        H
+                        3                        H
+
+        The name was automatically generated: T
+        Number of molecules:      2
+        Molecule list:                1         2
+        Number of bonds:            2
+        Number of bends:            1
+
+
+ MOLECULE KIND SET INFORMATION               Total Number of bonds:            4
+                                             Total Number of bends:            2
+                                             Total Number of Urey-Bradley:     0
+                                             Total Number of torsions:         0
+                                             Total Number of improper:         0
+                                              Total Number of opbends:         0
+
+
+ MODULE FIST: ATOMIC COORDINATES IN ANGSTROM
+
+   Atom Kind Name            X             Y             Z       q(eff)     Mass
+      1    1 O            4.000000      4.500000      4.500000  -0.8476  15.9994
+      2    2 H            5.000000      4.500000      4.500000   0.4238   1.0079
+      3    2 H            3.749282      5.468060      4.500000   0.4238   1.0079
+      4    1 O            7.300000      4.500000      4.500000  -0.8476  15.9994
+      5    2 H            7.912079      4.500000      5.290796   0.4238   1.0079
+      6    2 H            7.912079      4.500000      3.709204   0.4238   1.0079
+
+
+ PW_GRID| Information for grid number                                          1
+ PW_GRID| Cutoff [a.u.]                                                      5.5
+ PW_GRID| spherical cutoff:                                                  YES
+ PW_GRID| Grid points within cutoff                                         2004
+ PW_GRID|   Bounds   1            -12      12                Points:          25
+ PW_GRID|   Bounds   2            -12      12                Points:          25
+ PW_GRID|   Bounds   3            -12      12                Points:          25
+ PW_GRID| Volume element (a.u.^3)  0.4198         Volume (a.u.^3)      6559.3812
+ PW_GRID| Grid span                                                    HALFSPACE
+
+ LD| Parameters for Langevin dynamics
+ LD| Gamma [1/fs]                                                      4.000E-03
+ LD| Noisy Gamma [1/fs]                                                0.000E+00
+ LD| Shadow Gamma [1/fs]                                               0.000E+00
+ LD| Variance [a.u.]                                                   3.800E-06
+ 
+ MD_PAR| Molecular dynamics protocol (MD input parameters)
+ MD_PAR| Ensemble type                                                  LANGEVIN
+ MD_PAR| Number of time steps                                                 30
+ MD_PAR| Time step [fs]                                                 0.500000
+ MD_PAR| Temperature [K]                                              300.000000
+ MD_PAR| Temperature tolerance [K]                                      0.000000
+ MD_PAR| Constraints activated
+ MD_PAR| Tolerance for shake                                            0.000001
+ MD_PAR| Print MD information every                                    1 step(s)
+ MD_PAR| File type   Print frequency [steps]                          File names
+ MD_PAR| Coordinates          1                                    run-pos-1.xyz
+ MD_PAR| Velocities           1                                    run-vel-1.xyz
+ MD_PAR| Energies             1                                       run-1.ener
+ MD_PAR| Dump                20                                    run-1.restart
+
+ ROT| Rotational analysis information
+ ROT| Principal axes and moments of inertia [a.u.]
+ ROT|                           1                   2                   3
+ ROT| Eigenvalues      1.39473644784E+04   6.65987044852E+05   6.68452450744E+05
+ ROT|      x             -0.999819767373      0.000000000000     -0.018985067021
+ ROT|      y              0.018985067021      0.000000000000     -0.999819767373
+ ROT|      z              0.000000000000      1.000000000000     -0.000000000000
+ ROT| Number of rotovibrational vectors                                        6
+
+ DOF| Calculation of degrees of freedom
+ DOF| Number of atoms                                                          6
+ DOF| Number of intramolecular constraints                                     4
+ DOF| Number of intermolecular constraints                                     0
+ DOF| Invariants (translations + rotations)                                    3
+ DOF| Degrees of freedom                                                      11
+
+ DOF| Restraints information
+ DOF| Number of intramolecular restraints                                      0
+ DOF| Number of intermolecular restraints                                      0
+
+ MD_VEL| Velocities initialization
+ MD_VEL| Initial temperature [K]                                      299.994506
+ MD_VEL| COM velocity             0.0000022894     0.0000000000    -0.0000000000
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.58046135      -6.43250699      -7.20779342
+ MM_DIPOLE| Moment [Debye]          4.01713169     -16.34980039     -18.32038173
+ MM_DIPOLE| Derivative [a.u.]       0.00081918       0.00079270      -0.00044843
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.003308638031251
+
+ MD_INI| MD initialization
+ MD_INI| Potential energy [hartree]                          -0.330863803125E-02
+ MD_INI| Kinetic energy [hartree]                             0.522524531642E-02
+ MD_INI| Temperature [K]                                              300.000000
+ MD_INI| Pressure [bar]                                      -3.612033850963E+03
+ MD_INI| Cell volume [bohr^3]                                 6.559381214763E+03
+ MD_INI| Cell volume [ang^3]                                  9.720000000000E+02
+ MD_INI| Cell lengths [bohr]      2.26767136E+01  1.70075352E+01  1.70075352E+01
+ MD_INI| Cell lengths [ang]       1.20000000E+01  9.00000000E+00  9.00000000E+00
+ MD_INI| Cell angles [deg]        9.00000000E+01  9.00000000E+01  9.00000000E+01
+
+ --------------------------
+ MD STEP:            1 / 30
+ --------------------------
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.59572715      -3.82535027      -0.00968070
+ MM_DIPOLE| Moment [Debye]          4.05593346      -9.72306963      -0.02460588
+ MM_DIPOLE| Derivative [a.u.]       0.00081918       0.00079270      -0.00044843
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.003264105094481
+
+ MD_VEL| Centre of mass motion (COM)
+ MD_VEL| VCOM [a.u.]             -0.0000013662    -0.0000073046     0.0000011642
+
+ MD| ***************************************************************************
+ MD| Step number                                                               1
+ MD| Time [fs]                                                          0.500000
+ MD| Conserved quantity [hartree]                             0.211979630049E-02
+ MD| ---------------------------------------------------------------------------
+ MD|                                          Instantaneous             Averages
+ MD| CPU time per MD step [s]                      0.003541             0.003541
+ MD| Energy drift per atom [K]           0.106936566281E+02   0.000000000000E+00
+ MD| Potential energy [hartree]         -0.326410509448E-02  -0.326410509448E-02
+ MD| Kinetic energy [hartree]            0.538390139497E-02   0.538390139497E-02
+ MD| Temperature [K]                             309.109012           309.109012
+ MD| Pressure [bar]                     -3.638200276782E+03  -3.638200276782E+03
+ MD| ***************************************************************************
+ MD| Estimated peak process memory after this step [MiB]                     589
+
+ --------------------------
+ MD STEP:            2 / 30
+ --------------------------
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.60632779      -3.81334613      -0.01889268
+ MM_DIPOLE| Moment [Debye]          4.08287760      -9.69255815      -0.04802040
+ MM_DIPOLE| Derivative [a.u.]       0.00063279       0.00068739      -0.00046959
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.003691028923198
+
+ MD_VEL| Centre of mass motion (COM)
+ MD_VEL| VCOM [a.u.]             -0.0000064270    -0.0000252159     0.0000007859
+
+ MD| ***************************************************************************
+ MD| Step number                                                               2
+ MD| Time [fs]                                                          1.000000
+ MD| Conserved quantity [hartree]                             0.195947497643E-02
+ MD| ---------------------------------------------------------------------------
+ MD|                                          Instantaneous             Averages
+ MD| CPU time per MD step [s]                      0.001552             0.002546
+ MD| Energy drift per atom [K]           0.225608835204E+01   0.112804417602E+01
+ MD| Potential energy [hartree]         -0.369102892320E-02  -0.347756700884E-02
+ MD| Kinetic energy [hartree]            0.565050389962E-02   0.551720264730E-02
+ MD| Temperature [K]                             324.415614           316.762313
+ MD| Pressure [bar]                     -3.372250450203E+03  -3.505225363493E+03
+ MD| ***************************************************************************
+ MD| Estimated peak process memory after this step [MiB]                     589
+
+ --------------------------
+ MD STEP:            3 / 30
+ --------------------------
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.61107095      -3.80473670      -0.02670558
+ MM_DIPOLE| Moment [Debye]          4.09493352      -9.67067517      -0.06787882
+ MM_DIPOLE| Derivative [a.u.]       0.00037744       0.00049012      -0.00040748
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.004495745638363
+
+ MD_VEL| Centre of mass motion (COM)
+ MD_VEL| VCOM [a.u.]             -0.0000097200    -0.0000203157     0.0000032349
+
+ MD| ***************************************************************************
+ MD| Step number                                                               3
+ MD| Time [fs]                                                          1.500000
+ MD| Conserved quantity [hartree]                             0.178184777354E-02
+ MD| ---------------------------------------------------------------------------
+ MD|                                          Instantaneous             Averages
+ MD| CPU time per MD step [s]                      0.001508             0.002200
+ MD| Energy drift per atom [K]          -0.709227288974E+01  -0.161206151257E+01
+ MD| Potential energy [hartree]         -0.449574563836E-02  -0.381695988535E-02
+ MD| Kinetic energy [hartree]            0.627759341190E-02   0.577066623550E-02
+ MD| Temperature [K]                             360.419064           331.314563
+ MD| Pressure [bar]                     -2.814278234790E+03  -3.274909653925E+03
+ MD| ***************************************************************************
+ MD| Estimated peak process memory after this step [MiB]                     589
+
+ --------------------------
+ MD STEP:            4 / 30
+ --------------------------
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.61048606      -3.79788329      -0.03241304
+ MM_DIPOLE| Moment [Debye]          4.09344687      -9.65325552      -0.08238573
+ MM_DIPOLE| Derivative [a.u.]       0.00007800       0.00036567      -0.00034044
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.005400523090253
+
+ MD_VEL| Centre of mass motion (COM)
+ MD_VEL| VCOM [a.u.]             -0.0000213243    -0.0000166195     0.0000031838
+
+ MD| ***************************************************************************
+ MD| Step number                                                               4
+ MD| Time [fs]                                                          2.000000
+ MD| Conserved quantity [hartree]                             0.184380429704E-02
+ MD| ---------------------------------------------------------------------------
+ MD|                                          Instantaneous             Averages
+ MD| CPU time per MD step [s]                      0.001553             0.002038
+ MD| Energy drift per atom [K]          -0.383155632385E+01  -0.216693521539E+01
+ MD| Potential energy [hartree]         -0.540052309025E-02  -0.421285068657E-02
+ MD| Kinetic energy [hartree]            0.724432738729E-02   0.613908152345E-02
+ MD| Temperature [K]                             415.922715           352.466601
+ MD| Pressure [bar]                     -2.020550066599E+03  -2.961319757094E+03
+ MD| ***************************************************************************
+ MD| Estimated peak process memory after this step [MiB]                     589
+
+ --------------------------
+ MD STEP:            5 / 30
+ --------------------------
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.60529695      -3.79112665       7.17102158
+ MM_DIPOLE| Moment [Debye]          4.08025748      -9.63608187      18.22691705
+ MM_DIPOLE| Derivative [a.u.]      -0.00012576       0.00032417      -0.00021031
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.006069481586450
+
+ MD_VEL| Centre of mass motion (COM)
+ MD_VEL| VCOM [a.u.]             -0.0000194375    -0.0000054007    -0.0000101884
+
+ MD| ***************************************************************************
+ MD| Step number                                                               5
+ MD| Time [fs]                                                          2.500000
+ MD| Conserved quantity [hartree]                             0.183751332502E-02
+ MD| ---------------------------------------------------------------------------
+ MD|                                          Instantaneous             Averages
+ MD| CPU time per MD step [s]                      0.001538             0.001938
+ MD| Energy drift per atom [K]          -0.416264456949E+01  -0.256607708621E+01
+ MD| Potential energy [hartree]         -0.606948158645E-02  -0.458417686655E-02
+ MD| Kinetic energy [hartree]            0.790699491147E-02   0.649266420105E-02
+ MD| Temperature [K]                             453.968824           372.767046
+ MD| Pressure [bar]                     -1.095389709038E+03  -2.588133747483E+03
+ MD| ***************************************************************************
+ MD| Estimated peak process memory after this step [MiB]                     589
+
+ --------------------------
+ MD STEP:            6 / 30
+ --------------------------
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.59560224      -3.78420305       7.16735456
+ MM_DIPOLE| Moment [Debye]          4.05561598      -9.61848383      18.21759643
+ MM_DIPOLE| Derivative [a.u.]      -0.00035624       0.00035677      -0.00021517
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.006243020776033
+
+ MD_VEL| Centre of mass motion (COM)
+ MD_VEL| VCOM [a.u.]             -0.0000329670     0.0000040581    -0.0000130119
+
+ MD| ***************************************************************************
+ MD| Step number                                                               6
+ MD| Time [fs]                                                          3.000000
+ MD| Conserved quantity [hartree]                             0.211721886593E-02
+ MD| ---------------------------------------------------------------------------
+ MD|                                          Instantaneous             Averages
+ MD| CPU time per MD step [s]                      0.001546             0.001873
+ MD| Energy drift per atom [K]           0.105580085464E+02  -0.378729480775E+00
+ MD| Potential energy [hartree]         -0.624302077603E-02  -0.486065085146E-02
+ MD| Kinetic energy [hartree]            0.836023964196E-02   0.680392677454E-02
+ MD| Temperature [K]                             479.991224           390.637742
+ MD| Pressure [bar]                     -1.043638713559E+02  -2.174172101461E+03
+ MD| ***************************************************************************
+ MD| Estimated peak process memory after this step [MiB]                     589
+
+ --------------------------
+ MD STEP:            7 / 30
+ --------------------------
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.58265390      -3.77671476       7.16514563
+ MM_DIPOLE| Moment [Debye]          4.02270458      -9.59945050      18.21198189
+ MM_DIPOLE| Derivative [a.u.]      -0.00055241       0.00033958      -0.00014742
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.005802203567473
+
+ MD_VEL| Centre of mass motion (COM)
+ MD_VEL| VCOM [a.u.]             -0.0000376669     0.0000153059    -0.0000003666
+
+ MD| ***************************************************************************
+ MD| Step number                                                               7
+ MD| Time [fs]                                                          3.500000
+ MD| Conserved quantity [hartree]                             0.189037496733E-02
+ MD| ---------------------------------------------------------------------------
+ MD|                                          Instantaneous             Averages
+ MD| CPU time per MD step [s]                      0.001530             0.001824
+ MD| Energy drift per atom [K]          -0.138058348853E+01  -0.521851481883E+00
+ MD| Potential energy [hartree]         -0.580220356747E-02  -0.499515838232E-02
+ MD| Kinetic energy [hartree]            0.769257853480E-02   0.693087702600E-02
+ MD| Temperature [K]                             441.658414           397.926410
+ MD| Pressure [bar]                      8.347792546306E+02  -1.744321907734E+03
+ MD| ***************************************************************************
+ MD| Estimated peak process memory after this step [MiB]                     589
+
+ --------------------------
+ MD STEP:            8 / 30
+ --------------------------
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.56825727      -3.76708864       7.16447036
+ MM_DIPOLE| Moment [Debye]          3.98611200      -9.57498336      18.21026552
+ MM_DIPOLE| Derivative [a.u.]      -0.00066481       0.00040853      -0.00007671
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.004918499749864
+
+ MD_VEL| Centre of mass motion (COM)
+ MD_VEL| VCOM [a.u.]             -0.0000408288     0.0000386412     0.0000015350
+
+ MD| ***************************************************************************
+ MD| Step number                                                               8
+ MD| Time [fs]                                                          4.000000
+ MD| Conserved quantity [hartree]                             0.170032476174E-02
+ MD| ---------------------------------------------------------------------------
+ MD|                                          Instantaneous             Averages
+ MD| CPU time per MD step [s]                      0.001500             0.001783
+ MD| Energy drift per atom [K]          -0.113827562808E+02  -0.187946458174E+01
+ MD| Potential energy [hartree]         -0.491849974986E-02  -0.498557605326E-02
+ MD| Kinetic energy [hartree]            0.661882451160E-02   0.689187046170E-02
+ MD| Temperature [K]                             380.010360           395.686903
+ MD| Pressure [bar]                      1.640305557651E+03  -1.321243474561E+03
+ MD| ***************************************************************************
+ MD| Estimated peak process memory after this step [MiB]                     589
+
+ --------------------------
+ MD STEP:            9 / 30
+ --------------------------
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.55380058      -3.75429826      -0.04285538
+ MM_DIPOLE| Moment [Debye]          3.94936677      -9.54247345      -0.10892750
+ MM_DIPOLE| Derivative [a.u.]      -0.00068983       0.00053955       0.00000003
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.003929730946018
+
+ MD_VEL| Centre of mass motion (COM)
+ MD_VEL| VCOM [a.u.]             -0.0000377938     0.0000510044     0.0000034458
+
+ MD| ***************************************************************************
+ MD| Step number                                                               9
+ MD| Time [fs]                                                          4.500000
+ MD| Conserved quantity [hartree]                             0.173902063926E-02
+ MD| ---------------------------------------------------------------------------
+ MD|                                          Instantaneous             Averages
+ MD| CPU time per MD step [s]                      0.001926             0.001799
+ MD| Energy drift per atom [K]          -0.934622676424E+01  -0.270910482424E+01
+ MD| Potential energy [hartree]         -0.392973094602E-02  -0.486825993024E-02
+ MD| Kinetic energy [hartree]            0.566875158528E-02   0.675596836432E-02
+ MD| Temperature [K]                             325.463279           387.884278
+ MD| Pressure [bar]                      2.256716475918E+03  -9.236923689521E+02
+ MD| ***************************************************************************
+ MD| Estimated peak process memory after this step [MiB]                     589
+
+ --------------------------
+ MD STEP:           10 / 30
+ --------------------------
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.54085421      -3.73751825      -0.04212064
+ MM_DIPOLE| Moment [Debye]          3.91646039      -9.49982293      -0.10705998
+ MM_DIPOLE| Derivative [a.u.]      -0.00067109       0.00070565       0.00003400
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.003158535529583
+
+ MD_VEL| Centre of mass motion (COM)
+ MD_VEL| VCOM [a.u.]             -0.0000458093     0.0000715103    -0.0000002504
+
+ MD| ***************************************************************************
+ MD| Step number                                                              10
+ MD| Time [fs]                                                          5.000000
+ MD| Conserved quantity [hartree]                             0.208943420426E-02
+ MD| ---------------------------------------------------------------------------
+ MD|                                          Instantaneous             Averages
+ MD| CPU time per MD step [s]                      0.001511             0.001770
+ MD| Energy drift per atom [K]           0.909572658698E+01  -0.152862168312E+01
+ MD| Potential energy [hartree]         -0.315853552958E-02  -0.469728749017E-02
+ MD| Kinetic energy [hartree]            0.524796973384E-02   0.660516850127E-02
+ MD| Temperature [K]                             301.304690           379.226320
+ MD| Pressure [bar]                      2.649618891104E+03  -5.663612429465E+02
+ MD| ***************************************************************************
+ MD| Estimated peak process memory after this step [MiB]                     589
+
+ --------------------------
+ MD STEP:           11 / 30
+ --------------------------
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.53165772      -3.71694450      -0.04209194
+ MM_DIPOLE| Moment [Debye]          3.89308523      -9.44752966      -0.10698703
+ MM_DIPOLE| Derivative [a.u.]      -0.00054769       0.00091564       0.00002684
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.002874102945494
+
+ MD_VEL| Centre of mass motion (COM)
+ MD_VEL| VCOM [a.u.]             -0.0000473911     0.0000863683    -0.0000103398
+
+ MD| ***************************************************************************
+ MD| Step number                                                              11
+ MD| Time [fs]                                                          5.500000
+ MD| Conserved quantity [hartree]                             0.178148354540E-02
+ MD| ---------------------------------------------------------------------------
+ MD|                                          Instantaneous             Averages
+ MD| CPU time per MD step [s]                      0.001547             0.001750
+ MD| Energy drift per atom [K]          -0.711144189137E+01  -0.203615079296E+01
+ MD| Potential energy [hartree]         -0.287410294549E-02  -0.453154344066E-02
+ MD| Kinetic energy [hartree]            0.465558649090E-02   0.642793377306E-02
+ MD| Temperature [K]                             267.293852           369.050641
+ MD| Pressure [bar]                      2.760703896091E+03  -2.639007757613E+02
+ MD| ***************************************************************************
+ MD| Estimated peak process memory after this step [MiB]                     589
+
+ --------------------------
+ MD STEP:           12 / 30
+ --------------------------
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.52752268      -3.69312336      -0.04389241
+ MM_DIPOLE| Moment [Debye]          3.88257500      -9.38698236      -0.11156337
+ MM_DIPOLE| Derivative [a.u.]      -0.00031717       0.00106329      -0.00003127
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.003236377462446
+
+ MD_VEL| Centre of mass motion (COM)
+ MD_VEL| VCOM [a.u.]             -0.0000420943     0.0000879069    -0.0000059999
+
+ MD| ***************************************************************************
+ MD| Step number                                                              12
+ MD| Time [fs]                                                          6.000000
+ MD| Conserved quantity [hartree]                             0.184571913246E-02
+ MD| ---------------------------------------------------------------------------
+ MD|                                          Instantaneous             Averages
+ MD| CPU time per MD step [s]                      0.001523             0.001731
+ MD| Energy drift per atom [K]          -0.373078024397E+01  -0.217736991388E+01
+ MD| Potential energy [hartree]         -0.323637746245E-02  -0.442361294247E-02
+ MD| Kinetic energy [hartree]            0.508209659490E-02   0.631578067488E-02
+ MD| Temperature [K]                             291.781321           362.611531
+ MD| Pressure [bar]                      2.603856073965E+03  -2.492103828416E+01
+ MD| ***************************************************************************
+ MD| Estimated peak process memory after this step [MiB]                     589
+
+ --------------------------
+ MD STEP:           13 / 30
+ --------------------------
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.52792736      -3.66694485      -0.04699334
+ MM_DIPOLE| Moment [Debye]          3.88360361      -9.32044323      -0.11944514
+ MM_DIPOLE| Derivative [a.u.]      -0.00007016       0.00122119      -0.00014533
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.004059801813784
+
+ MD_VEL| Centre of mass motion (COM)
+ MD_VEL| VCOM [a.u.]             -0.0000322032     0.0000983582    -0.0000219127
+
+ MD| ***************************************************************************
+ MD| Step number                                                              13
+ MD| Time [fs]                                                          6.500000
+ MD| Conserved quantity [hartree]                             0.200955896612E-02
+ MD| ---------------------------------------------------------------------------
+ MD|                                          Instantaneous             Averages
+ MD| CPU time per MD step [s]                      0.001496             0.001713
+ MD| Energy drift per atom [K]           0.489196405387E+01  -0.163357499328E+01
+ MD| Potential energy [hartree]         -0.405980181378E-02  -0.439562747103E-02
+ MD| Kinetic energy [hartree]            0.606936077990E-02   0.629682529834E-02
+ MD| Temperature [K]                             348.463684           361.523235
+ MD| Pressure [bar]                      2.190773105204E+03   1.455169727534E+02
+ MD| ***************************************************************************
+ MD| Estimated peak process memory after this step [MiB]                     589
+
+ --------------------------
+ MD STEP:           14 / 30
+ --------------------------
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.53211425      -3.63980407      -0.05093590
+ MM_DIPOLE| Moment [Debye]          3.89424562      -9.25145828      -0.12946612
+ MM_DIPOLE| Derivative [a.u.]       0.00011070       0.00128399      -0.00015329
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.004999270604642
+
+ MD_VEL| Centre of mass motion (COM)
+ MD_VEL| VCOM [a.u.]             -0.0000230335     0.0001007347    -0.0000193364
+
+ MD| ***************************************************************************
+ MD| Step number                                                              14
+ MD| Time [fs]                                                          7.000000
+ MD| Conserved quantity [hartree]                             0.224743855671E-02
+ MD| ---------------------------------------------------------------------------
+ MD|                                          Instantaneous             Averages
+ MD| CPU time per MD step [s]                      0.001475             0.001696
+ MD| Energy drift per atom [K]           0.174113547140E+02  -0.273222871336E+00
+ MD| Potential energy [hartree]         -0.499927060464E-02  -0.443874483772E-02
+ MD| Kinetic energy [hartree]            0.724670916135E-02   0.636467414570E-02
+ MD| Temperature [K]                             416.059461           365.418680
+ MD| Pressure [bar]                      1.546287015300E+03   2.455719757924E+02
+ MD| ***************************************************************************
+ MD| Estimated peak process memory after this step [MiB]                     589
+
+ --------------------------
+ MD STEP:           15 / 30
+ --------------------------
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.53987947      -3.61297542      -0.05655863
+ MM_DIPOLE| Moment [Debye]          3.91398283      -9.18326665      -0.14375768
+ MM_DIPOLE| Derivative [a.u.]       0.00028551       0.00130870      -0.00022411
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.005705625653765
+
+ MD_VEL| Centre of mass motion (COM)
+ MD_VEL| VCOM [a.u.]             -0.0000148870     0.0001022447    -0.0000153977
+
+ MD| ***************************************************************************
+ MD| Step number                                                              15
+ MD| Time [fs]                                                          7.500000
+ MD| Conserved quantity [hartree]                             0.233265388601E-02
+ MD| ---------------------------------------------------------------------------
+ MD|                                          Instantaneous             Averages
+ MD| CPU time per MD step [s]                      0.001493             0.001683
+ MD| Energy drift per atom [K]           0.218961614818E+02   0.120473608554E+01
+ MD| Potential energy [hartree]         -0.570562565376E-02  -0.452320355879E-02
+ MD| Kinetic energy [hartree]            0.803827953977E-02   0.647624783864E-02
+ MD| Temperature [K]                             461.506344           371.824524
+ MD| Pressure [bar]                      7.046249533787E+02   2.761755076315E+02
+ MD| ***************************************************************************
+ MD| Estimated peak process memory after this step [MiB]                     589
+
+ --------------------------
+ MD STEP:           16 / 30
+ --------------------------
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.55068666      -3.58804514      -0.06340327
+ MM_DIPOLE| Moment [Debye]          3.94145197      -9.11990021      -0.16115502
+ MM_DIPOLE| Derivative [a.u.]       0.00044692       0.00125126      -0.00031319
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.005907898407222
+
+ MD_VEL| Centre of mass motion (COM)
+ MD_VEL| VCOM [a.u.]             -0.0000016766     0.0000990130    -0.0000097452
+
+ MD| ***************************************************************************
+ MD| Step number                                                              16
+ MD| Time [fs]                                                          8.000000
+ MD| Conserved quantity [hartree]                             0.250116804548E-02
+ MD| ---------------------------------------------------------------------------
+ MD|                                          Instantaneous             Averages
+ MD| CPU time per MD step [s]                      0.001456             0.001668
+ MD| Energy drift per atom [K]           0.307649113773E+02   0.305224704128E+01
+ MD| Potential energy [hartree]         -0.590789840722E-02  -0.460974698682E-02
+ MD| Kinetic energy [hartree]            0.840906645270E-02   0.659704900202E-02
+ MD| Temperature [K]                             482.794545           378.760150
+ MD| Pressure [bar]                     -2.593564959425E+02   2.427047574081E+02
+ MD| ***************************************************************************
+ MD| Estimated peak process memory after this step [MiB]                     589
+
+ --------------------------
+ MD STEP:           17 / 30
+ --------------------------
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.56401365      -3.56593004      -0.07023727
+ MM_DIPOLE| Moment [Debye]          3.97532580      -9.06368922      -0.17852531
+ MM_DIPOLE| Derivative [a.u.]       0.00057142       0.00112604      -0.00034020
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.005484586794412
+
+ MD_VEL| Centre of mass motion (COM)
+ MD_VEL| VCOM [a.u.]              0.0000121585     0.0000940740    -0.0000107547
+
+ MD| ***************************************************************************
+ MD| Step number                                                              17
+ MD| Time [fs]                                                          8.500000
+ MD| Conserved quantity [hartree]                             0.278099379460E-02
+ MD| ---------------------------------------------------------------------------
+ MD|                                          Instantaneous             Averages
+ MD| CPU time per MD step [s]                      0.001606             0.001665
+ MD| Energy drift per atom [K]           0.454918909443E+02   0.554869668263E+01
+ MD| Potential energy [hartree]         -0.548458679441E-02  -0.466120815197E-02
+ MD| Kinetic energy [hartree]            0.826558058901E-02   0.669519791890E-02
+ MD| Temperature [K]                             474.556509           384.395230
+ MD| Pressure [bar]                     -1.290207339030E+03   1.525334576176E+02
+ MD| ***************************************************************************
+ MD| Estimated peak process memory after this step [MiB]                     589
+
+ --------------------------
+ MD STEP:           18 / 30
+ --------------------------
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.57892010      -3.54712083      -0.07664694
+ MM_DIPOLE| Moment [Debye]          4.01321422      -9.01588099      -0.19481706
+ MM_DIPOLE| Derivative [a.u.]       0.00068422       0.00098275      -0.00031167
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.004482209957055
+
+ MD_VEL| Centre of mass motion (COM)
+ MD_VEL| VCOM [a.u.]              0.0000142669     0.0000863090    -0.0000060990
+
+ MD| ***************************************************************************
+ MD| Step number                                                              18
+ MD| Time [fs]                                                          9.000000
+ MD| Conserved quantity [hartree]                             0.306241973721E-02
+ MD| ---------------------------------------------------------------------------
+ MD|                                          Instantaneous             Averages
+ MD| CPU time per MD step [s]                      0.001592             0.001661
+ MD| Energy drift per atom [K]           0.603030872676E+02   0.859060727069E+01
+ MD| Potential energy [hartree]         -0.448220995705E-02  -0.465126380781E-02
+ MD| Kinetic energy [hartree]            0.754462969427E-02   0.674238857309E-02
+ MD| Temperature [K]                             433.164143           387.104614
+ MD| Pressure [bar]                     -2.309958162714E+03   1.572836759923E+01
+ MD| ***************************************************************************
+ MD| Estimated peak process memory after this step [MiB]                     589
+
+ --------------------------
+ MD STEP:           19 / 30
+ --------------------------
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.59357551      -3.53307956      -0.08258253
+ MM_DIPOLE| Moment [Debye]          4.05046455      -8.98019165      -0.20990383
+ MM_DIPOLE| Derivative [a.u.]       0.00072098       0.00081239      -0.00030066
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.003212738483019
+
+ MD_VEL| Centre of mass motion (COM)
+ MD_VEL| VCOM [a.u.]              0.0000280045     0.0000828381     0.0000041963
+
+ MD| ***************************************************************************
+ MD| Step number                                                              19
+ MD| Time [fs]                                                          9.500000
+ MD| Conserved quantity [hartree]                             0.351938145362E-02
+ MD| ---------------------------------------------------------------------------
+ MD|                                          Instantaneous             Averages
+ MD| CPU time per MD step [s]                      0.001624             0.001659
+ MD| Energy drift per atom [K]           0.843525747848E+02   0.125780792451E+02
+ MD| Potential energy [hartree]         -0.321273848302E-02  -0.457555194861E-02
+ MD| Kinetic energy [hartree]            0.673211993664E-02   0.674184811854E-02
+ MD| Temperature [K]                             386.515055           387.073585
+ MD| Pressure [bar]                     -3.197076589050E+03  -1.533666301191E+02
+ MD| ***************************************************************************
+ MD| Estimated peak process memory after this step [MiB]                     589
+
+ --------------------------
+ MD STEP:           20 / 30
+ --------------------------
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.60647834      -3.52512935      -0.08767238
+ MM_DIPOLE| Moment [Debye]          4.08326025      -8.95998424      -0.22284093
+ MM_DIPOLE| Derivative [a.u.]       0.00066051       0.00053074      -0.00026879
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.002143797539572
+
+ MD_VEL| Centre of mass motion (COM)
+ MD_VEL| VCOM [a.u.]              0.0000321872     0.0000722904     0.0000088579
+
+ MD| ***************************************************************************
+ MD| Step number                                                              20
+ MD| Time [fs]                                                         10.000000
+ MD| Conserved quantity [hartree]                             0.355306586755E-02
+ MD| ---------------------------------------------------------------------------
+ MD|                                          Instantaneous             Averages
+ MD| CPU time per MD step [s]                      0.001646             0.001658
+ MD| Energy drift per atom [K]           0.861253554428E+02   0.162554430550E+02
+ MD| Potential energy [hartree]         -0.214379753957E-02  -0.445396422816E-02
+ MD| Kinetic energy [hartree]            0.569686340712E-02   0.668959888296E-02
+ MD| Temperature [K]                             327.077279           384.073769
+ MD| Pressure [bar]                     -3.848322354536E+03  -3.381144163400E+02
+ MD| ***************************************************************************
+ MD| Estimated peak process memory after this step [MiB]                     589
+
+ --------------------------
+ MD STEP:           21 / 30
+ --------------------------
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.61628622      -6.11496636      -0.09157305
+ MM_DIPOLE| Moment [Debye]          4.10818941     -15.54269269      -0.23275547
+ MM_DIPOLE| Derivative [a.u.]       0.00055528       0.00023536      -0.00022284
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.001574857112691
+
+ MD_VEL| Centre of mass motion (COM)
+ MD_VEL| VCOM [a.u.]              0.0000422660     0.0000640160     0.0000133261
+
+ MD| ***************************************************************************
+ MD| Step number                                                              21
+ MD| Time [fs]                                                         10.500000
+ MD| Conserved quantity [hartree]                             0.382579593967E-02
+ MD| ---------------------------------------------------------------------------
+ MD|                                          Instantaneous             Averages
+ MD| CPU time per MD step [s]                      0.002618             0.001704
+ MD| Energy drift per atom [K]           0.100478895859E+03   0.202660836647E+02
+ MD| Potential energy [hartree]         -0.157485711269E-02  -0.431686388932E-02
+ MD| Kinetic energy [hartree]            0.540065305236E-02   0.662822051008E-02
+ MD| Temperature [K]                             310.070785           380.549818
+ MD| Pressure [bar]                     -4.183265425129E+03  -5.212168453300E+02
+ MD| ***************************************************************************
+ MD| Estimated peak process memory after this step [MiB]                     589
+
+ --------------------------
+ MD STEP:           22 / 30
+ --------------------------
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.62195602      -6.11870666      -0.09444637
+ MM_DIPOLE| Moment [Debye]          4.12260059     -15.55219957      -0.24005871
+ MM_DIPOLE| Derivative [a.u.]       0.00036802      -0.00002200      -0.00015851
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.001680303818853
+
+ MD_VEL| Centre of mass motion (COM)
+ MD_VEL| VCOM [a.u.]              0.0000326688     0.0000573028     0.0000235214
+
+ MD| ***************************************************************************
+ MD| Step number                                                              22
+ MD| Time [fs]                                                         11.000000
+ MD| Conserved quantity [hartree]                             0.404586361589E-02
+ MD| ---------------------------------------------------------------------------
+ MD|                                          Instantaneous             Averages
+ MD| CPU time per MD step [s]                      0.001584             0.001698
+ MD| Energy drift per atom [K]           0.112060861354E+03   0.244385735597E+02
+ MD| Potential energy [hartree]         -0.168030381885E-02  -0.419702024976E-02
+ MD| Kinetic energy [hartree]            0.572616743474E-02   0.658721809756E-02
+ MD| Temperature [K]                             328.759728           378.195723
+ MD| Pressure [bar]                     -4.166970358933E+03  -6.869329141301E+02
+ MD| ***************************************************************************
+ MD| Estimated peak process memory after this step [MiB]                     589
+
+ --------------------------
+ MD STEP:           23 / 30
+ --------------------------
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.62270234      -6.12822221      -0.09672341
+ MM_DIPOLE| Moment [Debye]          4.12449756     -15.57638569      -0.24584637
+ MM_DIPOLE| Derivative [a.u.]       0.00016450      -0.00031904      -0.00012772
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.002491947019150
+
+ MD_VEL| Centre of mass motion (COM)
+ MD_VEL| VCOM [a.u.]              0.0000136687     0.0000420734     0.0000185005
+
+ MD| ***************************************************************************
+ MD| Step number                                                              23
+ MD| Time [fs]                                                         11.500000
+ MD| Conserved quantity [hartree]                             0.415077377724E-02
+ MD| ---------------------------------------------------------------------------
+ MD|                                          Instantaneous             Averages
+ MD| CPU time per MD step [s]                      0.001540             0.001691
+ MD| Energy drift per atom [K]           0.117582189565E+03   0.284882959947E+02
+ MD| Potential energy [hartree]         -0.249194701915E-02  -0.412288663104E-02
+ MD| Kinetic energy [hartree]            0.664272079639E-02   0.658963125838E-02
+ MD| Temperature [K]                             381.382331           378.334271
+ MD| Pressure [bar]                     -3.768067746310E+03  -8.208952981379E+02
+ MD| ***************************************************************************
+ MD| Estimated peak process memory after this step [MiB]                     589
+
+ --------------------------
+ MD STEP:           24 / 30
+ --------------------------
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.61839289      -6.14147680      -0.09908885
+ MM_DIPOLE| Moment [Debye]          4.11354401     -15.61007550      -0.25185870
+ MM_DIPOLE| Derivative [a.u.]      -0.00009649      -0.00056949      -0.00010425
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.003605432398201
+
+ MD_VEL| Centre of mass motion (COM)
+ MD_VEL| VCOM [a.u.]              0.0000068665     0.0000371560     0.0000141722
+
+ MD| ***************************************************************************
+ MD| Step number                                                              24
+ MD| Time [fs]                                                         12.000000
+ MD| Conserved quantity [hartree]                             0.400587233139E-02
+ MD| ---------------------------------------------------------------------------
+ MD|                                          Instantaneous             Averages
+ MD| CPU time per MD step [s]                      0.001532             0.001685
+ MD| Energy drift per atom [K]           0.109956155724E+03   0.318827901501E+02
+ MD| Potential energy [hartree]         -0.360543239820E-02  -0.410132603800E-02
+ MD| Kinetic energy [hartree]            0.761130472960E-02   0.663220098635E-02
+ MD| Temperature [K]                             436.992195           380.778351
+ MD| Pressure [bar]                     -3.081810900281E+03  -9.151001148939E+02
+ MD| ***************************************************************************
+ MD| Estimated peak process memory after this step [MiB]                     589
+
+ --------------------------
+ MD STEP:           25 / 30
+ --------------------------
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.60974043      -6.15649072      -0.10256071
+ MM_DIPOLE| Moment [Debye]          4.09155166     -15.64823707      -0.26068330
+ MM_DIPOLE| Derivative [a.u.]      -0.00031354      -0.00067369      -0.00013794
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.004614248453742
+
+ MD_VEL| Centre of mass motion (COM)
+ MD_VEL| VCOM [a.u.]             -0.0000031982     0.0000465826     0.0000138508
+
+ MD| ***************************************************************************
+ MD| Step number                                                              25
+ MD| Time [fs]                                                         12.500000
+ MD| Conserved quantity [hartree]                             0.429923470271E-02
+ MD| ---------------------------------------------------------------------------
+ MD|                                          Instantaneous             Averages
+ MD| CPU time per MD step [s]                      0.001505             0.001678
+ MD| Energy drift per atom [K]           0.125395555643E+03   0.356233007698E+02
+ MD| Potential energy [hartree]         -0.461424845374E-02  -0.412184293463E-02
+ MD| Kinetic energy [hartree]            0.891348315645E-02   0.672345227315E-02
+ MD| Temperature [K]                             511.754910           386.017413
+ MD| Pressure [bar]                     -2.193910544705E+03  -9.662525320863E+02
+ MD| ***************************************************************************
+ MD| Estimated peak process memory after this step [MiB]                     589
+
+ --------------------------
+ MD STEP:           26 / 30
+ --------------------------
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.59775208      -6.17165891      -0.10691060
+ MM_DIPOLE| Moment [Debye]          4.06108033     -15.68679077      -0.27173960
+ MM_DIPOLE| Derivative [a.u.]      -0.00050734      -0.00073718      -0.00021068
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.005269624277417
+
+ MD_VEL| Centre of mass motion (COM)
+ MD_VEL| VCOM [a.u.]              0.0000002669     0.0000424463     0.0000213955
+
+ MD| ***************************************************************************
+ MD| Step number                                                              26
+ MD| Time [fs]                                                         13.000000
+ MD| Conserved quantity [hartree]                             0.422284813413E-02
+ MD| ---------------------------------------------------------------------------
+ MD|                                          Instantaneous             Averages
+ MD| CPU time per MD step [s]                      0.001480             0.001670
+ MD| Energy drift per atom [K]           0.121375398677E+03   0.389214583816E+02
+ MD| Potential energy [hartree]         -0.526962427742E-02  -0.416598837089E-02
+ MD| Kinetic energy [hartree]            0.949247241155E-02   0.682995304771E-02
+ MD| Temperature [K]                             544.996752           392.132003
+ MD| Pressure [bar]                     -1.200497694171E+03  -9.752619613973E+02
+ MD| ***************************************************************************
+ MD| Estimated peak process memory after this step [MiB]                     589
+
+ --------------------------
+ MD STEP:           27 / 30
+ --------------------------
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.58341891      -6.18502378      -0.11210778
+ MM_DIPOLE| Moment [Debye]          4.02464904     -15.72076088      -0.28494953
+ MM_DIPOLE| Derivative [a.u.]      -0.00062812      -0.00068976      -0.00022187
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.005447741511803
+
+ MD_VEL| Centre of mass motion (COM)
+ MD_VEL| VCOM [a.u.]              0.0000007967     0.0000423718     0.0000297279
+
+ MD| ***************************************************************************
+ MD| Step number                                                              27
+ MD| Time [fs]                                                         13.500000
+ MD| Conserved quantity [hartree]                             0.381244507429E-02
+ MD| ---------------------------------------------------------------------------
+ MD|                                          Instantaneous             Averages
+ MD| CPU time per MD step [s]                      0.001473             0.001663
+ MD| Energy drift per atom [K]           0.997762517231E+02   0.411753396165E+02
+ MD| Potential energy [hartree]         -0.544774151180E-02  -0.421346070944E-02
+ MD| Kinetic energy [hartree]            0.926018658609E-02   0.691996169728E-02
+ MD| Temperature [K]                             531.660392           397.299722
+ MD| Pressure [bar]                     -1.947930116664E+02  -9.463557039998E+02
+ MD| ***************************************************************************
+ MD| Estimated peak process memory after this step [MiB]                     589
+
+ --------------------------
+ MD STEP:           28 / 30
+ --------------------------
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.56759948      -6.19514520      -0.12002952
+ MM_DIPOLE| Moment [Debye]          3.98444006     -15.74648694      -0.30508459
+ MM_DIPOLE| Derivative [a.u.]      -0.00072805      -0.00056828      -0.00029003
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.005215403136379
+
+ MD_VEL| Centre of mass motion (COM)
+ MD_VEL| VCOM [a.u.]             -0.0000030688     0.0000549218     0.0000203590
+
+ MD| ***************************************************************************
+ MD| Step number                                                              28
+ MD| Time [fs]                                                         14.000000
+ MD| Conserved quantity [hartree]                             0.368851041648E-02
+ MD| ---------------------------------------------------------------------------
+ MD|                                          Instantaneous             Averages
+ MD| CPU time per MD step [s]                      0.001554             0.001659
+ MD| Energy drift per atom [K]           0.932536812347E+02   0.430352803886E+02
+ MD| Potential energy [hartree]         -0.521540313638E-02  -0.424924436755E-02
+ MD| Kinetic energy [hartree]            0.890391355286E-02   0.699081712069E-02
+ MD| Temperature [K]                             511.205485           401.367785
+ MD| Pressure [bar]                      7.517792990062E+02  -8.857080253210E+02
+ MD| ***************************************************************************
+ MD| Estimated peak process memory after this step [MiB]                     589
+
+ --------------------------
+ MD STEP:           29 / 30
+ --------------------------
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.55153255      -6.20079354      -0.13145379
+ MM_DIPOLE| Moment [Debye]          3.94360202     -15.76084359      -0.33412217
+ MM_DIPOLE| Derivative [a.u.]      -0.00076872      -0.00038524      -0.00047994
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.004713712593001
+
+ MD_VEL| Centre of mass motion (COM)
+ MD_VEL| VCOM [a.u.]             -0.0000109787     0.0000732791     0.0000154408
+
+ MD| ***************************************************************************
+ MD| Step number                                                              29
+ MD| Time [fs]                                                         14.500000
+ MD| Conserved quantity [hartree]                             0.373912836378E-02
+ MD| ---------------------------------------------------------------------------
+ MD|                                          Instantaneous             Averages
+ MD| CPU time per MD step [s]                      0.001518             0.001654
+ MD| Energy drift per atom [K]           0.959176586488E+02   0.448588106734E+02
+ MD| Potential energy [hartree]         -0.471371259300E-02  -0.426526051325E-02
+ MD| Kinetic energy [hartree]            0.845284095678E-02   0.704123173573E-02
+ MD| Temperature [K]                             485.307796           404.262268
+ MD| Pressure [bar]                      1.570827953042E+03  -8.009998881361E+02
+ MD| ***************************************************************************
+ MD| Estimated peak process memory after this step [MiB]                     589
+
+ --------------------------
+ MD STEP:           30 / 30
+ --------------------------
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.53588514      -6.20171065      -0.14532473
+ MM_DIPOLE| Moment [Debye]          3.90383026     -15.76317466      -0.36937857
+ MM_DIPOLE| Derivative [a.u.]      -0.00075196      -0.00014649      -0.00062272
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.004122845559631
+
+ MD_VEL| Centre of mass motion (COM)
+ MD_VEL| VCOM [a.u.]             -0.0000216948     0.0000913882     0.0000094569
+
+ MD| ***************************************************************************
+ MD| Step number                                                              30
+ MD| Time [fs]                                                         15.000000
+ MD| Conserved quantity [hartree]                             0.402716964336E-02
+ MD| ---------------------------------------------------------------------------
+ MD|                                          Instantaneous             Averages
+ MD| CPU time per MD step [s]                      0.001911             0.001663
+ MD| Energy drift per atom [K]           0.111077014256E+03   0.470660841261E+02
+ MD| Potential energy [hartree]         -0.412284555963E-02  -0.426051334813E-02
+ MD| Kinetic energy [hartree]            0.815001520299E-02   0.707819118464E-02
+ MD| Temperature [K]                             467.921487           406.384242
+ MD| Pressure [bar]                      2.219987334146E+03  -7.003003140600E+02
+ MD| ***************************************************************************
+ MD| Estimated peak process memory after this step [MiB]                     589
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                                DBCSR STATISTICS                             -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ COUNTER                                    TOTAL       BLAS       SMM       ACC
+ flops inhomo. stacks                           0       0.0%      0.0%      0.0%
+ flops total                         0.000000E+00       0.0%      0.0%      0.0%
+ flops max/rank                      0.000000E+00       0.0%      0.0%      0.0%
+ matmuls inhomo. stacks                         0       0.0%      0.0%      0.0%
+ matmuls total                                  0       0.0%      0.0%      0.0%
+ number of processed stacks                     0       0.0%      0.0%      0.0%
+ average stack size                                     0.0       0.0       0.0
+ marketing flops                     0.000000E+00
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                      DBCSR MESSAGE PASSING PERFORMANCE                      -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ ROUTINE             CALLS      AVE VOLUME [Bytes]
+ MP_Bcast                1                     12.
+ MP_Allreduce           19                     21.
+ -------------------------------------------------------------------------------
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                             FFT TIMING REPORT                               -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ ROUTINE                          CALLS           SELF TIME          TOTAL TIME
+                                          AVERAGE   MAXIMUM   AVERAGE   MAXIMUM
+ -------------------------------------------------------------------------------
+
+ MEMORY| Estimated peak process memory [MiB]                                 589
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                         MESSAGE PASSING PERFORMANCE                         -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+
+ ROUTINE             CALLS      AVE VOLUME [Bytes]
+ MP_Group                1
+ MP_Bcast               30                      4.
+ MP_Allreduce          582                   1791.
+ -------------------------------------------------------------------------------
+
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                           R E F E R E N C E S                               -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ 
+ CP2K version 2026.2 (Development Version), the CP2K developers group (2026).
+ CP2K is freely available from https://www.cp2k.org/ .
+ 
+ M. Iannuzzi, J. Wilhelm, F. Stein, A. Bussy, H. Elgabarty, D. Golze, A. Hehn, 
+ M. Graml, S. Marek, B. Sertcan Gökmen, C. Schran, H. Forbert, R. Z. 
+ Khaliullin, A. Kozhevnikov, M. Taillefumier, R. Meli, V. V. Rybkin, M. Brehm, 
+ R. Schade, O. Schütt, J. V. Pototschnig, H. Mirhosseini, A. Knüpfer, D. Marx, 
+ M. Krack, J. Hutter, T. D. Kühne.
+ J. Phys. Chem. B 130, 1237-1310 (2026).
+ The CP2K Program Package Made Simple.
+ https://doi.org/10.1021/acs.jpcb.5c05851
+
+ T. D. Kühne, M. Iannuzzi, M. Del Ben, V. V. Rybkin, P. Seewald, F. Stein, T. 
+ Laino, R. Z. Khaliullin, O. Schütt, F. Schiffmann, D. Golze, J. Wilhelm, S. 
+ Chulkov, M. H. Bani-Hashemian, V. Weber, U. Borstnik, M. Taillefumier, A. S. 
+ Jakobovits, A. Lazzaro, H. Pabst, T. Müller, R. Schade, M. Guidon, S. 
+ Andermatt, N. Holmberg, G. K. Schenter, A. Hehn, A. Bussy, F. Belleflamme, G. 
+ Tabacchi, A. Glöß, M. Lass, I. Bethune, C. J. Mundy, C. Plessl, M. Watkins, 
+ J. VandeVondele, M. Krack, J. Hutter.
+ J. Chem. Phys. 152, 194103 (2020).
+ CP2K: An electronic structure and molecular dynamics software package - 
+ Quickstep: Efficient and accurate electronic structure calculations.
+ https://doi.org/10.1063/5.0007045
+
+ O. Schuett, P. Messmer, J. Hutter, J. VandeVondele.
+ Electronic Structure Calculations on Graphics Processing Units, 173-190 (2016).
+ GPU-Accelerated Sparse Matrix-Matrix Multiplication for Linear Scaling Density 
+ Functional Theory.
+ https://doi.org/10.1002/9781118670712.ch8
+
+ U. Borstnik, J. VandeVondele, V. Weber, J. Hutter.
+ Parallel Comput. 40, 47-58 (2014).
+ Sparse matrix multiplication: The distributed block-compressed sparse row 
+ library.
+ https://doi.org/10.1016/j.parco.2014.03.012
+
+ A. Ricci, G. Ciccotti.
+ Mol. Phys. 101, 1927-1931 (2003).
+ Algorithms for Brownian dynamics.
+ https://doi.org/10.1080/0026897031000108113
+
+ P. P. Ewald.
+ Ann. Phys. 369, 253-287 (1921).
+ Die Berechnung optischer und elektrostatischer Gitterpotentiale.
+ https://doi.org/10.1002/andp.19213690304
+
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                                T I M I N G                                  -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ SUBROUTINE                       CALLS  ASD         SELF TIME        TOTAL TIME
+                                MAXIMUM       AVERAGE  MAXIMUM  AVERAGE  MAXIMUM
+ CP2K                                 1  1.0    0.003    0.003    0.059    0.059
+ qs_mol_dyn_low                       1  2.0    0.002    0.002    0.054    0.054
+ md_write_output                     31  4.0    0.041    0.041    0.043    0.043
+ md_output                           30  3.0    0.000    0.000    0.042    0.042
+ velocity_verlet                     30  3.0    0.001    0.001    0.006    0.006
+ fist_calc_energy_force              31  4.0    0.001    0.001    0.005    0.005
+ ewald_evaluate                      31  5.0    0.003    0.003    0.003    0.003
+ write_restart                       30  4.0    0.002    0.002    0.002    0.002
+ write_trajectory                   124  5.0    0.002    0.002    0.002    0.002
+ fist_create_force_env                1  2.0    0.000    0.000    0.002    0.002
+ fist_init                            1  3.0    0.000    0.000    0.002    0.002
+ -------------------------------------------------------------------------------
+
+ The number of warnings for this run is : 0
+ 
+ -------------------------------------------------------------------------------
+  **** **** ******  **  PROGRAM ENDED AT                 2026-12-22 17:46:41.162
+ ***** ** ***  *** **   PROGRAM RAN ON                                    login4
+ **    ****   ******    PROGRAM RAN BY                                  user
+ ***** **    ** ** **   PROGRAM PROCESS ID                               3562853
+  **** **  *******  **  PROGRAM STOPPED IN /scratch/...

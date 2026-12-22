@@ -1,0 +1,1143 @@
+ DBCSR| CPU Multiplication driver                                           XSMM (U)
+ DBCSR| Multrec recursion limit                                              512 (U)
+ DBCSR| Multiplication stack size                                           1000 (D)
+ DBCSR| Maximum elements for images                                    UNLIMITED (U)
+ DBCSR| Multiplicative factor virtual images                                   1 (U)
+ DBCSR| Use multiplication densification                                       T (D)
+ DBCSR| Multiplication size stacks                                             3 (U)
+ DBCSR| Use memory pool for CPU allocation                                     F (U)
+ DBCSR| Number of 3D layers                                               SINGLE (U)
+ DBCSR| Use MPI memory allocation                                              F (U)
+ DBCSR| Use RMA algorithm                                                      F (U)
+ DBCSR| Use Communication thread                                               T (U)
+ DBCSR| Communication thread load                                             87 (D)
+ DBCSR| MPI: My process id                                                     0
+ DBCSR| MPI: Number of processes                                               1
+ DBCSR| OMP: Current number of threads                                         1
+ DBCSR| OMP: Max number of threads                                             1
+ DBCSR| Split modifier for TAS multiplication algorithm                  1.0E+00 (U)
+
+
+  **** **** ******  **  PROGRAM STARTED AT               2026-12-22 17:46:17.189
+ ***** ** ***  *** **   PROGRAM STARTED ON                                login4
+ **    ****   ******    PROGRAM STARTED BY                              user
+ ***** **    ** ** **   PROGRAM PROCESS ID                               3560813
+  **** **  *******  **  PROGRAM STARTED IN /scratch/...
+
+ CP2K| version string:                 CP2K version 2026.2 (Development Version)
+ CP2K| source code revision number:                                   f6f46be501
+ CP2K| cp2kflags: omp libint fftw3 libxc libxc_gpu parallel scalapack spglib ope
+ CP2K|            nblas libwignernj
+ CP2K| is freely available from                            https://www.cp2k.org/
+ CP2K| Program compiled at                                   2026-12-22 17:40:50
+ CP2K| Program compiled on                                                login3
+ CP2K| Program compiled with                                  GCC version 14.3.0
+ CP2K| Program compiled for                                               x86_64
+ CP2K| Program compiled in    /scratch/...
+ CP2K| Program executable     /scratch/...
+ CP2K| Data directory path    /scratch/...
+ CP2K| Input file name                                                   run.inp
+
+ GLOBAL| Force Environment number                                              1
+ GLOBAL| Basis set file name                                           BASIS_SET
+ GLOBAL| Potential file name                                           POTENTIAL
+ GLOBAL| MM Potential file name                                     MM_POTENTIAL
+ GLOBAL| Coordinate file name                                      __STD_INPUT__
+ GLOBAL| Method name                                                        CP2K
+ GLOBAL| Project name                                                        run
+ GLOBAL| Run type                                                             MC
+ GLOBAL| FFT library                                                     DEFAULT
+ GLOBAL| Diagonalization library                                       ScaLAPACK
+ GLOBAL| Cholesky decomposition library                                ScaLAPACK
+ GLOBAL| DGEMM library                                                      BLAS
+ GLOBAL| Direct generalized diagonalization                            automatic
+ GLOBAL| Orthonormality check for eigenvectors                          DISABLED
+ GLOBAL| Matrix multiplication library                                 ScaLAPACK
+ GLOBAL| All-to-all communication in single precision                          F
+ GLOBAL| Grid backend                                                       AUTO
+ GLOBAL| Global print level                                               MEDIUM
+ GLOBAL| MPI I/O enabled                                                       T
+ GLOBAL| Total number of message passing processes                             1
+ GLOBAL| Number of distributed systems (nodes)                                 1
+ GLOBAL| Number of threads for this process                                    1
+ GLOBAL| This output is from process                                           0
+ GLOBAL| OpenMP stack size per thread (OMP_STACKSIZE)                    default
+ GLOBAL| CPU model name                          AMD EPYC 9655 96-Core Processor
+
+ MEMORY| system memory details [Kb]
+ MEMORY|                        rank 0           min           max       average
+ MEMORY| MemTotal            526933628     526933628     526933628     526933628
+ MEMORY| MemFree              95841208      95841208      95841208      95841208
+ MEMORY| Buffers                   564           564           564           564
+ MEMORY| Cached               76871472      76871472      76871472      76871472
+ MEMORY| Slab                 39109512      39109512      39109512      39109512
+ MEMORY| SReclaimable         33078636      33078636      33078636      33078636
+ MEMORY| MemLikelyFree       195628400     195628400     195628400     195628400
+
+ GLOBAL| FFT backend in use                                                 FFTW
+ GLOBAL| FFTW guru interface                                                   T
+
+ *** Fundamental physical constants (SI units) ***
+
+ *** Literature: B. J. Mohr and B. N. Taylor,
+ ***             CODATA recommended values of the fundamental physical
+ ***             constants: 2006, Web Version 5.1
+ ***             http://physics.nist.gov/constants
+
+ Speed of light in vacuum (c) [m/s]                         2.99792458000000E+08
+ Magnetic constant or permeability of vacuum [N/A**2]       1.25663706143592E-06
+ Electric constant or permittivity of vacuum [F/m]          8.85418781762039E-12
+ Planck constant (h) [J*s]                                  6.62606896000000E-34
+ Planck constant (h-bar) [J*s]                              1.05457162825177E-34
+ Elementary charge [C]                                      1.60217648700000E-19
+ Electron mass [kg]                                         9.10938215000000E-31
+ Electron g factor [ ]                                     -2.00231930436220E+00
+ Proton mass [kg]                                           1.67262163700000E-27
+ Fine-structure constant                                    7.29735253760000E-03
+ Rydberg constant [1/m]                                     1.09737315685270E+07
+ Avogadro constant [1/mol]                                  6.02214179000000E+23
+ Boltzmann constant [J/K]                                   1.38065040000000E-23
+ Atomic mass unit (u) [kg]                                  1.66053878200000E-27
+ Bohr radius [m]                                            5.29177208590000E-11
+
+ *** Conversion factors ***
+
+ [u] -> [a.u.]                                              1.82288848426455E+03
+ [c] -> [a.u.]                                              1.37035999679000E+02
+ [Angstrom] -> [Bohr] = [a.u.]                              1.88972613288564E+00
+ [a.u.] = [Bohr] -> [Angstrom]                              5.29177208590000E-01
+ [a.u.] -> [s]                                              2.41888432650478E-17
+ [a.u.] -> [fs]                                             2.41888432650478E-02
+ [a.u.] -> [J]                                              4.35974393937059E-18
+ [a.u.] -> [N]                                              8.23872205491840E-08
+ [a.u.] -> [K]                                              3.15774647902944E+05
+ [a.u.] -> [kJ/mol]                                         2.62549961709828E+03
+ [a.u.] -> [kcal/mol]                                       6.27509468713739E+02
+ [a.u.] -> [Pa]                                             2.94210107994716E+13
+ [a.u.] -> [bar]                                            2.94210107994716E+08
+ [a.u.] -> [atm]                                            2.90362800883016E+08
+ [a.u.] -> [m/s]                                            2.18769125413964E+06
+ [a.u.] -> [Angstrom/fs]                                    2.18769125413964E+01
+ [a.u.] -> [eV]                                             2.72113838565563E+01
+ [a.u.] -> [Hz]                                             6.57968392072181E+15
+ [a.u.] -> [1/cm] (wave numbers)                            2.19474631370540E+05
+ [a.u./Bohr**2] -> [1/cm]                                   5.14048714338585E+03
+ 
+
+
+                      ************* ******** ***********   
+                     ************* **********************  
+                     ****     **** ****      ***********   
+                     ******** ****  *******     ****       
+                     *******  ****   *******   ****        
+                     ****     ****       ****  ****        
+                     ****     **** **********  ****        
+                      ****     **** ********    ****       
+                     FRONTIERS IN SIMULATION TECHNOLOGY    
+                                                           
+                        C.J. Mundy, S. Balasubramanian,    
+                     Ken Bagchi, J. Hutter, Ari Seitsonen  
+                      IFW Kuo, T. Laino, J. VandeVondele   
+                                 Version 1.0               
+
+                                                           
+
+
+ EWALD| Summation is done by:                                              EWALD
+ EWALD| Alpha parameter [       ANGSTROM^-1]                              0.8000
+ EWALD| Real Space Cutoff [          ANGSTROM]                            4.2174
+ EWALD| G-space max. Miller index                         25        25        25
+          ----------------------------------------------------------------------
+ COLVARS| COLVAR INPUT INDEX:        1
+ COLVARS| BOND          >>> ATOMS:                                     1       4
+          ----------------------------------------------------------------------
+
+ CELL| Volume [angstrom^3]:                                           972.000000
+ CELL| Vector a [angstrom]:      12.000     0.000     0.000   |a| =    12.000000
+ CELL| Vector b [angstrom]:       0.000     9.000     0.000   |b| =     9.000000
+ CELL| Vector c [angstrom]:       0.000     0.000     9.000   |c| =     9.000000
+ CELL| Angle (b,c), alpha [degree]:                                    90.000000
+ CELL| Angle (a,c), beta  [degree]:                                    90.000000
+ CELL| Angle (a,b), gamma [degree]:                                    90.000000
+ CELL| Numerically orthorhombic:                                             YES
+ CELL| Periodicity                                                           XYZ
+
+ CELL_REF| Volume [angstrom^3]:                                       972.000000
+ CELL_REF| Vector a [angstrom    12.000     0.000     0.000   |a| =    12.000000
+ CELL_REF| Vector b [angstrom     0.000     9.000     0.000   |b| =     9.000000
+ CELL_REF| Vector c [angstrom     0.000     0.000     9.000   |c| =     9.000000
+ CELL_REF| Angle (b,c), alpha [degree]:                                90.000000
+ CELL_REF| Angle (a,c), beta  [degree]:                                90.000000
+ CELL_REF| Angle (a,b), gamma [degree]:                                90.000000
+ CELL_REF| Numerically orthorhombic:                                         YES
+ CELL_REF| Periodicity                                                       XYZ
+
+ FORCEFIELD| WARNING: A non Critical ForceField parameter is missing! CP2K GOES!
+ FORCEFIELD| Non critical parameters are:Urey-Bradley,Torsions,Impropers, Opbends and 1-4
+ FORCEFIELD| All missing parameters will not contribute to the potential energy!
+ FORCEFIELD| Activate the print key FF_INFO to have a list of missing parameters
+
+
+ *** WARNING in force_fields_all.F:3614 :: Found multiple Charge terms for ***
+ *** (O) -> OVERWRITING                                                    ***
+
+
+ *** WARNING in force_fields_all.F:3614 :: Found multiple Charge terms for ***
+ *** (H) -> OVERWRITING                                                    ***
+
+
+ FORCEFIELD| Total charge of the classical system:                  0.0000000000
+
+ FORCEFIELD| WARNING: A non Critical ForceField parameter is missing! CP2K GOES!
+ FORCEFIELD| Non critical parameters are:Urey-Bradley,Torsions,Impropers, Opbends and 1-4
+ FORCEFIELD| All missing parameters will not contribute to the potential energy!
+ FORCEFIELD| Activate the print key FF_INFO to have a list of missing parameters
+
+
+ SPLINE_INFO| Generating 3 splines for NONBONDED14 interactions 
+              Due to 2 different atomic kinds
+  ...1  ...2  ...3
+ SPLINE_INFO| Number of unique splines computed:            1
+
+ SPLINE_INFO| Generating 3 splines for NONBONDED interactions 
+              Due to 2 different atomic kinds
+  ...1  ...2  ...3
+ SPLINE_INFO| Number of unique splines computed:            3
+
+
+ MOLECULE KIND INFORMATION
+
+     1. Molecule kind: WAT                       Number of atoms:              3
+                     Atom         Atomic kind name
+                        1                        O
+                        2                        H
+                        3                        H
+
+        The name was automatically generated: T
+        Number of molecules:      2
+        Molecule list:                1         2
+        Number of bonds:            2
+        Number of bends:            1
+
+
+ MOLECULE KIND SET INFORMATION               Total Number of bonds:            4
+                                             Total Number of bends:            2
+                                             Total Number of Urey-Bradley:     0
+                                             Total Number of torsions:         0
+                                             Total Number of improper:         0
+                                              Total Number of opbends:         0
+
+
+ MODULE FIST: ATOMIC COORDINATES IN ANGSTROM
+
+   Atom Kind Name            X             Y             Z       q(eff)     Mass
+      1    1 O            4.000000      4.500000      4.500000  -0.8476  15.9994
+      2    2 H            5.000000      4.500000      4.500000   0.4238   1.0080
+      3    2 H            3.749282      5.468060      4.500000   0.4238   1.0080
+      4    1 O            7.300000      4.500000      4.500000  -0.8476  15.9994
+      5    2 H            7.912079      4.500000      5.290796   0.4238   1.0080
+      6    2 H            7.912079      4.500000      3.709204   0.4238   1.0080
+
+
+ PW_GRID| Information for grid number                                          1
+ PW_GRID| Cutoff [a.u.]                                                      5.5
+ PW_GRID| spherical cutoff:                                                  YES
+ PW_GRID| Grid points within cutoff                                         2004
+ PW_GRID|   Bounds   1            -12      12                Points:          25
+ PW_GRID|   Bounds   2            -12      12                Points:          25
+ PW_GRID|   Bounds   3            -12      12                Points:          25
+ PW_GRID| Volume element (a.u.^3)  0.4198         Volume (a.u.^3)      6559.3812
+ PW_GRID| Grid span                                                    HALFSPACE
+
+
+******************************** Begin BOX  1  *******************************
+
+ MC| Monte Carlo Protocol 
+ MC| total number of steps                                                    30
+ MC| pmvolume                                                              0.000
+ MC| pmvol_box                                                             1.000
+ MC| pmclus_box                                                            1.000
+ MC| pmhmc                                                                 0.000
+ MC| pmhmc_box                                                             1.000
+ MC| pmswap                                                                0.000
+ MC| pmavbmc                                                               0.000
+ MC| pmtraion                                                              0.500
+ MC| pmtrans                                                               1.000
+ MC| pmcltrans                                                             0.000
+ MC| iupvolume                                                               100
+ MC| nvirial                                                                1000
+ MC| iuptrans                                                                100
+ MC| iupcltrans                                                            10000
+ MC| iprint                                                                    1
+ MC| ensemble                                                        TRADITIONAL
+ MC| pmswap_mol                                                           1.0000
+ MC| pmavbmc_mol                                                          1.0000
+ MC| pbias                                                                0.5000
+ MC| pmtraion_mol                                                         1.0000
+ MC| pmtrans_mol                                                          1.0000
+ MC| pmrot_mol                                                            1.0000
+ MC| eta [K]                                                              0.0000
+ MC| rmbond [angstroms]                                                   0.0500
+ MC| rmangle [degrees]                                                    5.0000
+ MC| rmdihedral [degrees]                                                 3.0000
+ MC| rmtrans [angstroms]                                                  0.3000
+ MC| rmcltrans [angstroms]                                                1.0000
+ MC| rmrot [degrees]                                                     20.0000
+ MC| AVBMC target atom                                                  1
+ MC| AVBMC inner cutoff [ang]                                             1.0000
+ MC| AVBMC outer cutoff [ang]                                             5.0000
+ MC| Name of restart file:                               mc_restart
+ MC| Name of output coordinate file:       run.inp.coordinates
+ MC| Name of output data file:             run.inp.data
+ MC| Name of output molecules file:        run.inp.molecules
+ MC| Name of output moves file:            run.inp.moves
+ MC| Name of output energy file:           run.inp.energy
+ MC| Name of output cell file:             run.inp.cell
+ MC| Name of output displacement file:     run.inp.max_displacements
+ MC| rmvolume [cubic angstroms]                                          500.000
+ MC| Temperature [K]                                                      300.00
+ MC| Pressure [bar]                                                      1.00000
+ MC| Rclus [ang]                                                         1.00000
+ MC| The moves will not be biased,
+ MC| A full energy calculation will be done at every step.
+ MC|   16 swap insertions will be attempted per molecular swap move
+ MC| Interaction cutoff [angstroms]                                       4.4000
+
+
+ Beginning the Monte Carlo calculation.
+
+
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.58046135      -6.43250699      -7.20779342
+ MM_DIPOLE| Moment [Debye]          4.01713169     -16.34980039     -18.32038173
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.003191711089939
+
+ ------- On Monte Carlo Step            1
+ Attempting an inner move
+
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.58046135      -6.43250699      -7.20779342
+ MM_DIPOLE| Moment [Debye]          4.01713169     -16.34980039     -18.32038173
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.004283675733836
+
+ ------- On Monte Carlo Step            2
+ Attempting an inner move
+
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.58694037      -6.43250699      -7.20779342
+ MM_DIPOLE| Moment [Debye]          4.03359970     -16.34980039     -18.32038173
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.003892480467749
+
+ ------- On Monte Carlo Step            3
+ Attempting an inner move
+
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.58694037       0.77528642      -7.20779342
+ MM_DIPOLE| Moment [Debye]          4.03359970       1.97058134     -18.32038173
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.003838811608247
+
+ ------- On Monte Carlo Step            4
+ Attempting an inner move
+
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.58694037       0.77528642      -7.20779342
+ MM_DIPOLE| Moment [Debye]          4.03359970       1.97058134     -18.32038173
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.005809846688388
+
+ ------- On Monte Carlo Step            5
+ Attempting an inner move
+
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.58694037       0.77528642      -7.20779342
+ MM_DIPOLE| Moment [Debye]          4.03359970       1.97058134     -18.32038173
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.004695221955115
+
+ ------- On Monte Carlo Step            6
+ Attempting an inner move
+
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.63484955       0.77528642      -7.20779342
+ MM_DIPOLE| Moment [Debye]          4.15537267       1.97058134     -18.32038173
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.004358712055216
+
+ ------- On Monte Carlo Step            7
+ Attempting an inner move
+
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.59634238       0.73898383      -7.20779342
+ MM_DIPOLE| Moment [Debye]          4.05749723       1.87830936     -18.32038173
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.006099378006662
+
+ ------- On Monte Carlo Step            8
+ Attempting an inner move
+
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.60411667       0.74949597      -7.20779342
+ MM_DIPOLE| Moment [Debye]          4.07725749       1.90502856     -18.32038173
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.006107963554020
+
+ ------- On Monte Carlo Step            9
+ Attempting an inner move
+
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.60386560       0.74915633      -7.20779342
+ MM_DIPOLE| Moment [Debye]          4.07661934       1.90416527     -18.32038173
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.006108966198736
+
+ ------- On Monte Carlo Step           10
+ Attempting an inner move
+
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.60386560       0.74915633      -7.20779342
+ MM_DIPOLE| Moment [Debye]          4.07661934       1.90416527     -18.32038173
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.007113266191168
+
+ ------- On Monte Carlo Step           11
+ Attempting an inner move
+
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.60386560       0.74915633      -7.20779342
+ MM_DIPOLE| Moment [Debye]          4.07661934       1.90416527     -18.32038173
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.006498424723348
+
+ ------- On Monte Carlo Step           12
+ Attempting an inner move
+
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.60386560       0.74915633      -7.20779342
+ MM_DIPOLE| Moment [Debye]          4.07661934       1.90416527     -18.32038173
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.006731458961526
+
+ ------- On Monte Carlo Step           13
+ Attempting an inner move
+
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.60386560       0.74915633      -7.20779342
+ MM_DIPOLE| Moment [Debye]          4.07661934       1.90416527     -18.32038173
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.008227783335087
+
+ ------- On Monte Carlo Step           14
+ Attempting an inner move
+
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.60386560       0.74915633      -7.20779342
+ MM_DIPOLE| Moment [Debye]          4.07661934       1.90416527     -18.32038173
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.008167097721215
+
+ ------- On Monte Carlo Step           15
+ Attempting an inner move
+
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.60991027       0.72479331      -7.20779342
+ MM_DIPOLE| Moment [Debye]          4.09198336       1.84224065     -18.32038173
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.007385376044113
+
+ ------- On Monte Carlo Step           16
+ Attempting an inner move
+
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.60386560       0.74915633      -7.20779342
+ MM_DIPOLE| Moment [Debye]          4.07661934       1.90416527     -18.32038173
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.004475215462231
+
+ ------- On Monte Carlo Step           17
+ Attempting an inner move
+
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.61301669       0.74915633      -7.19597036
+ MM_DIPOLE| Moment [Debye]          4.09987909       1.90416527     -18.29033052
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.006873066875936
+
+ ------- On Monte Carlo Step           18
+ Attempting an inner move
+
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.60386560       0.74915633      -7.20779342
+ MM_DIPOLE| Moment [Debye]          4.07661934       1.90416527     -18.32038173
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.008223439578151
+
+ ------- On Monte Carlo Step           19
+ Attempting an inner move
+
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.60386560       0.74915633      -7.20779342
+ MM_DIPOLE| Moment [Debye]          4.07661934       1.90416527     -18.32038173
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.008125832434067
+
+ ------- On Monte Carlo Step           20
+ Attempting an inner move
+
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.60378238       0.74915633      -7.20779342
+ MM_DIPOLE| Moment [Debye]          4.07640781       1.90416527     -18.32038173
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.008125449157093
+
+ ------- On Monte Carlo Step           21
+ Attempting an inner move
+
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.60378238       0.74915633      -7.20779342
+ MM_DIPOLE| Moment [Debye]          4.07640781       1.90416527     -18.32038173
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.008005349544474
+
+ ------- On Monte Carlo Step           22
+ Attempting an inner move
+
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.60378238       0.74915633      -7.20779342
+ MM_DIPOLE| Moment [Debye]          4.07640781       1.90416527     -18.32038173
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.008004598883796
+
+ ------- On Monte Carlo Step           23
+ Attempting an inner move
+
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.60378238       0.74915633      -7.20779342
+ MM_DIPOLE| Moment [Debye]          4.07640781       1.90416527     -18.32038173
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.004987094080718
+
+ ------- On Monte Carlo Step           24
+ Attempting an inner move
+
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.61950082       0.77044236      -7.20779342
+ MM_DIPOLE| Moment [Debye]          4.11636009       1.95826896     -18.32038173
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.007761771334630
+
+ ------- On Monte Carlo Step           25
+ Attempting an inner move
+
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.63491083       0.79135531      -7.20779342
+ MM_DIPOLE| Moment [Debye]          4.15552843       2.01142437     -18.32038173
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.007169116801664
+
+ ------- On Monte Carlo Step           26
+ Attempting an inner move
+
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.64261098       0.75334953      -7.20779342
+ MM_DIPOLE| Moment [Debye]          4.17510026       1.91482332     -18.32038173
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.005359117604594
+
+ ------- On Monte Carlo Step           27
+ Attempting an inner move
+
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.63965602       0.74914215      -7.20779342
+ MM_DIPOLE| Moment [Debye]          4.16758950       1.90412924     -18.32038173
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.005509505221677
+
+ ------- On Monte Carlo Step           28
+ Attempting an inner move
+
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.62304592       0.72555935      -7.20779342
+ MM_DIPOLE| Moment [Debye]          4.12537085       1.84418774     -18.32038173
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.006078444937853
+
+ ------- On Monte Carlo Step           29
+ Attempting an inner move
+
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.63004030       0.72555935      -7.21683127
+ MM_DIPOLE| Moment [Debye]          4.14314880       1.84418774     -18.34335366
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.005134327723045
+
+ ------- On Monte Carlo Step           30
+ Attempting an inner move
+
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.63866154       0.72555935      -7.18761555
+ MM_DIPOLE| Moment [Debye]          4.16506179       1.84418774     -18.26909472
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.003569207332762
+
+ ------- On Monte Carlo Step           31
+ Attempting an inner move
+
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.62304592       0.72555935       7.20779342
+ MM_DIPOLE| Moment [Debye]          4.12537085       1.84418774      18.32038173
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.006203358490500
+
+ ------- On Monte Carlo Step           32
+ Attempting an inner move
+
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.60228346       0.69623282       7.20779342
+ MM_DIPOLE| Moment [Debye]          4.07259794       1.76964713      18.32038173
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.006289938957941
+
+ ------- On Monte Carlo Step           33
+ Attempting an inner move
+
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.60228346       0.69623282       7.20779342
+ MM_DIPOLE| Moment [Debye]          4.07259794       1.76964713      18.32038173
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.005253664130398
+
+ ------- On Monte Carlo Step           34
+ Attempting an inner move
+
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.60998828       0.66711520       7.20779342
+ MM_DIPOLE| Moment [Debye]          4.09218163       1.69563754      18.32038173
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.002575409873046
+
+ ------- On Monte Carlo Step           35
+ Attempting an inner move
+
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.60228346       0.69623282       7.20779342
+ MM_DIPOLE| Moment [Debye]          4.07259794       1.76964713      18.32038173
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.006744092168754
+
+ ------- On Monte Carlo Step           36
+ Attempting an inner move
+
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.59888901       0.69625067       7.20779342
+ MM_DIPOLE| Moment [Debye]          4.06397010       1.76969251      18.32038173
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.006912026073124
+
+ ------- On Monte Carlo Step           37
+ Attempting an inner move
+
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.59888901       0.69625067       7.20779342
+ MM_DIPOLE| Moment [Debye]          4.06397010       1.76969251      18.32038173
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.006908589910484
+
+ ------- On Monte Carlo Step           38
+ Attempting an inner move
+
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.59888901       0.69625067       7.20779342
+ MM_DIPOLE| Moment [Debye]          4.06397010       1.76969251      18.32038173
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.006916110208180
+
+ ------- On Monte Carlo Step           39
+ Attempting an inner move
+
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.59888901       0.69625067       7.20779342
+ MM_DIPOLE| Moment [Debye]          4.06397010       1.76969251      18.32038173
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.006809095476015
+
+ ------- On Monte Carlo Step           40
+ Attempting an inner move
+
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.59888901       0.69625067       7.20779342
+ MM_DIPOLE| Moment [Debye]          4.06397010       1.76969251      18.32038173
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.006919005304468
+
+ ------- On Monte Carlo Step           41
+ Attempting an inner move
+
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.60332396       0.69625067       7.20779342
+ MM_DIPOLE| Moment [Debye]          4.07524264       1.76969251      18.32038173
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.006936608285439
+
+ ------- On Monte Carlo Step           42
+ Attempting an inner move
+
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.60621328       0.69623547       7.20779342
+ MM_DIPOLE| Moment [Debye]          4.08258656       1.76965389      18.32038173
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.006798231409199
+
+ ------- On Monte Carlo Step           43
+ Attempting an inner move
+
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.60621328       0.69623547       7.20779342
+ MM_DIPOLE| Moment [Debye]          4.08258656       1.76965389      18.32038173
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.005417189269685
+
+ ------- On Monte Carlo Step           44
+ Attempting an inner move
+
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.60621328       0.69623547       7.20779342
+ MM_DIPOLE| Moment [Debye]          4.08258656       1.76965389      18.32038173
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.006434377226292
+
+ ------- On Monte Carlo Step           45
+ Attempting an inner move
+
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.55035349       0.69623547       7.20779342
+ MM_DIPOLE| Moment [Debye]          3.94060514       1.76965389      18.32038173
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.005613853542277
+
+ ------- On Monte Carlo Step           46
+ Attempting an inner move
+
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.62972295       0.69623547       7.17763424
+ MM_DIPOLE| Moment [Debye]          4.14234217       1.76965389      18.24372476
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.002120606792086
+
+ ------- On Monte Carlo Step           47
+ Attempting an inner move
+
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.60621328       0.69623547       7.20779342
+ MM_DIPOLE| Moment [Debye]          4.08258656       1.76965389      18.32038173
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.006796671480652
+
+ ------- On Monte Carlo Step           48
+ Attempting an inner move
+
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.60621328       0.69623547       7.20779342
+ MM_DIPOLE| Moment [Debye]          4.08258656       1.76965389      18.32038173
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.006678499991423
+
+ ------- On Monte Carlo Step           49
+ Attempting an inner move
+
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.60621328       0.69623547       7.20779342
+ MM_DIPOLE| Moment [Debye]          4.08258656       1.76965389      18.32038173
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.006791170917385
+
+ ------- On Monte Carlo Step           50
+ Attempting an inner move
+
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.59143013       0.67546082       7.20779342
+ MM_DIPOLE| Moment [Debye]          4.04501152       1.71684998      18.32038173
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.006311413761199
+
+ ------- On Monte Carlo Step           51
+ Attempting an inner move
+
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.60621328       0.69623547       7.20779342
+ MM_DIPOLE| Moment [Debye]          4.08258656       1.76965389      18.32038173
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.006532163834722
+
+ ------- On Monte Carlo Step           52
+ Attempting an inner move
+
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.56033439       0.69623547       7.20779342
+ MM_DIPOLE| Moment [Debye]          3.96597406       1.76965389      18.32038173
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.005940447989369
+
+ ------- On Monte Carlo Step           53
+ Attempting an inner move
+
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.56039859       0.69623547       7.20788215
+ MM_DIPOLE| Moment [Debye]          3.96613724       1.76965389      18.32060728
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.005932812011215
+
+ ------- On Monte Carlo Step           54
+ Attempting an inner move
+
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.56039859       0.69623547       7.20788215
+ MM_DIPOLE| Moment [Debye]          3.96613724       1.76965389      18.32060728
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.005699192009260
+
+ ------- On Monte Carlo Step           55
+ Attempting an inner move
+
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.56039859       0.69623547       7.20788215
+ MM_DIPOLE| Moment [Debye]          3.96613724       1.76965389      18.32060728
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.005141956950321
+
+ ------- On Monte Carlo Step           56
+ Attempting an inner move
+
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.56039859       0.69623547      -7.20770468
+ MM_DIPOLE| Moment [Debye]          3.96613724       1.76965389     -18.32015618
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.004931459056981
+
+ ------- On Monte Carlo Step           57
+ Attempting an inner move
+
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.58733745       0.69609378      -7.20770468
+ MM_DIPOLE| Moment [Debye]          4.03460899       1.76929374     -18.32015618
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.002748580253640
+
+ ------- On Monte Carlo Step           58
+ Attempting an inner move
+
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.56039859       0.69623547      -7.20770468
+ MM_DIPOLE| Moment [Debye]          3.96613724       1.76965389     -18.32015618
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.004914153728235
+
+ ------- On Monte Carlo Step           59
+ Attempting an inner move
+
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.50396003       0.69623547      -7.20770201
+ MM_DIPOLE| Moment [Debye]          3.82268473       1.76965389     -18.32014940
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.003006277987594
+
+ ------- On Monte Carlo Step           60
+ Attempting an inner move
+
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.50396003       0.69623547      -7.20770201
+ MM_DIPOLE| Moment [Debye]          3.82268473       1.76965389     -18.32014940
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.002766719007041
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.50396003       0.69623547      -7.20770201
+ MM_DIPOLE| Moment [Debye]          3.82268473       1.76965389     -18.32014940
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.002766719007041
+------------------------------------------------
+|                   BOX 1                      |
+------------------------------------------------
+
+********************************************************************************
+Average Energy [Hartrees]:                                           -0.00636669
+Average Volume [angstroms**3]:                                        972.000000
+
+--------------------------------------------------------------------------------
+Quickstep Moves                           Attempted       Accepted       Percent
+                                                 60             44        73.333
+--------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
+Move Data for Molecule Type     1
+--------------------------------------------------------------------------------
+Conformational Moves                      Attempted       Accepted       Percent
+                                                 27             17        62.963
+Bond Changes                              Attempted       Accepted       Percent
+                                                 13              6        46.154
+Maximum bond displacement [angstroms]=                                   0.05000
+--------------------------------------------------------------------------------
+Angle Changes                             Attempted       Accepted       Percent
+                                                 14             11        78.571
+Maximum angle displacement [degrees]=                                    5.00000
+--------------------------------------------------------------------------------
+Conformational Moves Rejected BecauseBox Was Empty:     0
+-------------------------------------------------------------------------------
+Translation Moves                         Attempted       Accepted       Percent
+                                                 33             27        81.818
+Maximum molecular translational displacement [angstroms]=                0.30000
+--------------------------------------------------------------------------------
+********************************************************************************
+
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                                DBCSR STATISTICS                             -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ COUNTER                                    TOTAL       BLAS       SMM       ACC
+ flops inhomo. stacks                           0       0.0%      0.0%      0.0%
+ flops total                         0.000000E+00       0.0%      0.0%      0.0%
+ flops max/rank                      0.000000E+00       0.0%      0.0%      0.0%
+ matmuls inhomo. stacks                         0       0.0%      0.0%      0.0%
+ matmuls total                                  0       0.0%      0.0%      0.0%
+ number of processed stacks                     0       0.0%      0.0%      0.0%
+ average stack size                                     0.0       0.0       0.0
+ marketing flops                     0.000000E+00
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                      DBCSR MESSAGE PASSING PERFORMANCE                      -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ ROUTINE             CALLS      AVE VOLUME [Bytes]
+ MP_Bcast                1                     12.
+ MP_Allreduce           19                     21.
+ -------------------------------------------------------------------------------
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                             FFT TIMING REPORT                               -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ ROUTINE                          CALLS           SELF TIME          TOTAL TIME
+                                          AVERAGE   MAXIMUM   AVERAGE   MAXIMUM
+ -------------------------------------------------------------------------------
+
+ MEMORY| Estimated peak process memory [MiB]                                 590
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                         MESSAGE PASSING PERFORMANCE                         -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+
+ ROUTINE             CALLS      AVE VOLUME [Bytes]
+ MP_Group                1
+ MP_Bcast              621                     10.
+ MP_Allreduce          645                   3121.
+ -------------------------------------------------------------------------------
+
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                           R E F E R E N C E S                               -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ 
+ CP2K version 2026.2 (Development Version), the CP2K developers group (2026).
+ CP2K is freely available from https://www.cp2k.org/ .
+ 
+ M. Iannuzzi, J. Wilhelm, F. Stein, A. Bussy, H. Elgabarty, D. Golze, A. Hehn, 
+ M. Graml, S. Marek, B. Sertcan Gökmen, C. Schran, H. Forbert, R. Z. 
+ Khaliullin, A. Kozhevnikov, M. Taillefumier, R. Meli, V. V. Rybkin, M. Brehm, 
+ R. Schade, O. Schütt, J. V. Pototschnig, H. Mirhosseini, A. Knüpfer, D. Marx, 
+ M. Krack, J. Hutter, T. D. Kühne.
+ J. Phys. Chem. B 130, 1237-1310 (2026).
+ The CP2K Program Package Made Simple.
+ https://doi.org/10.1021/acs.jpcb.5c05851
+
+ T. D. Kühne, M. Iannuzzi, M. Del Ben, V. V. Rybkin, P. Seewald, F. Stein, T. 
+ Laino, R. Z. Khaliullin, O. Schütt, F. Schiffmann, D. Golze, J. Wilhelm, S. 
+ Chulkov, M. H. Bani-Hashemian, V. Weber, U. Borstnik, M. Taillefumier, A. S. 
+ Jakobovits, A. Lazzaro, H. Pabst, T. Müller, R. Schade, M. Guidon, S. 
+ Andermatt, N. Holmberg, G. K. Schenter, A. Hehn, A. Bussy, F. Belleflamme, G. 
+ Tabacchi, A. Glöß, M. Lass, I. Bethune, C. J. Mundy, C. Plessl, M. Watkins, 
+ J. VandeVondele, M. Krack, J. Hutter.
+ J. Chem. Phys. 152, 194103 (2020).
+ CP2K: An electronic structure and molecular dynamics software package - 
+ Quickstep: Efficient and accurate electronic structure calculations.
+ https://doi.org/10.1063/5.0007045
+
+ O. Schuett, P. Messmer, J. Hutter, J. VandeVondele.
+ Electronic Structure Calculations on Graphics Processing Units, 173-190 (2016).
+ GPU-Accelerated Sparse Matrix-Matrix Multiplication for Linear Scaling Density 
+ Functional Theory.
+ https://doi.org/10.1002/9781118670712.ch8
+
+ U. Borstnik, J. VandeVondele, V. Weber, J. Hutter.
+ Parallel Comput. 40, 47-58 (2014).
+ Sparse matrix multiplication: The distributed block-compressed sparse row 
+ library.
+ https://doi.org/10.1016/j.parco.2014.03.012
+
+ P. P. Ewald.
+ Ann. Phys. 369, 253-287 (1921).
+ Die Berechnung optischer und elektrostatischer Gitterpotentiale.
+ https://doi.org/10.1002/andp.19213690304
+
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                                T I M I N G                                  -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ SUBROUTINE                       CALLS  ASD         SELF TIME        TOTAL TIME
+                                MAXIMUM       AVERAGE  MAXIMUM  AVERAGE  MAXIMUM
+ CP2K                                 1  1.0    0.002    0.002    0.022    0.022
+ mc_run_ensemble                      1  2.0    0.004    0.004    0.018    0.018
+ mc_Quickstep_move                   60  3.0    0.001    0.001    0.008    0.008
+ fist_calc_energy_force              62  4.0    0.001    0.001    0.007    0.007
+ ewald_evaluate                      62  5.0    0.005    0.005    0.005    0.005
+ write_mc_restart                    61  3.0    0.004    0.004    0.004    0.004
+ fist_create_force_env                1  2.0    0.000    0.000    0.002    0.002
+ fist_init                            1  3.0    0.000    0.000    0.002    0.002
+ topology_control                     1  4.0    0.000    0.000    0.001    0.001
+ force_nonbond                       62  5.0    0.001    0.001    0.001    0.001
+ write_particle_coordinates         122  3.5    0.001    0.001    0.001    0.001
+ connectivity_control                 1  5.0    0.000    0.000    0.001    0.001
+ read_topology_psf                    2  6.0    0.000    0.000    0.001    0.001
+ fist_init_subsys                     1  4.0    0.000    0.000    0.000    0.000
+ -------------------------------------------------------------------------------
+
+ The number of warnings for this run is : 2
+ 
+ -------------------------------------------------------------------------------
+  **** **** ******  **  PROGRAM ENDED AT                 2026-12-22 17:46:24.222
+ ***** ** ***  *** **   PROGRAM RAN ON                                    login4
+ **    ****   ******    PROGRAM RAN BY                                  user
+ ***** **    ** ** **   PROGRAM PROCESS ID                               3560813
+  **** **  *******  **  PROGRAM STOPPED IN /scratch/...

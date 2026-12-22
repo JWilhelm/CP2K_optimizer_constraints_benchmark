@@ -1,0 +1,2448 @@
+ DBCSR| CPU Multiplication driver                                           XSMM (U)
+ DBCSR| Multrec recursion limit                                              512 (U)
+ DBCSR| Multiplication stack size                                           1000 (D)
+ DBCSR| Maximum elements for images                                    UNLIMITED (U)
+ DBCSR| Multiplicative factor virtual images                                   1 (U)
+ DBCSR| Use multiplication densification                                       T (D)
+ DBCSR| Multiplication size stacks                                             3 (U)
+ DBCSR| Use memory pool for CPU allocation                                     F (U)
+ DBCSR| Number of 3D layers                                               SINGLE (U)
+ DBCSR| Use MPI memory allocation                                              F (U)
+ DBCSR| Use RMA algorithm                                                      F (U)
+ DBCSR| Use Communication thread                                               T (U)
+ DBCSR| Communication thread load                                             87 (D)
+ DBCSR| MPI: My process id                                                     0
+ DBCSR| MPI: Number of processes                                               1
+ DBCSR| OMP: Current number of threads                                         1
+ DBCSR| OMP: Max number of threads                                             1
+ DBCSR| Split modifier for TAS multiplication algorithm                  1.0E+00 (U)
+
+
+  **** **** ******  **  PROGRAM STARTED AT               2026-12-22 17:09:05.950
+ ***** ** ***  *** **   PROGRAM STARTED ON                                login4
+ **    ****   ******    PROGRAM STARTED BY                              user
+ ***** **    ** ** **   PROGRAM PROCESS ID                               1830178
+  **** **  *******  **  PROGRAM STARTED IN /scratch/...
+
+ CP2K| version string:                 CP2K version 2026.2 (Development Version)
+ CP2K| source code revision number:                                   f6f46be501
+ CP2K| cp2kflags: omp libint fftw3 libxc libxc_gpu parallel scalapack spglib ope
+ CP2K|            nblas libwignernj
+ CP2K| is freely available from                            https://www.cp2k.org/
+ CP2K| Program compiled at                                   2026-12-22 16:39:37
+ CP2K| Program compiled on                                                login3
+ CP2K| Program compiled with                                  GCC version 14.3.0
+ CP2K| Program compiled for                                               x86_64
+ CP2K| Program compiled in    /scratch/...
+ CP2K| Program executable     /scratch/...
+ CP2K| Data directory path    /scratch/...
+ CP2K| Input file name                                                   run.inp
+
+ GLOBAL| Force Environment number                                              1
+ GLOBAL| Basis set file name                                           BASIS_SET
+ GLOBAL| Potential file name                                           POTENTIAL
+ GLOBAL| MM Potential file name                                     MM_POTENTIAL
+ GLOBAL| Coordinate file name                                      __STD_INPUT__
+ GLOBAL| Method name                                                        CP2K
+ GLOBAL| Project name                                                        run
+ GLOBAL| Run type                                                           BAND
+ GLOBAL| FFT library                                                     DEFAULT
+ GLOBAL| Diagonalization library                                       ScaLAPACK
+ GLOBAL| Cholesky decomposition library                                ScaLAPACK
+ GLOBAL| DGEMM library                                                      BLAS
+ GLOBAL| Direct generalized diagonalization                            automatic
+ GLOBAL| Orthonormality check for eigenvectors                          DISABLED
+ GLOBAL| Matrix multiplication library                                 ScaLAPACK
+ GLOBAL| All-to-all communication in single precision                          F
+ GLOBAL| Grid backend                                                       AUTO
+ GLOBAL| Global print level                                               MEDIUM
+ GLOBAL| MPI I/O enabled                                                       T
+ GLOBAL| Total number of message passing processes                             1
+ GLOBAL| Number of distributed systems (nodes)                                 1
+ GLOBAL| Number of threads for this process                                    1
+ GLOBAL| This output is from process                                           0
+ GLOBAL| OpenMP stack size per thread (OMP_STACKSIZE)                    default
+ GLOBAL| CPU model name                          AMD EPYC 9655 96-Core Processor
+
+ MEMORY| system memory details [Kb]
+ MEMORY|                        rank 0           min           max       average
+ MEMORY| MemTotal            526933628     526933628     526933628     526933628
+ MEMORY| MemFree             154708796     154708796     154708796     154708796
+ MEMORY| Buffers                  2108          2108          2108          2108
+ MEMORY| Cached              105374796     105374796     105374796     105374796
+ MEMORY| Slab                 45014684      45014684      45014684      45014684
+ MEMORY| SReclaimable         38628584      38628584      38628584      38628584
+ MEMORY| MemLikelyFree       287901124     287901124     287901124     287901124
+
+ GLOBAL| FFT backend in use                                                 FFTW
+ GLOBAL| FFTW guru interface                                                   T
+
+ *** Fundamental physical constants (SI units) ***
+
+ *** Literature: B. J. Mohr and B. N. Taylor,
+ ***             CODATA recommended values of the fundamental physical
+ ***             constants: 2006, Web Version 5.1
+ ***             http://physics.nist.gov/constants
+
+ Speed of light in vacuum (c) [m/s]                         2.99792458000000E+08
+ Magnetic constant or permeability of vacuum [N/A**2]       1.25663706143592E-06
+ Electric constant or permittivity of vacuum [F/m]          8.85418781762039E-12
+ Planck constant (h) [J*s]                                  6.62606896000000E-34
+ Planck constant (h-bar) [J*s]                              1.05457162825177E-34
+ Elementary charge [C]                                      1.60217648700000E-19
+ Electron mass [kg]                                         9.10938215000000E-31
+ Electron g factor [ ]                                     -2.00231930436220E+00
+ Proton mass [kg]                                           1.67262163700000E-27
+ Fine-structure constant                                    7.29735253760000E-03
+ Rydberg constant [1/m]                                     1.09737315685270E+07
+ Avogadro constant [1/mol]                                  6.02214179000000E+23
+ Boltzmann constant [J/K]                                   1.38065040000000E-23
+ Atomic mass unit (u) [kg]                                  1.66053878200000E-27
+ Bohr radius [m]                                            5.29177208590000E-11
+
+ *** Conversion factors ***
+
+ [u] -> [a.u.]                                              1.82288848426455E+03
+ [c] -> [a.u.]                                              1.37035999679000E+02
+ [Angstrom] -> [Bohr] = [a.u.]                              1.88972613288564E+00
+ [a.u.] = [Bohr] -> [Angstrom]                              5.29177208590000E-01
+ [a.u.] -> [s]                                              2.41888432650478E-17
+ [a.u.] -> [fs]                                             2.41888432650478E-02
+ [a.u.] -> [J]                                              4.35974393937059E-18
+ [a.u.] -> [N]                                              8.23872205491840E-08
+ [a.u.] -> [K]                                              3.15774647902944E+05
+ [a.u.] -> [kJ/mol]                                         2.62549961709828E+03
+ [a.u.] -> [kcal/mol]                                       6.27509468713739E+02
+ [a.u.] -> [Pa]                                             2.94210107994716E+13
+ [a.u.] -> [bar]                                            2.94210107994716E+08
+ [a.u.] -> [atm]                                            2.90362800883016E+08
+ [a.u.] -> [m/s]                                            2.18769125413964E+06
+ [a.u.] -> [Angstrom/fs]                                    2.18769125413964E+01
+ [a.u.] -> [eV]                                             2.72113838565563E+01
+ [a.u.] -> [Hz]                                             6.57968392072181E+15
+ [a.u.] -> [1/cm] (wave numbers)                            2.19474631370540E+05
+ [a.u./Bohr**2] -> [1/cm]                                   5.14048714338585E+03
+ 
+
+
+                      ************* ******** ***********   
+                     ************* **********************  
+                     ****     **** ****      ***********   
+                     ******** ****  *******     ****       
+                     *******  ****   *******   ****        
+                     ****     ****       ****  ****        
+                     ****     **** **********  ****        
+                      ****     **** ********    ****       
+                     FRONTIERS IN SIMULATION TECHNOLOGY    
+                                                           
+                        C.J. Mundy, S. Balasubramanian,    
+                     Ken Bagchi, J. Hutter, Ari Seitsonen  
+                      IFW Kuo, T. Laino, J. VandeVondele   
+                                 Version 1.0               
+
+                                                           
+
+
+ EWALD| Summation is done by:                                              EWALD
+ EWALD| Alpha parameter [       ANGSTROM^-1]                              0.4400
+ EWALD| Real Space Cutoff [          ANGSTROM]                            7.6680
+ EWALD| G-space max. Miller index                         25        25        25
+          ----------------------------------------------------------------------
+ COLVARS| COLVAR INPUT INDEX:        1
+ COLVARS| BOND          >>> ATOMS:                                     1       4
+          ----------------------------------------------------------------------
+
+ CELL| Volume [angstrom^3]:                                           972.000000
+ CELL| Vector a [angstrom]:      12.000     0.000     0.000   |a| =    12.000000
+ CELL| Vector b [angstrom]:       0.000     9.000     0.000   |b| =     9.000000
+ CELL| Vector c [angstrom]:       0.000     0.000     9.000   |c| =     9.000000
+ CELL| Angle (b,c), alpha [degree]:                                    90.000000
+ CELL| Angle (a,c), beta  [degree]:                                    90.000000
+ CELL| Angle (a,b), gamma [degree]:                                    90.000000
+ CELL| Numerically orthorhombic:                                             YES
+ CELL| Periodicity                                                           XYZ
+
+ CELL_REF| Volume [angstrom^3]:                                       972.000000
+ CELL_REF| Vector a [angstrom    12.000     0.000     0.000   |a| =    12.000000
+ CELL_REF| Vector b [angstrom     0.000     9.000     0.000   |b| =     9.000000
+ CELL_REF| Vector c [angstrom     0.000     0.000     9.000   |c| =     9.000000
+ CELL_REF| Angle (b,c), alpha [degree]:                                90.000000
+ CELL_REF| Angle (a,c), beta  [degree]:                                90.000000
+ CELL_REF| Angle (a,b), gamma [degree]:                                90.000000
+ CELL_REF| Numerically orthorhombic:                                         YES
+ CELL_REF| Periodicity                                                       XYZ
+
+ GENERATE|  Preliminary Number of Bonds generated:                             4
+ GENERATE| Molecules names have been generated. Now reordering particle set in order to have 
+ GENERATE| atoms belonging to the same molecule in a sequential order.
+ GENERATE|  Achieved consistency in connectivity generation.
+ GENERATE|  Number of Bonds generated:                                         4
+ REORDER |  
+ REORDER |  Reordering Molecules. The Reordering of molecules will override all
+ REORDER |  information regarding molecule names and residue names.
+ REORDER |  New ones will be provided on the basis of the connectivity!
+ REORDER |  Number of unique molecules found:      1.
+ REORDER |  
+
+ GENERATE|  Preliminary Number of Bonds generated:                             4
+ GENERATE|  Achieved consistency in connectivity generation.
+ GENERATE|  Number of Bonds generated:                                         4
+ GENERATE|  Preliminary Number of Bends generated:                             2
+ GENERATE|  Number of Bends generated:                                         2
+ GENERATE|  Number of UB generated:                                            2
+ GENERATE|  Preliminary Number of Torsions generated:                          0
+
+ FORCEFIELD| WARNING: A non Critical ForceField parameter is missing! CP2K GOES!
+ FORCEFIELD| Non critical parameters are:Urey-Bradley,Torsions,Impropers, Opbends and 1-4
+ FORCEFIELD| All missing parameters will not contribute to the potential energy!
+ FORCEFIELD| Activate the print key FF_INFO to have a list of missing parameters
+
+
+ FORCEFIELD| Total charge of the classical system:                  0.0000000000
+
+ FORCEFIELD| WARNING: A non Critical ForceField parameter is missing! CP2K GOES!
+ FORCEFIELD| Non critical parameters are:Urey-Bradley,Torsions,Impropers, Opbends and 1-4
+ FORCEFIELD| All missing parameters will not contribute to the potential energy!
+ FORCEFIELD| Activate the print key FF_INFO to have a list of missing parameters
+
+
+ SPLINE_INFO| Generating 3 splines for NONBONDED14 interactions 
+              Due to 2 different atomic kinds
+  ...1  ...2  ...3
+ SPLINE_INFO| Number of unique splines computed:            1
+
+ SPLINE_INFO| Generating 3 splines for NONBONDED interactions 
+              Due to 2 different atomic kinds
+  ...1  ...2  ...3
+ SPLINE_INFO| Number of unique splines computed:            3
+
+
+ MOLECULE KIND INFORMATION
+
+     1. Molecule kind: MOL1                      Number of atoms:              3
+                     Atom         Atomic kind name
+                        1                        O
+                        2                        H
+                        3                        H
+
+        The name was automatically generated: T
+        Number of molecules:      2
+        Molecule list:                1         2
+        Number of bonds:            2
+        Number of bends:            1
+
+
+ MOLECULE KIND SET INFORMATION               Total Number of bonds:            4
+                                             Total Number of bends:            2
+                                             Total Number of Urey-Bradley:     0
+                                             Total Number of torsions:         0
+                                             Total Number of improper:         0
+                                              Total Number of opbends:         0
+
+
+ MODULE FIST: ATOMIC COORDINATES IN ANGSTROM
+
+   Atom Kind Name            X             Y             Z       q(eff)     Mass
+      1    1 O            4.000000      4.500000      4.500000  -0.8476  15.9994
+      2    2 H            5.000000      4.500000      4.500000   0.4238   1.0079
+      3    2 H            3.749282      5.468060      4.500000   0.4238   1.0079
+      4    1 O            7.300000      4.500000      4.500000  -0.8476  15.9994
+      5    2 H            7.912079      4.500000      5.290796   0.4238   1.0079
+      6    2 H            7.912079      4.500000      3.709204   0.4238   1.0079
+
+
+ PW_GRID| Information for grid number                                          1
+ PW_GRID| Cutoff [a.u.]                                                      5.5
+ PW_GRID| spherical cutoff:                                                  YES
+ PW_GRID| Grid points within cutoff                                         2004
+ PW_GRID|   Bounds   1            -12      12                Points:          25
+ PW_GRID|   Bounds   2            -12      12                Points:          25
+ PW_GRID|   Bounds   3            -12      12                Points:          25
+ PW_GRID| Volume element (a.u.^3)  0.4198         Volume (a.u.^3)      6559.3812
+ PW_GRID| Grid span                                                    HALFSPACE
+ NEB| Replica_env Setup. START
+ REPLICA| layout of the replica grid, number of groups                         1
+ REPLICA| layout of the replica grid, size of each group                       1
+ REPLICA| MPI process to grid (group,rank) correspondence:
+  (   0 :    0,   0)
+ NEB| Replica_env Setup. END
+
+ *******************************************************************************
+ *******************************************************************************
+ **                                                                           **
+ **  ########     ###    ##    ## ########    Nudged Elastic Band Method      **
+ **  ##     ##   ## ##   ###   ## ##     ##   String Method                   **
+ **  ##     ##  ##   ##  ####  ## ##     ##                                   **
+ **  ########  ##     ## ## ## ## ##     ##   Number of Images :            5 **
+ **  ##     ## ######### ##  #### ##     ##   Number of Replicas:           1 **
+ **  ##     ## ##     ## ##   ### ##     ##   Number of Procs/Rep:          1 **
+ **  ########  ##     ## ##    ## ########                                    **
+ **                                           T. Laino  2009 - 2015           **
+ *******************************************************************************
+ *******************************************************************************
+
+ NEB| Building initial set of coordinates. START
+ NEB| Building initial set of coordinates. END
+
+ NEB| Computing Energies and Forces
+ NEB| REPLICA Nr.    1- Energy and Forces
+ NEB|                                     Total energy:          -0.003308638031
+ NEB|    ATOM                            X                Y                Z
+ NEB|      O                       0.000000000      0.000000000      0.000000000           
+ NEB|      H                      -0.023838063      0.000291068     -0.000000000           
+ NEB|      H                       0.010553423     -0.031817479     -0.000000000           
+ NEB|      O                       0.031972134      0.001560691      0.000000000           
+ NEB|      H                       0.000000000     -0.000433653     -0.025066784           
+ NEB|      H                      -0.017974493     -0.000433653      0.025066784           
+ NEB| REPLICA Nr.    2- Energy and Forces
+ NEB|                                     Total energy:          -0.004403899325
+ NEB|    ATOM                            X                Y                Z
+ NEB|      O                       0.000000000      0.000000000      0.000000000           
+ NEB|      H                      -0.024041652      0.000291068     -0.000000000           
+ NEB|      H                       0.010509178     -0.031813840     -0.000019601           
+ NEB|      O                      -0.010026645      0.001560691      0.000000000           
+ NEB|      H                       0.000000000      0.003710668      0.016793242           
+ NEB|      H                       0.003027983     -0.004581612     -0.016773641           
+ NEB| REPLICA Nr.    3- Energy and Forces
+ NEB|                                     Total energy:          -0.001788132814
+ NEB|    ATOM                            X                Y                Z
+ NEB|      O                       0.000000000      0.000000000      0.000000000           
+ NEB|      H                      -0.024110942      0.000291068     -0.000000000           
+ NEB|      H                       0.010485971     -0.031828625     -0.000033857           
+ NEB|      O                      -0.025650541      0.001560691      0.000000000           
+ NEB|      H                       0.000000000      0.015539396      0.027717273           
+ NEB|      H                       0.010805918     -0.016395555     -0.027683416           
+ NEB| REPLICA Nr.    4- Energy and Forces
+ NEB|                                     Total energy:          -0.004369987664
+ NEB|    ATOM                            X                Y                Z
+ NEB|      O                       0.000000000      0.000000000      0.000000000           
+ NEB|      H                      -0.024041419      0.000291068      0.000000000           
+ NEB|      H                       0.010484459     -0.031861719     -0.000042172           
+ NEB|      O                      -0.010026824      0.001560691      0.000000000           
+ NEB|      H                       0.000000000      0.012009232      0.012029212           
+ NEB|      H                       0.002923084     -0.012832298     -0.011987039           
+ NEB| REPLICA Nr.    5- Energy and Forces
+ NEB|                                     Total energy:          -0.003233930059
+ NEB|    ATOM                            X                Y                Z
+ NEB|      O                       0.000000000      0.000000000      0.000000000           
+ NEB|      H                      -0.023837723      0.000291068     -0.000000000           
+ NEB|      H                       0.010504807     -0.031912234     -0.000044329           
+ NEB|      O                       0.031971872      0.001560691      0.000000000           
+ NEB|      H                       0.000000000     -0.022148337     -0.012479277           
+ NEB|      H                      -0.018180961      0.021375787      0.012523606           
+
+ *******************************************************************************
+ BAND TYPE                     =                                          IT-NEB
+ BAND TYPE OPTIMIZATION        =                              MOLECULAR DYNAMICS
+ STEP NUMBER                   =                                               0
+ NUMBER OF NEB REPLICA         =                                               5
+ DISTANCES REP =        0.528346        0.528346        0.528346        0.528346
+ ENERGIES [au] =       -0.003309       -0.004404       -0.001788       -0.004370
+                       -0.003234
+ REPLICA TEMPERATURES (K)      =     0.00000   300.00000   300.00000   300.00000
+                                     0.00000
+ BAND TOTAL ENERGY [au]        =                                0.00854661638756
+ *******************************************************************************
+
+ NEB| Computing Energies and Forces
+ NEB| REPLICA Nr.    1- Energy and Forces
+ NEB|                                     Total energy:          -0.003308638031
+ NEB|    ATOM                            X                Y                Z
+ NEB|      O                       0.000000000      0.000000000      0.000000000           
+ NEB|      H                      -0.023838063      0.000291068     -0.000000000           
+ NEB|      H                       0.010553423     -0.031817479     -0.000000000           
+ NEB|      O                       0.031972134      0.001560691      0.000000000           
+ NEB|      H                       0.000000000     -0.000433653     -0.025066784           
+ NEB|      H                      -0.017974493     -0.000433653      0.025066784           
+ NEB| REPLICA Nr.    2- Energy and Forces
+ NEB|                                     Total energy:          -0.004850371218
+ NEB|    ATOM                            X                Y                Z
+ NEB|      O                       0.000000000      0.000000000      0.000000000           
+ NEB|      H                      -0.018003528     -0.000282332     -0.000099623           
+ NEB|      H                       0.009589760     -0.029928273     -0.000387051           
+ NEB|      O                      -0.008015825      0.003835118      0.008971155           
+ NEB|      H                       0.000000000      0.002540342      0.011950442           
+ NEB|      H                       0.005761022     -0.005660885     -0.020883025           
+ NEB| REPLICA Nr.    3- Energy and Forces
+ NEB|                                     Total energy:          -0.001449239190
+ NEB|    ATOM                            X                Y                Z
+ NEB|      O                       0.000000000      0.000000000      0.000000000           
+ NEB|      H                      -0.020923182      0.000526586     -0.000267657           
+ NEB|      H                       0.011267554     -0.034580306     -0.000210171           
+ NEB|      O                      -0.031945864      0.001476661     -0.000465887           
+ NEB|      H                       0.000000000      0.016227096      0.029517106           
+ NEB|      H                       0.013765398     -0.017028680     -0.028987759           
+ NEB| REPLICA Nr.    4- Energy and Forces
+ NEB|                                     Total energy:          -0.004481186314
+ NEB|    ATOM                            X                Y                Z
+ NEB|      O                       0.000000000      0.000000000      0.000000000           
+ NEB|      H                      -0.033342658     -0.000381867     -0.000467849           
+ NEB|      H                       0.006681119     -0.020109050     -0.000170692           
+ NEB|      O                      -0.017102873      0.000750616     -0.000741892           
+ NEB|      H                       0.000000000      0.013419793      0.013487096           
+ NEB|      H                       0.005943459     -0.013425306     -0.012655544           
+ NEB| REPLICA Nr.    5- Energy and Forces
+ NEB|                                     Total energy:          -0.003233930059
+ NEB|    ATOM                            X                Y                Z
+ NEB|      O                       0.000000000      0.000000000      0.000000000           
+ NEB|      H                      -0.023837723      0.000291068      0.000000000           
+ NEB|      H                       0.010504807     -0.031912234     -0.000044329           
+ NEB|      O                       0.031971872      0.001560691      0.000000000           
+ NEB|      H                       0.000000000     -0.022148337     -0.012479277           
+ NEB|      H                      -0.018180961      0.021375787      0.012523606           
+
+ *******************************************************************************
+ BAND TYPE                     =                                          IT-NEB
+ BAND TYPE OPTIMIZATION        =                              MOLECULAR DYNAMICS
+ STEP NUMBER                   =                                               1
+ NUMBER OF NEB REPLICA         =                                               5
+ DISTANCES REP =        0.534304        0.515783        0.536447        0.535206
+ ENERGIES [au] =       -0.003309       -0.004850       -0.001449       -0.004481
+                       -0.003234
+ REPLICA TEMPERATURES (K)      =     0.00000   311.34252   295.72302   309.73217
+                                     0.00000
+ BAND TOTAL ENERGY [au]        =                                0.00881325840969
+ *******************************************************************************
+ *******************************************************************************
+ RMS DISPLACEMENT              =      0.0072754714     [    0.0001000000 ] ( NO)
+ MAX DISPLACEMENT              =      0.0242545991     [    0.0002000000 ] ( NO)
+ RMS FORCE                     =      0.0104672191     [    0.0003000000 ] ( NO)
+ MAX FORCE                     =      0.0345997705     [    0.0004500000 ] ( NO)
+ *******************************************************************************
+
+ NEB| Computing Energies and Forces
+ NEB| REPLICA Nr.    1- Energy and Forces
+ NEB|                                     Total energy:          -0.003308638031
+ NEB|    ATOM                            X                Y                Z
+ NEB|      O                       0.000000000      0.000000000      0.000000000           
+ NEB|      H                      -0.023838063      0.000291068     -0.000000000           
+ NEB|      H                       0.010553423     -0.031817479     -0.000000000           
+ NEB|      O                       0.031972134      0.001560691      0.000000000           
+ NEB|      H                       0.000000000     -0.000433653     -0.025066784           
+ NEB|      H                      -0.017974493     -0.000433653      0.025066784           
+ NEB| REPLICA Nr.    2- Energy and Forces
+ NEB|                                     Total energy:          -0.005403683262
+ NEB|    ATOM                            X                Y                Z
+ NEB|      O                       0.000000000      0.000000000      0.000000000           
+ NEB|      H                      -0.010311378     -0.000832181     -0.000156528           
+ NEB|      H                       0.007924574     -0.025328353     -0.000647167           
+ NEB|      O                      -0.004371086      0.005924794      0.017060495           
+ NEB|      H                       0.000000000      0.001203891      0.006434601           
+ NEB|      H                       0.007369819     -0.006389904     -0.023437366           
+ NEB| REPLICA Nr.    3- Energy and Forces
+ NEB|                                     Total energy:          -0.001970369531
+ NEB|    ATOM                            X                Y                Z
+ NEB|      O                       0.000000000      0.000000000      0.000000000           
+ NEB|      H                      -0.015845232      0.000693575     -0.000444991           
+ NEB|      H                       0.011167554     -0.034082182     -0.000379525           
+ NEB|      O                      -0.034844311      0.001141228     -0.001512301           
+ NEB|      H                       0.000000000      0.015792329      0.029427503           
+ NEB|      H                       0.014804195     -0.016285420     -0.027822005           
+ NEB| REPLICA Nr.    4- Energy and Forces
+ NEB|                                     Total energy:          -0.004398284537
+ NEB|    ATOM                            X                Y                Z
+ NEB|      O                       0.000000000      0.000000000      0.000000000           
+ NEB|      H                      -0.039612555     -0.001098932     -0.001064944           
+ NEB|      H                       0.002481990     -0.006487973     -0.000144145           
+ NEB|      O                      -0.022422555     -0.000214512     -0.001674200           
+ NEB|      H                       0.000000000      0.013958645      0.014151322           
+ NEB|      H                       0.008030573     -0.012991027     -0.012339834           
+ NEB| REPLICA Nr.    5- Energy and Forces
+ NEB|                                     Total energy:          -0.003233930059
+ NEB|    ATOM                            X                Y                Z
+ NEB|      O                       0.000000000      0.000000000      0.000000000           
+ NEB|      H                      -0.023837723      0.000291068      0.000000000           
+ NEB|      H                       0.010504807     -0.031912234     -0.000044329           
+ NEB|      O                       0.031971872      0.001560691      0.000000000           
+ NEB|      H                       0.000000000     -0.022148337     -0.012479277           
+ NEB|      H                      -0.018180961      0.021375787      0.012523606           
+
+ *******************************************************************************
+ BAND TYPE                     =                                          IT-NEB
+ BAND TYPE OPTIMIZATION        =                              MOLECULAR DYNAMICS
+ STEP NUMBER                   =                                               2
+ NUMBER OF NEB REPLICA         =                                               5
+ DISTANCES REP =        0.543725        0.509383        0.548086        0.545406
+ ENERGIES [au] =       -0.003309       -0.005404       -0.001970       -0.004398
+                       -0.003234
+ REPLICA TEMPERATURES (K)      =     0.00000   330.65714   320.43189   319.21524
+                                     0.00000
+ BAND TOTAL ENERGY [au]        =                                0.00936327894543
+ *******************************************************************************
+ *******************************************************************************
+ RMS DISPLACEMENT              =      0.0077387841     [    0.0001000000 ] ( NO)
+ MAX DISPLACEMENT              =      0.0274424097     [    0.0002000000 ] ( NO)
+ RMS FORCE                     =      0.0104493774     [    0.0003000000 ] ( NO)
+ MAX FORCE                     =      0.0399235044     [    0.0004500000 ] ( NO)
+ *******************************************************************************
+
+ NEB| Computing Energies and Forces
+ NEB| REPLICA Nr.    1- Energy and Forces
+ NEB|                                     Total energy:          -0.003308638031
+ NEB|    ATOM                            X                Y                Z
+ NEB|      O                       0.000000000      0.000000000      0.000000000           
+ NEB|      H                      -0.023838063      0.000291068     -0.000000000           
+ NEB|      H                       0.010553423     -0.031817479     -0.000000000           
+ NEB|      O                       0.031972134      0.001560691      0.000000000           
+ NEB|      H                       0.000000000     -0.000433653     -0.025066784           
+ NEB|      H                      -0.017974493     -0.000433653      0.025066784           
+ NEB| REPLICA Nr.    2- Energy and Forces
+ NEB|                                     Total energy:          -0.005865176698
+ NEB|    ATOM                            X                Y                Z
+ NEB|      O                       0.000000000      0.000000000      0.000000000           
+ NEB|      H                      -0.001669969     -0.001336278     -0.000158873           
+ NEB|      H                       0.005637569     -0.018454692     -0.000715357           
+ NEB|      O                       0.000864051      0.007668357      0.023656489           
+ NEB|      H                       0.000000000     -0.000225736      0.000593811           
+ NEB|      H                       0.007631327     -0.006680720     -0.024173944           
+ NEB| REPLICA Nr.    3- Energy and Forces
+ NEB|                                     Total energy:          -0.003222331938
+ NEB|    ATOM                            X                Y                Z
+ NEB|      O                       0.000000000      0.000000000      0.000000000           
+ NEB|      H                      -0.009351486      0.000778169     -0.000494843           
+ NEB|      H                       0.010207329     -0.030373976     -0.000493794           
+ NEB|      O                      -0.034381890      0.000498480     -0.003089793           
+ NEB|      H                       0.000000000      0.014294649      0.027396752           
+ NEB|      H                       0.013962632     -0.014169088     -0.024183722           
+ NEB| REPLICA Nr.    4- Energy and Forces
+ NEB|                                     Total energy:          -0.004182362576
+ NEB|    ATOM                            X                Y                Z
+ NEB|      O                       0.000000000      0.000000000      0.000000000           
+ NEB|      H                      -0.042258816     -0.001839788     -0.001681256           
+ NEB|      H                      -0.001747790      0.007714166      0.000055563           
+ NEB|      O                      -0.025804889     -0.001334425     -0.002796235           
+ NEB|      H                       0.000000000      0.013563162      0.013930208           
+ NEB|      H                       0.009104718     -0.011467257     -0.010949604           
+ NEB| REPLICA Nr.    5- Energy and Forces
+ NEB|                                     Total energy:          -0.003233930059
+ NEB|    ATOM                            X                Y                Z
+ NEB|      O                       0.000000000      0.000000000      0.000000000           
+ NEB|      H                      -0.023837723      0.000291068      0.000000000           
+ NEB|      H                       0.010504807     -0.031912234     -0.000044329           
+ NEB|      O                       0.031971872      0.001560691      0.000000000           
+ NEB|      H                       0.000000000     -0.022148337     -0.012479277           
+ NEB|      H                      -0.018180961      0.021375787      0.012523606           
+
+ *******************************************************************************
+ BAND TYPE                     =                                          IT-NEB
+ BAND TYPE OPTIMIZATION        =                              MOLECULAR DYNAMICS
+ STEP NUMBER                   =                                               3
+ NUMBER OF NEB REPLICA         =                                               5
+ DISTANCES REP =        0.556721        0.510156        0.561491        0.558592
+ ENERGIES [au] =       -0.003309       -0.005865       -0.003222       -0.004182
+                       -0.003234
+ REPLICA TEMPERATURES (K)      =     0.00000   351.66636   369.28701   329.74941
+                                     0.00000
+ BAND TOTAL ENERGY [au]        =                                0.01017564290067
+ *******************************************************************************
+ *******************************************************************************
+ RMS DISPLACEMENT              =      0.0084966678     [    0.0001000000 ] ( NO)
+ MAX DISPLACEMENT              =      0.0289022914     [    0.0002000000 ] ( NO)
+ RMS FORCE                     =      0.0100812925     [    0.0003000000 ] ( NO)
+ MAX FORCE                     =      0.0424805777     [    0.0004500000 ] ( NO)
+ *******************************************************************************
+
+ NEB| Computing Energies and Forces
+ NEB| REPLICA Nr.    1- Energy and Forces
+ NEB|                                     Total energy:          -0.003308638031
+ NEB|    ATOM                            X                Y                Z
+ NEB|      O                       0.000000000      0.000000000      0.000000000           
+ NEB|      H                      -0.023838063      0.000291068     -0.000000000           
+ NEB|      H                       0.010553423     -0.031817479     -0.000000000           
+ NEB|      O                       0.031972134      0.001560691      0.000000000           
+ NEB|      H                       0.000000000     -0.000433653     -0.025066784           
+ NEB|      H                      -0.017974493     -0.000433653      0.025066784           
+ NEB| REPLICA Nr.    2- Energy and Forces
+ NEB|                                     Total energy:          -0.006053097991
+ NEB|    ATOM                            X                Y                Z
+ NEB|      O                       0.000000000      0.000000000      0.000000000           
+ NEB|      H                       0.007120667     -0.001786537     -0.000106063           
+ NEB|      H                       0.002908320     -0.009957544     -0.000534776           
+ NEB|      O                       0.007493096      0.008925045      0.028303240           
+ NEB|      H                       0.000000000     -0.001667787     -0.005219045           
+ NEB|      H                       0.006473064     -0.006473593     -0.022990325           
+ NEB| REPLICA Nr.    3- Energy and Forces
+ NEB|                                     Total energy:          -0.004814015971
+ NEB|    ATOM                            X                Y                Z
+ NEB|      O                       0.000000000      0.000000000      0.000000000           
+ NEB|      H                      -0.002048487      0.000771886     -0.000400086           
+ NEB|      H                       0.008487581     -0.023796589     -0.000511527           
+ NEB|      O                      -0.030903116     -0.000427403     -0.005009915           
+ NEB|      H                       0.000000000      0.011843655      0.023478996           
+ NEB|      H                       0.011479099     -0.010813473     -0.018315324           
+ NEB| REPLICA Nr.    4- Energy and Forces
+ NEB|                                     Total energy:          -0.003921802797
+ NEB|    ATOM                            X                Y                Z
+ NEB|      O                       0.000000000      0.000000000      0.000000000           
+ NEB|      H                      -0.041042858     -0.002585688     -0.002202082           
+ NEB|      H                      -0.005662586      0.021176387      0.000414151           
+ NEB|      O                      -0.027256207     -0.002558008     -0.004054082           
+ NEB|      H                       0.000000000      0.012232698      0.012785005           
+ NEB|      H                       0.009199206     -0.008904677     -0.008500767           
+ NEB| REPLICA Nr.    5- Energy and Forces
+ NEB|                                     Total energy:          -0.003233930059
+ NEB|    ATOM                            X                Y                Z
+ NEB|      O                       0.000000000      0.000000000      0.000000000           
+ NEB|      H                      -0.023837723      0.000291068      0.000000000           
+ NEB|      H                       0.010504807     -0.031912234     -0.000044329           
+ NEB|      O                       0.031971872      0.001560691      0.000000000           
+ NEB|      H                       0.000000000     -0.022148337     -0.012479277           
+ NEB|      H                      -0.018180961      0.021375787      0.012523606           
+
+ *******************************************************************************
+ BAND TYPE                     =                                          IT-NEB
+ BAND TYPE OPTIMIZATION        =                              MOLECULAR DYNAMICS
+ STEP NUMBER                   =                                               4
+ NUMBER OF NEB REPLICA         =                                               5
+ DISTANCES REP =        0.573345        0.518943        0.574667        0.574499
+ ENERGIES [au] =       -0.003309       -0.006053       -0.004814       -0.003922
+                       -0.003234
+ REPLICA TEMPERATURES (K)      =     0.00000   368.24604   428.53803   345.55664
+                                     0.00000
+ BAND TOTAL ENERGY [au]        =                                0.01127935246065
+ *******************************************************************************
+ *******************************************************************************
+ RMS DISPLACEMENT              =      0.0093573365     [    0.0001000000 ] ( NO)
+ MAX DISPLACEMENT              =      0.0343274978     [    0.0002000000 ] ( NO)
+ RMS FORCE                     =      0.0094484402     [    0.0003000000 ] ( NO)
+ MAX FORCE                     =      0.0408522898     [    0.0004500000 ] ( NO)
+ *******************************************************************************
+
+ NEB| Computing Energies and Forces
+ NEB| REPLICA Nr.    1- Energy and Forces
+ NEB|                                     Total energy:          -0.003308638031
+ NEB|    ATOM                            X                Y                Z
+ NEB|      O                       0.000000000      0.000000000      0.000000000           
+ NEB|      H                      -0.023838063      0.000291068     -0.000000000           
+ NEB|      H                       0.010553423     -0.031817479     -0.000000000           
+ NEB|      O                       0.031972134      0.001560691      0.000000000           
+ NEB|      H                       0.000000000     -0.000433653     -0.025066784           
+ NEB|      H                      -0.017974493     -0.000433653      0.025066784           
+ NEB| REPLICA Nr.    2- Energy and Forces
+ NEB|                                     Total energy:          -0.005863380514
+ NEB|    ATOM                            X                Y                Z
+ NEB|      O                       0.000000000      0.000000000      0.000000000           
+ NEB|      H                       0.015242353     -0.002186894     -0.000009973           
+ NEB|      H                      -0.000039854     -0.000645944     -0.000086402           
+ NEB|      O                       0.015158109      0.009592385      0.030725974           
+ NEB|      H                       0.000000000     -0.003033541     -0.010650868           
+ NEB|      H                       0.003987200     -0.005754923     -0.019965228           
+ NEB| REPLICA Nr.    3- Energy and Forces
+ NEB|                                     Total energy:          -0.006222947233
+ NEB|    ATOM                            X                Y                Z
+ NEB|      O                       0.000000000      0.000000000      0.000000000           
+ NEB|      H                       0.005388771      0.000673827     -0.000167586           
+ NEB|      H                       0.006181041     -0.014968576     -0.000403945           
+ NEB|      O                      -0.025016264     -0.001535017     -0.006971810           
+ NEB|      H                       0.000000000      0.008595912      0.017839520           
+ NEB|      H                       0.007754700     -0.006476862     -0.010682795           
+ NEB| REPLICA Nr.    4- Energy and Forces
+ NEB|                                     Total energy:          -0.003672068736
+ NEB|    ATOM                            X                Y                Z
+ NEB|      O                       0.000000000      0.000000000      0.000000000           
+ NEB|      H                      -0.036121981     -0.003331838     -0.002530028           
+ NEB|      H                      -0.009007467      0.032800263      0.000889482           
+ NEB|      O                      -0.027052252     -0.003793726     -0.005359978           
+ NEB|      H                       0.000000000      0.010064203      0.010788843           
+ NEB|      H                       0.008489496     -0.005491951     -0.005154267           
+ NEB| REPLICA Nr.    5- Energy and Forces
+ NEB|                                     Total energy:          -0.003233930059
+ NEB|    ATOM                            X                Y                Z
+ NEB|      O                       0.000000000      0.000000000      0.000000000           
+ NEB|      H                      -0.023837723      0.000291068      0.000000000           
+ NEB|      H                       0.010504807     -0.031912234     -0.000044329           
+ NEB|      O                       0.031971872      0.001560691      0.000000000           
+ NEB|      H                       0.000000000     -0.022148337     -0.012479277           
+ NEB|      H                      -0.018180961      0.021375787      0.012523606           
+
+ *******************************************************************************
+ BAND TYPE                     =                                          IT-NEB
+ BAND TYPE OPTIMIZATION        =                              MOLECULAR DYNAMICS
+ STEP NUMBER                   =                                               5
+ NUMBER OF NEB REPLICA         =                                               5
+ DISTANCES REP =        0.593589        0.536221        0.584928        0.594512
+ ENERGIES [au] =       -0.003309       -0.005863       -0.006223       -0.003672
+                       -0.003234
+ REPLICA TEMPERATURES (K)      =     0.00000   376.84688   479.69978   367.77606
+                                     0.00000
+ BAND TOTAL ENERGY [au]        =                                0.01264460494055
+ *******************************************************************************
+ *******************************************************************************
+ RMS DISPLACEMENT              =      0.0101679865     [    0.0001000000 ] ( NO)
+ MAX DISPLACEMENT              =      0.0397580953     [    0.0002000000 ] ( NO)
+ RMS FORCE                     =      0.0089041390     [    0.0003000000 ] ( NO)
+ MAX FORCE                     =      0.0362897680     [    0.0004500000 ] ( NO)
+ *******************************************************************************
+
+ NEB| Computing Energies and Forces
+ NEB| REPLICA Nr.    1- Energy and Forces
+ NEB|                                     Total energy:          -0.003308638031
+ NEB|    ATOM                            X                Y                Z
+ NEB|      O                       0.000000000      0.000000000      0.000000000           
+ NEB|      H                      -0.023838063      0.000291068     -0.000000000           
+ NEB|      H                       0.010553423     -0.031817479     -0.000000000           
+ NEB|      O                       0.031972134      0.001560691      0.000000000           
+ NEB|      H                       0.000000000     -0.000433653     -0.025066784           
+ NEB|      H                      -0.017974493     -0.000433653      0.025066784           
+ NEB| REPLICA Nr.    2- Energy and Forces
+ NEB|                                     Total energy:          -0.005309063180
+ NEB|    ATOM                            X                Y                Z
+ NEB|      O                       0.000000000      0.000000000      0.000000000           
+ NEB|      H                       0.021950379     -0.002551916      0.000106268           
+ NEB|      H                      -0.002965111      0.008601456      0.000604856           
+ NEB|      O                       0.023358010      0.009629825      0.030860885           
+ NEB|      H                       0.000000000     -0.004236607     -0.015369946           
+ NEB|      H                       0.000427195     -0.004570628     -0.015366749           
+ NEB| REPLICA Nr.    3- Energy and Forces
+ NEB|                                     Total energy:          -0.006972060136
+ NEB|    ATOM                            X                Y                Z
+ NEB|      O                       0.000000000      0.000000000      0.000000000           
+ NEB|      H                       0.012259768      0.000489853      0.000169458           
+ NEB|      H                       0.003508407     -0.004709397     -0.000159571           
+ NEB|      O                      -0.017535648     -0.002670740     -0.008624129           
+ NEB|      H                       0.000000000      0.004760100      0.010768555           
+ NEB|      H                       0.003303625     -0.001522038     -0.001927539           
+ NEB| REPLICA Nr.    4- Energy and Forces
+ NEB|                                     Total energy:          -0.003469693038
+ NEB|    ATOM                            X                Y                Z
+ NEB|      O                       0.000000000      0.000000000      0.000000000           
+ NEB|      H                      -0.027924392     -0.004065359     -0.002580963           
+ NEB|      H                      -0.011551962      0.041517654      0.001406933           
+ NEB|      O                      -0.025506682     -0.004904358     -0.006572895           
+ NEB|      H                       0.000000000      0.007169463      0.008005639           
+ NEB|      H                       0.007183765     -0.001478369     -0.001115394           
+ NEB| REPLICA Nr.    5- Energy and Forces
+ NEB|                                     Total energy:          -0.003233930059
+ NEB|    ATOM                            X                Y                Z
+ NEB|      O                       0.000000000      0.000000000      0.000000000           
+ NEB|      H                      -0.023837723      0.000291068      0.000000000           
+ NEB|      H                       0.010504807     -0.031912234     -0.000044329           
+ NEB|      O                       0.031971872      0.001560691      0.000000000           
+ NEB|      H                       0.000000000     -0.022148337     -0.012479277           
+ NEB|      H                      -0.018180961      0.021375787      0.012523606           
+
+ *******************************************************************************
+ BAND TYPE                     =                                          IT-NEB
+ BAND TYPE OPTIMIZATION        =                              MOLECULAR DYNAMICS
+ STEP NUMBER                   =                                               6
+ NUMBER OF NEB REPLICA         =                                               5
+ DISTANCES REP =        0.617524        0.562203        0.591370        0.618744
+ ENERGIES [au] =       -0.003309       -0.005309       -0.006972       -0.003470
+                       -0.003234
+ REPLICA TEMPERATURES (K)      =     0.00000   378.02340   506.10602   393.85076
+                                     0.00000
+ BAND TOTAL ENERGY [au]        =                                0.01417331823779
+ *******************************************************************************
+ *******************************************************************************
+ RMS DISPLACEMENT              =      0.0107720899     [    0.0001000000 ] ( NO)
+ MAX DISPLACEMENT              =      0.0438345186     [    0.0002000000 ] ( NO)
+ RMS FORCE                     =      0.0086996459     [    0.0003000000 ] ( NO)
+ MAX FORCE                     =      0.0391574614     [    0.0004500000 ] ( NO)
+ *******************************************************************************
+
+ NEB| Computing Energies and Forces
+ NEB| REPLICA Nr.    1- Energy and Forces
+ NEB|                                     Total energy:          -0.003308638031
+ NEB|    ATOM                            X                Y                Z
+ NEB|      O                       0.000000000      0.000000000      0.000000000           
+ NEB|      H                      -0.023838063      0.000291068     -0.000000000           
+ NEB|      H                       0.010553423     -0.031817479     -0.000000000           
+ NEB|      O                       0.031972134      0.001560691      0.000000000           
+ NEB|      H                       0.000000000     -0.000433653     -0.025066784           
+ NEB|      H                      -0.017974493     -0.000433653      0.025066784           
+ NEB| REPLICA Nr.    2- Energy and Forces
+ NEB|                                     Total energy:          -0.004522150384
+ NEB|    ATOM                            X                Y                Z
+ NEB|      O                       0.000000000      0.000000000      0.000000000           
+ NEB|      H                       0.026638447     -0.002903218      0.000211482           
+ NEB|      H                      -0.005631622      0.016925331      0.001470262           
+ NEB|      O                       0.031514552      0.009060864      0.028855867           
+ NEB|      H                       0.000000000     -0.005206430     -0.019106204           
+ NEB|      H                      -0.003835511     -0.003014800     -0.009612964           
+ NEB| REPLICA Nr.    3- Energy and Forces
+ NEB|                                     Total energy:          -0.006790188157
+ NEB|    ATOM                            X                Y                Z
+ NEB|      O                       0.000000000      0.000000000      0.000000000           
+ NEB|      H                       0.017925543      0.000234283      0.000554664           
+ NEB|      H                       0.000722688      0.006017646      0.000211676           
+ NEB|      O                      -0.009389791     -0.003650190     -0.009619832           
+ NEB|      H                       0.000000000      0.000580015      0.002676313           
+ NEB|      H                      -0.001303271      0.003622229      0.007193321           
+ NEB| REPLICA Nr.    4- Energy and Forces
+ NEB|                                     Total energy:          -0.003306263927
+ NEB|    ATOM                            X                Y                Z
+ NEB|      O                       0.000000000      0.000000000      0.000000000           
+ NEB|      H                      -0.017174059     -0.004775236     -0.002300361           
+ NEB|      H                      -0.013144878      0.046507334      0.001866819           
+ NEB|      O                      -0.023027319     -0.005738649     -0.007529248           
+ NEB|      H                       0.000000000      0.003709050      0.004547027           
+ NEB|      H                       0.005536904      0.002823970      0.003340535           
+ NEB| REPLICA Nr.    5- Energy and Forces
+ NEB|                                     Total energy:          -0.003233930059
+ NEB|    ATOM                            X                Y                Z
+ NEB|      O                       0.000000000      0.000000000      0.000000000           
+ NEB|      H                      -0.023837723      0.000291068      0.000000000           
+ NEB|      H                       0.010504807     -0.031912234     -0.000044329           
+ NEB|      O                       0.031971872      0.001560691      0.000000000           
+ NEB|      H                       0.000000000     -0.022148337     -0.012479277           
+ NEB|      H                      -0.018180961      0.021375787      0.012523606           
+
+ *******************************************************************************
+ BAND TYPE                     =                                          IT-NEB
+ BAND TYPE OPTIMIZATION        =                              MOLECULAR DYNAMICS
+ STEP NUMBER                   =                                               7
+ NUMBER OF NEB REPLICA         =                                               5
+ DISTANCES REP =        0.645062        0.596766        0.594342        0.647156
+ ENERGIES [au] =       -0.003309       -0.004522       -0.006790       -0.003306
+                       -0.003234
+ REPLICA TEMPERATURES (K)      =     0.00000   376.29519   498.65597   421.24653
+                                     0.00000
+ BAND TOTAL ENERGY [au]        =                                0.01582959574707
+ *******************************************************************************
+ *******************************************************************************
+ RMS DISPLACEMENT              =      0.0111165662     [    0.0001000000 ] ( NO)
+ MAX DISPLACEMENT              =      0.0462648714     [    0.0002000000 ] ( NO)
+ RMS FORCE                     =      0.0089899648     [    0.0003000000 ] ( NO)
+ MAX FORCE                     =      0.0442684872     [    0.0004500000 ] ( NO)
+ *******************************************************************************
+
+ NEB| Computing Energies and Forces
+ NEB| REPLICA Nr.    1- Energy and Forces
+ NEB|                                     Total energy:          -0.003308638031
+ NEB|    ATOM                            X                Y                Z
+ NEB|      O                       0.000000000      0.000000000      0.000000000           
+ NEB|      H                      -0.023838063      0.000291068     -0.000000000           
+ NEB|      H                       0.010553423     -0.031817479     -0.000000000           
+ NEB|      O                       0.031972134      0.001560691      0.000000000           
+ NEB|      H                       0.000000000     -0.000433653     -0.025066784           
+ NEB|      H                      -0.017974493     -0.000433653      0.025066784           
+ NEB| REPLICA Nr.    2- Energy and Forces
+ NEB|                                     Total energy:          -0.003713934627
+ NEB|    ATOM                            X                Y                Z
+ NEB|      O                       0.000000000      0.000000000      0.000000000           
+ NEB|      H                       0.028892115     -0.003264075      0.000271027           
+ NEB|      H                      -0.007831799      0.023568943      0.002403393           
+ NEB|      O                       0.039032117      0.007968780      0.025051290           
+ NEB|      H                       0.000000000     -0.005894760     -0.021673722           
+ NEB|      H                      -0.008360208     -0.001219037     -0.003230264           
+ NEB| REPLICA Nr.    3- Energy and Forces
+ NEB|                                     Total energy:          -0.005702924529
+ NEB|    ATOM                            X                Y                Z
+ NEB|      O                       0.000000000      0.000000000      0.000000000           
+ NEB|      H                       0.021863095     -0.000072365      0.000914386           
+ NEB|      H                      -0.001919431      0.016200833      0.000676818           
+ NEB|      O                      -0.001530596     -0.004284096     -0.009672005           
+ NEB|      H                       0.000000000     -0.003675276     -0.005922518           
+ NEB|      H                      -0.005493420      0.008496990      0.015878206           
+ NEB| REPLICA Nr.    4- Energy and Forces
+ NEB|                                     Total energy:          -0.003129627105
+ NEB|    ATOM                            X                Y                Z
+ NEB|      O                       0.000000000      0.000000000      0.000000000           
+ NEB|      H                      -0.004833556     -0.005452196     -0.001673505           
+ NEB|      H                      -0.013722366      0.047274620      0.002157275           
+ NEB|      O                      -0.020081412     -0.006157581     -0.008068624           
+ NEB|      H                       0.000000000     -0.000110788      0.000578960           
+ NEB|      H                       0.003826350      0.007069508      0.007887343           
+ NEB| REPLICA Nr.    5- Energy and Forces
+ NEB|                                     Total energy:          -0.003233930059
+ NEB|    ATOM                            X                Y                Z
+ NEB|      O                       0.000000000      0.000000000      0.000000000           
+ NEB|      H                      -0.023837723      0.000291068      0.000000000           
+ NEB|      H                       0.010504807     -0.031912234     -0.000044329           
+ NEB|      O                       0.031971872      0.001560691      0.000000000           
+ NEB|      H                       0.000000000     -0.022148337     -0.012479277           
+ NEB|      H                      -0.018180961      0.021375787      0.012523606           
+
+ *******************************************************************************
+ BAND TYPE                     =                                          IT-NEB
+ BAND TYPE OPTIMIZATION        =                              MOLECULAR DYNAMICS
+ STEP NUMBER                   =                                               8
+ NUMBER OF NEB REPLICA         =                                               5
+ DISTANCES REP =        0.676123        0.639336        0.595285        0.679526
+ ENERGIES [au] =       -0.003309       -0.003714       -0.005703       -0.003130
+                       -0.003234
+ REPLICA TEMPERATURES (K)      =     0.00000   378.60873   458.40637   445.71786
+                                     0.00000
+ BAND TOTAL ENERGY [au]        =                                0.01756245791841
+ *******************************************************************************
+ *******************************************************************************
+ RMS DISPLACEMENT              =      0.0112136688     [    0.0001000000 ] ( NO)
+ MAX DISPLACEMENT              =      0.0468654857     [    0.0002000000 ] ( NO)
+ RMS FORCE                     =      0.0096951585     [    0.0003000000 ] ( NO)
+ MAX FORCE                     =      0.0455025143     [    0.0004500000 ] ( NO)
+ *******************************************************************************
+
+ NEB| Computing Energies and Forces
+ NEB| REPLICA Nr.    1- Energy and Forces
+ NEB|                                     Total energy:          -0.003308638031
+ NEB|    ATOM                            X                Y                Z
+ NEB|      O                       0.000000000      0.000000000      0.000000000           
+ NEB|      H                      -0.023838063      0.000291068     -0.000000000           
+ NEB|      H                       0.010553423     -0.031817479     -0.000000000           
+ NEB|      O                       0.031972134      0.001560691      0.000000000           
+ NEB|      H                       0.000000000     -0.000433653     -0.025066784           
+ NEB|      H                      -0.017974493     -0.000433653      0.025066784           
+ NEB| REPLICA Nr.    2- Energy and Forces
+ NEB|                                     Total energy:          -0.003109961197
+ NEB|    ATOM                            X                Y                Z
+ NEB|      O                       0.000000000      0.000000000      0.000000000           
+ NEB|      H                       0.028517231     -0.003652562      0.000252009           
+ NEB|      H                      -0.009400505      0.027937198      0.003269962           
+ NEB|      O                       0.045358382      0.006483526      0.019937923           
+ NEB|      H                       0.000000000     -0.006277153     -0.022983626           
+ NEB|      H                      -0.012693234      0.000662050      0.003201503           
+ NEB| REPLICA Nr.    3- Energy and Forces
+ NEB|                                     Total energy:          -0.004022553932
+ NEB|    ATOM                            X                Y                Z
+ NEB|      O                       0.000000000      0.000000000      0.000000000           
+ NEB|      H                       0.023705552     -0.000405245      0.001166531           
+ NEB|      H                      -0.004185602      0.024881383      0.001181683           
+ NEB|      O                       0.005151482     -0.004412127     -0.008613346           
+ NEB|      H                       0.000000000     -0.007720747     -0.014430910           
+ NEB|      H                      -0.008748312      0.012656335      0.023362702           
+ NEB| REPLICA Nr.    4- Energy and Forces
+ NEB|                                     Total energy:          -0.002866386965
+ NEB|    ATOM                            X                Y                Z
+ NEB|      O                       0.000000000      0.000000000      0.000000000           
+ NEB|      H                       0.007971791     -0.006085328     -0.000733941           
+ NEB|      H                      -0.013301992      0.043690617      0.002171622           
+ NEB|      O                      -0.017151488     -0.006058761     -0.008060282           
+ NEB|      H                       0.000000000     -0.004045929     -0.003676369           
+ NEB|      H                       0.002325603      0.010911359      0.012172490           
+ NEB| REPLICA Nr.    5- Energy and Forces
+ NEB|                                     Total energy:          -0.003233930059
+ NEB|    ATOM                            X                Y                Z
+ NEB|      O                       0.000000000      0.000000000      0.000000000           
+ NEB|      H                      -0.023837723      0.000291068      0.000000000           
+ NEB|      H                       0.010504807     -0.031912234     -0.000044329           
+ NEB|      O                       0.031971872      0.001560691      0.000000000           
+ NEB|      H                       0.000000000     -0.022148337     -0.012479277           
+ NEB|      H                      -0.018180961      0.021375787      0.012523606           
+
+ *******************************************************************************
+ BAND TYPE                     =                                          IT-NEB
+ BAND TYPE OPTIMIZATION        =                              MOLECULAR DYNAMICS
+ STEP NUMBER                   =                                               9
+ NUMBER OF NEB REPLICA         =                                               5
+ DISTANCES REP =        0.710748        0.689050        0.596114        0.715304
+ ENERGIES [au] =       -0.003309       -0.003110       -0.004023       -0.002866
+                       -0.003234
+ REPLICA TEMPERATURES (K)      =     0.00000   391.08087   396.33480   461.25084
+                                     0.00000
+ BAND TOTAL ENERGY [au]        =                                0.01924775189401
+ *******************************************************************************
+ *******************************************************************************
+ RMS DISPLACEMENT              =      0.0111260074     [    0.0001000000 ] ( NO)
+ MAX DISPLACEMENT              =      0.0455143796     [    0.0002000000 ] ( NO)
+ RMS FORCE                     =      0.0105714557     [    0.0003000000 ] ( NO)
+ MAX FORCE                     =      0.0449582814     [    0.0004500000 ] ( NO)
+ *******************************************************************************
+
+ NEB| Computing Energies and Forces
+ NEB| REPLICA Nr.    1- Energy and Forces
+ NEB|                                     Total energy:          -0.003308638031
+ NEB|    ATOM                            X                Y                Z
+ NEB|      O                       0.000000000      0.000000000      0.000000000           
+ NEB|      H                      -0.023838063      0.000291068     -0.000000000           
+ NEB|      H                       0.010553423     -0.031817479     -0.000000000           
+ NEB|      O                       0.031972134      0.001560691      0.000000000           
+ NEB|      H                       0.000000000     -0.000433653     -0.025066784           
+ NEB|      H                      -0.017974493     -0.000433653      0.025066784           
+ NEB| REPLICA Nr.    2- Energy and Forces
+ NEB|                                     Total energy:          -0.002879902159
+ NEB|    ATOM                            X                Y                Z
+ NEB|      O                       0.000000000      0.000000000      0.000000000           
+ NEB|      H                       0.025573421     -0.004070090      0.000130304           
+ NEB|      H                      -0.010219749      0.029636542      0.003919229           
+ NEB|      O                       0.050033627      0.004767144      0.014102721           
+ NEB|      H                       0.000000000     -0.006354016     -0.023049219           
+ NEB|      H                      -0.016421642      0.002466235      0.009108427           
+ NEB| REPLICA Nr.    3- Energy and Forces
+ NEB|                                     Total energy:          -0.002241410769
+ NEB|    ATOM                            X                Y                Z
+ NEB|      O                       0.000000000      0.000000000      0.000000000           
+ NEB|      H                       0.023272093     -0.000737005      0.001232002           
+ NEB|      H                      -0.005890802      0.031245346      0.001656112           
+ NEB|      O                       0.009907870     -0.003928001     -0.006430355           
+ NEB|      H                       0.000000000     -0.011273736     -0.022211540           
+ NEB|      H                      -0.010652393      0.015710829      0.028995738           
+ NEB| REPLICA Nr.    4- Energy and Forces
+ NEB|                                     Total energy:          -0.002460973787
+ NEB|    ATOM                            X                Y                Z
+ NEB|      O                       0.000000000      0.000000000      0.000000000           
+ NEB|      H                       0.020017698     -0.006654724      0.000427065           
+ NEB|      H                      -0.011966646      0.035996612      0.001827915           
+ NEB|      O                      -0.014689982     -0.005395738     -0.007426292           
+ NEB|      H                       0.000000000     -0.007823305     -0.007938588           
+ NEB|      H                       0.001279687      0.014029481      0.015838034           
+ NEB| REPLICA Nr.    5- Energy and Forces
+ NEB|                                     Total energy:          -0.003233930059
+ NEB|    ATOM                            X                Y                Z
+ NEB|      O                       0.000000000      0.000000000      0.000000000           
+ NEB|      H                      -0.023837723      0.000291068      0.000000000           
+ NEB|      H                       0.010504807     -0.031912234     -0.000044329           
+ NEB|      O                       0.031971872      0.001560691      0.000000000           
+ NEB|      H                       0.000000000     -0.022148337     -0.012479277           
+ NEB|      H                      -0.018180961      0.021375787      0.012523606           
+
+ *******************************************************************************
+ BAND TYPE                     =                                          IT-NEB
+ BAND TYPE OPTIMIZATION        =                              MOLECULAR DYNAMICS
+ STEP NUMBER                   =                                              10
+ NUMBER OF NEB REPLICA         =                                               5
+ DISTANCES REP =        0.749234        0.744452        0.598782        0.753294
+ ENERGIES [au] =       -0.003309       -0.002880       -0.002241       -0.002461
+                       -0.003234
+ REPLICA TEMPERATURES (K)      =     0.00000   410.33440   331.25209   459.79325
+                                     0.00000
+ BAND TOTAL ENERGY [au]        =                                0.02050321183223
+ *******************************************************************************
+ *******************************************************************************
+ RMS DISPLACEMENT              =      0.0109360625     [    0.0001000000 ] ( NO)
+ MAX DISPLACEMENT              =      0.0422345811     [    0.0002000000 ] ( NO)
+ RMS FORCE                     =      0.0113990048     [    0.0003000000 ] ( NO)
+ MAX FORCE                     =      0.0511008486     [    0.0004500000 ] ( NO)
+ *******************************************************************************
+
+ NEB| Computing Energies and Forces
+ NEB| REPLICA Nr.    1- Energy and Forces
+ NEB|                                     Total energy:          -0.003308638031
+ NEB|    ATOM                            X                Y                Z
+ NEB|      O                       0.000000000      0.000000000      0.000000000           
+ NEB|      H                      -0.023838063      0.000291068     -0.000000000           
+ NEB|      H                       0.010553423     -0.031817479     -0.000000000           
+ NEB|      O                       0.031972134      0.001560691      0.000000000           
+ NEB|      H                       0.000000000     -0.000433653     -0.025066784           
+ NEB|      H                      -0.017974493     -0.000433653      0.025066784           
+ NEB| REPLICA Nr.    2- Energy and Forces
+ NEB|                                     Total energy:          -0.003101064620
+ NEB|    ATOM                            X                Y                Z
+ NEB|      O                       0.000000000      0.000000000      0.000000000           
+ NEB|      H                       0.020361796     -0.004471941     -0.000099593           
+ NEB|      H                      -0.010169025      0.028380960      0.004172855           
+ NEB|      O                       0.052711304      0.002986965      0.008168073           
+ NEB|      H                       0.000000000     -0.006132931     -0.021981105           
+ NEB|      H                      -0.019224649      0.004032320      0.013978168           
+ NEB| REPLICA Nr.    3- Energy and Forces
+ NEB|                                     Total energy:          -0.000855143793
+ NEB|    ATOM                            X                Y                Z
+ NEB|      O                       0.000000000      0.000000000      0.000000000           
+ NEB|      H                       0.020561382     -0.001025765      0.001045648           
+ NEB|      H                      -0.006909850      0.034739970      0.002025664           
+ NEB|      O                       0.012274293     -0.002771046     -0.003206179           
+ NEB|      H                       0.000000000     -0.014092660     -0.028730045           
+ NEB|      H                      -0.010946685      0.017357268      0.032325333           
+ NEB| REPLICA Nr.    4- Energy and Forces
+ NEB|                                     Total energy:          -0.001898086239
+ NEB|    ATOM                            X                Y                Z
+ NEB|      O                       0.000000000      0.000000000      0.000000000           
+ NEB|      H                       0.030086357     -0.007163447      0.001653775           
+ NEB|      H                      -0.009885781      0.024781626      0.001086777           
+ NEB|      O                      -0.013148960     -0.004241764     -0.006209119           
+ NEB|      H                       0.000000000     -0.011150261     -0.011843915           
+ NEB|      H                       0.000895716      0.016205038      0.018563427           
+ NEB| REPLICA Nr.    5- Energy and Forces
+ NEB|                                     Total energy:          -0.003233930059
+ NEB|    ATOM                            X                Y                Z
+ NEB|      O                       0.000000000      0.000000000      0.000000000           
+ NEB|      H                      -0.023837723      0.000291068      0.000000000           
+ NEB|      H                       0.010504807     -0.031912234     -0.000044329           
+ NEB|      O                       0.031971872      0.001560691      0.000000000           
+ NEB|      H                       0.000000000     -0.022148337     -0.012479277           
+ NEB|      H                      -0.018180961      0.021375787      0.012523606           
+
+ *******************************************************************************
+ BAND TYPE                     =                                          IT-NEB
+ BAND TYPE OPTIMIZATION        =                              MOLECULAR DYNAMICS
+ STEP NUMBER                   =                                              11
+ NUMBER OF NEB REPLICA         =                                               5
+ DISTANCES REP =        0.790409        0.802771        0.608150        0.790070
+ ENERGIES [au] =       -0.003309       -0.003101       -0.000855       -0.001898
+                       -0.003234
+ REPLICA TEMPERATURES (K)      =     0.00000   435.11199   280.93978   442.89744
+                                     0.00000
+ BAND TOTAL ENERGY [au]        =                                0.02125394906143
+ *******************************************************************************
+ *******************************************************************************
+ RMS DISPLACEMENT              =      0.0106489411     [    0.0001000000 ] ( NO)
+ MAX DISPLACEMENT              =      0.0377434908     [    0.0002000000 ] ( NO)
+ RMS FORCE                     =      0.0118192425     [    0.0003000000 ] ( NO)
+ MAX FORCE                     =      0.0540330322     [    0.0004500000 ] ( NO)
+ *******************************************************************************
+
+ NEB| Computing Energies and Forces
+ NEB| REPLICA Nr.    1- Energy and Forces
+ NEB|                                     Total energy:          -0.003308638031
+ NEB|    ATOM                            X                Y                Z
+ NEB|      O                       0.000000000      0.000000000      0.000000000           
+ NEB|      H                      -0.023838063      0.000291068     -0.000000000           
+ NEB|      H                       0.010553423     -0.031817479     -0.000000000           
+ NEB|      O                       0.031972134      0.001560691      0.000000000           
+ NEB|      H                       0.000000000     -0.000433653     -0.025066784           
+ NEB|      H                      -0.017974493     -0.000433653      0.025066784           
+ NEB| REPLICA Nr.    2- Energy and Forces
+ NEB|                                     Total energy:          -0.003705678778
+ NEB|    ATOM                            X                Y                Z
+ NEB|      O                       0.000000000      0.000000000      0.000000000           
+ NEB|      H                       0.013396324     -0.004827902     -0.000429635           
+ NEB|      H                      -0.009267332      0.024311799      0.003916242           
+ NEB|      O                       0.053214044      0.001338805      0.002774825           
+ NEB|      H                       0.000000000     -0.005650575     -0.019961438           
+ NEB|      H                      -0.020867678      0.005199979      0.017351479           
+ NEB| REPLICA Nr.    3- Energy and Forces
+ NEB|                                     Total energy:          -0.000214226462
+ NEB|    ATOM                            X                Y                Z
+ NEB|      O                       0.000000000      0.000000000      0.000000000           
+ NEB|      H                       0.015757673     -0.001249682      0.000567400           
+ NEB|      H                      -0.007205912      0.035079990      0.002218472           
+ NEB|      O                       0.011925424     -0.001002352      0.000744482           
+ NEB|      H                       0.000000000     -0.015953784     -0.033410694           
+ NEB|      H                      -0.009517135      0.017432675      0.033089824           
+ NEB| REPLICA Nr.    4- Energy and Forces
+ NEB|                                     Total energy:          -0.001201359317
+ NEB|    ATOM                            X                Y                Z
+ NEB|      O                       0.000000000      0.000000000      0.000000000           
+ NEB|      H                       0.037288934     -0.007588732      0.002769202           
+ NEB|      H                      -0.007277978      0.011021075     -0.000032654           
+ NEB|      O                      -0.012853606     -0.002719729     -0.004547090           
+ NEB|      H                       0.000000000     -0.013765828     -0.015032207           
+ NEB|      H                       0.001303481      0.017299692      0.020127969           
+ NEB| REPLICA Nr.    5- Energy and Forces
+ NEB|                                     Total energy:          -0.003233930059
+ NEB|    ATOM                            X                Y                Z
+ NEB|      O                       0.000000000      0.000000000      0.000000000           
+ NEB|      H                      -0.023837723      0.000291068      0.000000000           
+ NEB|      H                       0.010504807     -0.031912234     -0.000044329           
+ NEB|      O                       0.031971872      0.001560691      0.000000000           
+ NEB|      H                       0.000000000     -0.022148337     -0.012479277           
+ NEB|      H                      -0.018180961      0.021375787      0.012523606           
+
+ *******************************************************************************
+ BAND TYPE                     =                                          IT-NEB
+ BAND TYPE OPTIMIZATION        =                              MOLECULAR DYNAMICS
+ STEP NUMBER                   =                                              12
+ NUMBER OF NEB REPLICA         =                                               5
+ DISTANCES REP =        0.834633        0.862238        0.623633        0.824543
+ ENERGIES [au] =       -0.003309       -0.003706       -0.000214       -0.001201
+                       -0.003234
+ REPLICA TEMPERATURES (K)      =     0.00000   468.54098   259.19243   417.94444
+                                     0.00000
+ BAND TOTAL ENERGY [au]        =                                0.02186689099859
+ *******************************************************************************
+ *******************************************************************************
+ RMS DISPLACEMENT              =      0.0104935291     [    0.0001000000 ] ( NO)
+ MAX DISPLACEMENT              =      0.0390609904     [    0.0002000000 ] ( NO)
+ RMS FORCE                     =      0.0118192321     [    0.0003000000 ] ( NO)
+ MAX FORCE                     =      0.0545316619     [    0.0004500000 ] ( NO)
+ *******************************************************************************
+
+ NEB| Computing Energies and Forces
+ NEB| REPLICA Nr.    1- Energy and Forces
+ NEB|                                     Total energy:          -0.003308638031
+ NEB|    ATOM                            X                Y                Z
+ NEB|      O                       0.000000000      0.000000000      0.000000000           
+ NEB|      H                      -0.023838063      0.000291068     -0.000000000           
+ NEB|      H                       0.010553423     -0.031817479     -0.000000000           
+ NEB|      O                       0.031972134      0.001560691      0.000000000           
+ NEB|      H                       0.000000000     -0.000433653     -0.025066784           
+ NEB|      H                      -0.017974493     -0.000433653      0.025066784           
+ NEB| REPLICA Nr.    2- Energy and Forces
+ NEB|                                     Total energy:          -0.004520998907
+ NEB|    ATOM                            X                Y                Z
+ NEB|      O                       0.000000000      0.000000000      0.000000000           
+ NEB|      H                       0.005334495     -0.005104842     -0.000837493           
+ NEB|      H                      -0.007613582      0.017850124      0.003102233           
+ NEB|      O                       0.051545083      0.000002122     -0.001530178           
+ NEB|      H                       0.000000000     -0.004957280     -0.017218100           
+ NEB|      H                      -0.021246386      0.005838851      0.018908763           
+ NEB| REPLICA Nr.    3- Energy and Forces
+ NEB|                                     Total energy:          -0.000381830100
+ NEB|    ATOM                            X                Y                Z
+ NEB|      O                       0.000000000      0.000000000      0.000000000           
+ NEB|      H                       0.009185777     -0.001365097     -0.000210103           
+ NEB|      H                      -0.006815568      0.032397524      0.002185626           
+ NEB|      O                       0.008923963      0.001275244      0.005107458           
+ NEB|      H                       0.000000000     -0.016751126     -0.035955126           
+ NEB|      H                      -0.006454680      0.015932793      0.031303867           
+ NEB| REPLICA Nr.    4- Energy and Forces
+ NEB|                                     Total energy:          -0.000429483452
+ NEB|    ATOM                            X                Y                Z
+ NEB|      O                       0.000000000      0.000000000      0.000000000           
+ NEB|      H                       0.041044077     -0.007903194      0.003589315           
+ NEB|      H                      -0.004387610     -0.004133603     -0.001463626           
+ NEB|      O                      -0.013997415     -0.001026156     -0.002675874           
+ NEB|      H                       0.000000000     -0.015452849     -0.017170413           
+ NEB|      H                       0.002542287      0.017292852      0.020435419           
+ NEB| REPLICA Nr.    5- Energy and Forces
+ NEB|                                     Total energy:          -0.003233930059
+ NEB|    ATOM                            X                Y                Z
+ NEB|      O                       0.000000000      0.000000000      0.000000000           
+ NEB|      H                      -0.023837723      0.000291068      0.000000000           
+ NEB|      H                       0.010504807     -0.031912234     -0.000044329           
+ NEB|      O                       0.031971872      0.001560691      0.000000000           
+ NEB|      H                       0.000000000     -0.022148337     -0.012479277           
+ NEB|      H                      -0.018180961      0.021375787      0.012523606           
+
+ *******************************************************************************
+ BAND TYPE                     =                                          IT-NEB
+ BAND TYPE OPTIMIZATION        =                              MOLECULAR DYNAMICS
+ STEP NUMBER                   =                                              13
+ NUMBER OF NEB REPLICA         =                                               5
+ DISTANCES REP =        0.882481        0.921224        0.645685        0.855339
+ ENERGIES [au] =       -0.003309       -0.004521       -0.000382       -0.000429
+                       -0.003234
+ REPLICA TEMPERATURES (K)      =     0.00000   506.79488   275.17807   389.28360
+                                     0.00000
+ BAND TOTAL ENERGY [au]        =                                0.02264060668306
+ *******************************************************************************
+ *******************************************************************************
+ RMS DISPLACEMENT              =      0.0105725895     [    0.0001000000 ] ( NO)
+ MAX DISPLACEMENT              =      0.0423299247     [    0.0002000000 ] ( NO)
+ RMS FORCE                     =      0.0113665777     [    0.0003000000 ] ( NO)
+ MAX FORCE                     =      0.0525328409     [    0.0004500000 ] ( NO)
+ *******************************************************************************
+
+ NEB| Computing Energies and Forces
+ NEB| REPLICA Nr.    1- Energy and Forces
+ NEB|                                     Total energy:          -0.003308638031
+ NEB|    ATOM                            X                Y                Z
+ NEB|      O                       0.000000000      0.000000000      0.000000000           
+ NEB|      H                      -0.023838063      0.000291068     -0.000000000           
+ NEB|      H                       0.010553423     -0.031817479     -0.000000000           
+ NEB|      O                       0.031972134      0.001560691      0.000000000           
+ NEB|      H                       0.000000000     -0.000433653     -0.025066784           
+ NEB|      H                      -0.017974493     -0.000433653      0.025066784           
+ NEB| REPLICA Nr.    2- Energy and Forces
+ NEB|                                     Total energy:          -0.005329509822
+ NEB|    ATOM                            X                Y                Z
+ NEB|      O                       0.000000000      0.000000000      0.000000000           
+ NEB|      H                      -0.003106373     -0.005273771     -0.001290117           
+ NEB|      H                      -0.005372158      0.009632747      0.001758702           
+ NEB|      O                       0.047886184     -0.000882652     -0.004365269           
+ NEB|      H                       0.000000000     -0.004108538     -0.013994559           
+ NEB|      H                      -0.020397577      0.005862910      0.018511035           
+ NEB| REPLICA Nr.    3- Energy and Forces
+ NEB|                                     Total energy:          -0.001101952064
+ NEB|    ATOM                            X                Y                Z
+ NEB|      O                       0.000000000      0.000000000      0.000000000           
+ NEB|      H                       0.001350625     -0.001291405     -0.001245302           
+ NEB|      H                      -0.005835606      0.027299324      0.001918987           
+ NEB|      O                       0.003769356      0.003948713      0.009724482           
+ NEB|      H                       0.000000000     -0.016561202     -0.036504857           
+ NEB|      H                      -0.002060663      0.013045141      0.027266116           
+ NEB| REPLICA Nr.    4- Energy and Forces
+ NEB|                                     Total energy:           0.000348229400
+ NEB|    ATOM                            X                Y                Z
+ NEB|      O                       0.000000000      0.000000000      0.000000000           
+ NEB|      H                       0.041136369     -0.008075169      0.003951754           
+ NEB|      H                      -0.001463161     -0.019465381     -0.003103175           
+ NEB|      O                      -0.016614527      0.000590242     -0.000903511           
+ NEB|      H                       0.000000000     -0.016059825     -0.017995288           
+ NEB|      H                       0.004550473      0.016282053      0.019531607           
+ NEB| REPLICA Nr.    5- Energy and Forces
+ NEB|                                     Total energy:          -0.003233930059
+ NEB|    ATOM                            X                Y                Z
+ NEB|      O                       0.000000000      0.000000000      0.000000000           
+ NEB|      H                      -0.023837723      0.000291068      0.000000000           
+ NEB|      H                       0.010504807     -0.031912234     -0.000044329           
+ NEB|      O                       0.031971872      0.001560691      0.000000000           
+ NEB|      H                       0.000000000     -0.022148337     -0.012479277           
+ NEB|      H                      -0.018180961      0.021375787      0.012523606           
+
+ *******************************************************************************
+ BAND TYPE                     =                                          IT-NEB
+ BAND TYPE OPTIMIZATION        =                              MOLECULAR DYNAMICS
+ STEP NUMBER                   =                                              14
+ NUMBER OF NEB REPLICA         =                                               5
+ DISTANCES REP =        0.934491        0.980287        0.675611        0.881163
+ ENERGIES [au] =       -0.003309       -0.005330       -0.001102        0.000348
+                       -0.003234
+ REPLICA TEMPERATURES (K)      =     0.00000   544.74898   320.76226   357.18482
+                                     0.00000
+ BAND TOTAL ENERGY [au]        =                                0.02358336080619
+ *******************************************************************************
+ *******************************************************************************
+ RMS DISPLACEMENT              =      0.0109105562     [    0.0001000000 ] ( NO)
+ MAX DISPLACEMENT              =      0.0425980684     [    0.0002000000 ] ( NO)
+ RMS FORCE                     =      0.0109166441     [    0.0003000000 ] ( NO)
+ MAX FORCE                     =      0.0483512110     [    0.0004500000 ] ( NO)
+ *******************************************************************************
+
+ NEB| Computing Energies and Forces
+ NEB| REPLICA Nr.    1- Energy and Forces
+ NEB|                                     Total energy:          -0.003308638031
+ NEB|    ATOM                            X                Y                Z
+ NEB|      O                       0.000000000      0.000000000      0.000000000           
+ NEB|      H                      -0.023838063      0.000291068     -0.000000000           
+ NEB|      H                       0.010553423     -0.031817479     -0.000000000           
+ NEB|      O                       0.031972134      0.001560691      0.000000000           
+ NEB|      H                       0.000000000     -0.000433653     -0.025066784           
+ NEB|      H                      -0.017974493     -0.000433653      0.025066784           
+ NEB| REPLICA Nr.    2- Energy and Forces
+ NEB|                                     Total energy:          -0.005937560441
+ NEB|    ATOM                            X                Y                Z
+ NEB|      O                       0.000000000      0.000000000      0.000000000           
+ NEB|      H                      -0.011210202     -0.005311891     -0.001745766           
+ NEB|      H                      -0.002750686      0.000433264     -0.000017729           
+ NEB|      O                       0.042579248     -0.001230923     -0.005555330           
+ NEB|      H                       0.000000000     -0.003160259     -0.010529957           
+ NEB|      H                      -0.018494420      0.005242696      0.016221362           
+ NEB| REPLICA Nr.    3- Energy and Forces
+ NEB|                                     Total energy:          -0.002034332825
+ NEB|    ATOM                            X                Y                Z
+ NEB|      O                       0.000000000      0.000000000      0.000000000           
+ NEB|      H                      -0.007091344     -0.001021174     -0.002456182           
+ NEB|      H                      -0.004409630      0.020393642      0.001438150           
+ NEB|      O                      -0.003094010      0.006786421      0.014178548           
+ NEB|      H                       0.000000000     -0.015461829     -0.035039658           
+ NEB|      H                       0.003299162      0.009078998      0.021372225           
+ NEB| REPLICA Nr.    4- Energy and Forces
+ NEB|                                     Total energy:           0.000951661720
+ NEB|    ATOM                            X                Y                Z
+ NEB|      O                       0.000000000      0.000000000      0.000000000           
+ NEB|      H                       0.037322595     -0.008001693      0.003670115           
+ NEB|      H                       0.001236720     -0.033281383     -0.004748376           
+ NEB|      O                      -0.020502599      0.001959208      0.000549478           
+ NEB|      H                       0.000000000     -0.015499411     -0.017382325           
+ NEB|      H                       0.007191955      0.014348762      0.017512268           
+ NEB| REPLICA Nr.    5- Energy and Forces
+ NEB|                                     Total energy:          -0.003233930059
+ NEB|    ATOM                            X                Y                Z
+ NEB|      O                       0.000000000      0.000000000      0.000000000           
+ NEB|      H                      -0.023837723      0.000291068      0.000000000           
+ NEB|      H                       0.010504807     -0.031912234     -0.000044329           
+ NEB|      O                       0.031971872      0.001560691      0.000000000           
+ NEB|      H                       0.000000000     -0.022148337     -0.012479277           
+ NEB|      H                      -0.018180961      0.021375787      0.012523606           
+
+ *******************************************************************************
+ BAND TYPE                     =                                          IT-NEB
+ BAND TYPE OPTIMIZATION        =                              MOLECULAR DYNAMICS
+ STEP NUMBER                   =                                              15
+ NUMBER OF NEB REPLICA         =                                               5
+ DISTANCES REP =        0.990843        1.040263        0.709310        0.902079
+ ENERGIES [au] =       -0.003309       -0.005938       -0.002034        0.000952
+                       -0.003234
+ REPLICA TEMPERATURES (K)      =     0.00000   576.48079   379.88398   326.13887
+                                     0.00000
+ BAND TOTAL ENERGY [au]        =                                0.02458647067973
+ *******************************************************************************
+ *******************************************************************************
+ RMS DISPLACEMENT              =      0.0113089643     [    0.0001000000 ] ( NO)
+ MAX DISPLACEMENT              =      0.0445340500     [    0.0002000000 ] ( NO)
+ RMS FORCE                     =      0.0104604469     [    0.0003000000 ] ( NO)
+ MAX FORCE                     =      0.0425234917     [    0.0004500000 ] ( NO)
+ *******************************************************************************
+
+ NEB| Computing Energies and Forces
+ NEB| REPLICA Nr.    1- Energy and Forces
+ NEB|                                     Total energy:          -0.003308638031
+ NEB|    ATOM                            X                Y                Z
+ NEB|      O                       0.000000000      0.000000000      0.000000000           
+ NEB|      H                      -0.023838063      0.000291068     -0.000000000           
+ NEB|      H                       0.010553423     -0.031817479     -0.000000000           
+ NEB|      O                       0.031972134      0.001560691      0.000000000           
+ NEB|      H                       0.000000000     -0.000433653     -0.025066784           
+ NEB|      H                      -0.017974493     -0.000433653      0.025066784           
+ NEB| REPLICA Nr.    2- Energy and Forces
+ NEB|                                     Total energy:          -0.006233909565
+ NEB|    ATOM                            X                Y                Z
+ NEB|      O                       0.000000000      0.000000000      0.000000000           
+ NEB|      H                      -0.018297687     -0.005203120     -0.002155463           
+ NEB|      H                       0.000018833     -0.008902745     -0.002070872           
+ NEB|      O                       0.036094750     -0.001025505     -0.005140630           
+ NEB|      H                       0.000000000     -0.002169556     -0.007050109           
+ NEB|      H                      -0.015823239      0.004017796      0.012304864           
+ NEB| REPLICA Nr.    3- Energy and Forces
+ NEB|                                     Total energy:          -0.002836571305
+ NEB|    ATOM                            X                Y                Z
+ NEB|      O                       0.000000000      0.000000000      0.000000000           
+ NEB|      H                      -0.015377257     -0.000572670     -0.003724115           
+ NEB|      H                      -0.002698349      0.012379271      0.000790541           
+ NEB|      O                      -0.011067605      0.009529713      0.018028130           
+ NEB|      H                       0.000000000     -0.013620081     -0.031671944           
+ NEB|      H                       0.009154741      0.004460489      0.014174992           
+ NEB| REPLICA Nr.    4- Energy and Forces
+ NEB|                                     Total energy:           0.001247762256
+ NEB|    ATOM                            X                Y                Z
+ NEB|      O                       0.000000000      0.000000000      0.000000000           
+ NEB|      H                       0.029932731     -0.007621152      0.002660071           
+ NEB|      H                       0.003478138     -0.044166031     -0.006192991           
+ NEB|      O                      -0.025345267      0.002880061      0.001441653           
+ NEB|      H                       0.000000000     -0.013792043     -0.015348024           
+ NEB|      H                       0.010247010      0.011713757      0.014635658           
+ NEB| REPLICA Nr.    5- Energy and Forces
+ NEB|                                     Total energy:          -0.003233930059
+ NEB|    ATOM                            X                Y                Z
+ NEB|      O                       0.000000000      0.000000000      0.000000000           
+ NEB|      H                      -0.023837723      0.000291068      0.000000000           
+ NEB|      H                       0.010504807     -0.031912234     -0.000044329           
+ NEB|      O                       0.031971872      0.001560691      0.000000000           
+ NEB|      H                       0.000000000     -0.022148337     -0.012479277           
+ NEB|      H                      -0.018180961      0.021375787      0.012523606           
+
+ *******************************************************************************
+ BAND TYPE                     =                                          IT-NEB
+ BAND TYPE OPTIMIZATION        =                              MOLECULAR DYNAMICS
+ STEP NUMBER                   =                                              16
+ NUMBER OF NEB REPLICA         =                                               5
+ DISTANCES REP =        1.051228        1.102236        0.744300        0.918447
+ ENERGIES [au] =       -0.003309       -0.006234       -0.002837        0.001248
+                       -0.003234
+ REPLICA TEMPERATURES (K)      =     0.00000   596.78573   440.55885   305.53275
+                                     0.00000
+ BAND TOTAL ENERGY [au]        =                                0.02578314155553
+ *******************************************************************************
+ *******************************************************************************
+ RMS DISPLACEMENT              =      0.0117223426     [    0.0001000000 ] ( NO)
+ MAX DISPLACEMENT              =      0.0488477775     [    0.0002000000 ] ( NO)
+ RMS FORCE                     =      0.0102357003     [    0.0003000000 ] ( NO)
+ MAX FORCE                     =      0.0435743699     [    0.0004500000 ] ( NO)
+ *******************************************************************************
+
+ NEB| Computing Energies and Forces
+ NEB| REPLICA Nr.    1- Energy and Forces
+ NEB|                                     Total energy:          -0.003308638031
+ NEB|    ATOM                            X                Y                Z
+ NEB|      O                       0.000000000      0.000000000      0.000000000           
+ NEB|      H                      -0.023838063      0.000291068     -0.000000000           
+ NEB|      H                       0.010553423     -0.031817479     -0.000000000           
+ NEB|      O                       0.031972134      0.001560691      0.000000000           
+ NEB|      H                       0.000000000     -0.000433653     -0.025066784           
+ NEB|      H                      -0.017974493     -0.000433653      0.025066784           
+ NEB| REPLICA Nr.    2- Energy and Forces
+ NEB|                                     Total energy:          -0.006225854213
+ NEB|    ATOM                            X                Y                Z
+ NEB|      O                       0.000000000      0.000000000      0.000000000           
+ NEB|      H                      -0.023756982     -0.004938739     -0.002466314           
+ NEB|      H                       0.002696861     -0.017516878     -0.004196004           
+ NEB|      O                       0.028983842     -0.000322815     -0.003359745           
+ NEB|      H                       0.000000000     -0.001195955     -0.003761852           
+ NEB|      H                      -0.012741375      0.002304325      0.007206327           
+ NEB| REPLICA Nr.    3- Energy and Forces
+ NEB|                                     Total energy:          -0.003283402747
+ NEB|    ATOM                            X                Y                Z
+ NEB|      O                       0.000000000      0.000000000      0.000000000           
+ NEB|      H                      -0.022711172      0.000014265     -0.004907912           
+ NEB|      H                      -0.000864783      0.003996948      0.000044419           
+ NEB|      O                      -0.019419096      0.011928570      0.020877643           
+ NEB|      H                       0.000000000     -0.011281858     -0.026676269           
+ NEB|      H                       0.014963887     -0.000313613      0.006343509           
+ NEB| REPLICA Nr.    4- Energy and Forces
+ NEB|                                     Total energy:           0.001177900386
+ NEB|    ATOM                            X                Y                Z
+ NEB|      O                       0.000000000      0.000000000      0.000000000           
+ NEB|      H                       0.019674473     -0.006899104      0.000940249           
+ NEB|      H                       0.005078502     -0.051044835     -0.007248957           
+ NEB|      O                      -0.030712002      0.003170145      0.001564296           
+ NEB|      H                       0.000000000     -0.011052205     -0.012029404           
+ NEB|      H                       0.013430155      0.008674291      0.011247536           
+ NEB| REPLICA Nr.    5- Energy and Forces
+ NEB|                                     Total energy:          -0.003233930059
+ NEB|    ATOM                            X                Y                Z
+ NEB|      O                       0.000000000      0.000000000      0.000000000           
+ NEB|      H                      -0.023837723      0.000291068      0.000000000           
+ NEB|      H                       0.010504807     -0.031912234     -0.000044329           
+ NEB|      O                       0.031971872      0.001560691      0.000000000           
+ NEB|      H                       0.000000000     -0.022148337     -0.012479277           
+ NEB|      H                      -0.018180961      0.021375787      0.012523606           
+
+ *******************************************************************************
+ BAND TYPE                     =                                          IT-NEB
+ BAND TYPE OPTIMIZATION        =                              MOLECULAR DYNAMICS
+ STEP NUMBER                   =                                              17
+ NUMBER OF NEB REPLICA         =                                               5
+ DISTANCES REP =        1.114892        1.167259        0.779898        0.930849
+ ENERGIES [au] =       -0.003309       -0.006226       -0.003283        0.001178
+                       -0.003234
+ REPLICA TEMPERATURES (K)      =     0.00000   603.83808   494.92529   299.68576
+                                     0.00000
+ BAND TOTAL ENERGY [au]        =                                0.02720078572856
+ *******************************************************************************
+ *******************************************************************************
+ RMS DISPLACEMENT              =      0.0120989346     [    0.0001000000 ] ( NO)
+ MAX DISPLACEMENT              =      0.0525745053     [    0.0002000000 ] ( NO)
+ RMS FORCE                     =      0.0103577100     [    0.0003000000 ] ( NO)
+ MAX FORCE                     =      0.0507182394     [    0.0004500000 ] ( NO)
+ *******************************************************************************
+
+ NEB| Computing Energies and Forces
+ NEB| REPLICA Nr.    1- Energy and Forces
+ NEB|                                     Total energy:          -0.003308638031
+ NEB|    ATOM                            X                Y                Z
+ NEB|      O                       0.000000000      0.000000000      0.000000000           
+ NEB|      H                      -0.023838063      0.000291068     -0.000000000           
+ NEB|      H                       0.010553423     -0.031817479     -0.000000000           
+ NEB|      O                       0.031972134      0.001560691      0.000000000           
+ NEB|      H                       0.000000000     -0.000433653     -0.025066784           
+ NEB|      H                      -0.017974493     -0.000433653      0.025066784           
+ NEB| REPLICA Nr.    2- Energy and Forces
+ NEB|                                     Total energy:          -0.006037947613
+ NEB|    ATOM                            X                Y                Z
+ NEB|      O                       0.000000000      0.000000000      0.000000000           
+ NEB|      H                      -0.027095631     -0.004520895     -0.002628850           
+ NEB|      H                       0.005052555     -0.024605575     -0.006157882           
+ NEB|      O                       0.021815148      0.000749159     -0.000617154           
+ NEB|      H                       0.000000000     -0.000298585     -0.000842679           
+ NEB|      H                      -0.009622165      0.000290116      0.001507734           
+ NEB| REPLICA Nr.    3- Energy and Forces
+ NEB|                                     Total energy:          -0.003339143149
+ NEB|    ATOM                            X                Y                Z
+ NEB|      O                       0.000000000      0.000000000      0.000000000           
+ NEB|      H                      -0.028350473      0.000681759     -0.005862960           
+ NEB|      H                       0.000936957     -0.004025206     -0.000719954           
+ NEB|      O                      -0.027330932      0.013768865      0.022431314           
+ NEB|      H                       0.000000000     -0.008740957     -0.020482621           
+ NEB|      H                       0.020157309     -0.004734158     -0.001397249           
+ NEB| REPLICA Nr.    4- Energy and Forces
+ NEB|                                     Total energy:           0.000776649727
+ NEB|    ATOM                            X                Y                Z
+ NEB|      O                       0.000000000      0.000000000      0.000000000           
+ NEB|      H                       0.007527890     -0.005833267     -0.001369026           
+ NEB|      H                       0.005919620     -0.053246855     -0.007764666           
+ NEB|      O                      -0.036081031      0.002698087      0.000778957           
+ NEB|      H                       0.000000000     -0.007480346     -0.007674552           
+ NEB|      H                       0.016412090      0.005562500      0.007733899           
+ NEB| REPLICA Nr.    5- Energy and Forces
+ NEB|                                     Total energy:          -0.003233930059
+ NEB|    ATOM                            X                Y                Z
+ NEB|      O                       0.000000000      0.000000000      0.000000000           
+ NEB|      H                      -0.023837723      0.000291068      0.000000000           
+ NEB|      H                       0.010504807     -0.031912234     -0.000044329           
+ NEB|      O                       0.031971872      0.001560691      0.000000000           
+ NEB|      H                       0.000000000     -0.022148337     -0.012479277           
+ NEB|      H                      -0.018180961      0.021375787      0.012523606           
+
+ *******************************************************************************
+ BAND TYPE                     =                                          IT-NEB
+ BAND TYPE OPTIMIZATION        =                              MOLECULAR DYNAMICS
+ STEP NUMBER                   =                                              18
+ NUMBER OF NEB REPLICA         =                                               5
+ DISTANCES REP =        1.180922        1.236287        0.816963        0.940246
+ ENERGIES [au] =       -0.003309       -0.006038       -0.003339        0.000777
+                       -0.003234
+ REPLICA TEMPERATURES (K)      =     0.00000   601.50968   541.47308   309.12234
+                                     0.00000
+ BAND TOTAL ENERGY [au]        =                                0.02886987001693
+ *******************************************************************************
+ *******************************************************************************
+ RMS DISPLACEMENT              =      0.0124317513     [    0.0001000000 ] ( NO)
+ MAX DISPLACEMENT              =      0.0555400396     [    0.0002000000 ] ( NO)
+ RMS FORCE                     =      0.0107576736     [    0.0003000000 ] ( NO)
+ MAX FORCE                     =      0.0530477898     [    0.0004500000 ] ( NO)
+ *******************************************************************************
+
+ NEB| Computing Energies and Forces
+ NEB| REPLICA Nr.    1- Energy and Forces
+ NEB|                                     Total energy:          -0.003308638031
+ NEB|    ATOM                            X                Y                Z
+ NEB|      O                       0.000000000      0.000000000      0.000000000           
+ NEB|      H                      -0.023838063      0.000291068     -0.000000000           
+ NEB|      H                       0.010553423     -0.031817479     -0.000000000           
+ NEB|      O                       0.031972134      0.001560691      0.000000000           
+ NEB|      H                       0.000000000     -0.000433653     -0.025066784           
+ NEB|      H                      -0.017974493     -0.000433653      0.025066784           
+ NEB| REPLICA Nr.    2- Energy and Forces
+ NEB|                                     Total energy:          -0.005864948910
+ NEB|    ATOM                            X                Y                Z
+ NEB|      O                       0.000000000      0.000000000      0.000000000           
+ NEB|      H                      -0.028009356     -0.003966893     -0.002605830           
+ NEB|      H                       0.006882919     -0.029502185     -0.007719384           
+ NEB|      O                       0.015108654      0.002003071      0.002558917           
+ NEB|      H                       0.000000000      0.000471012      0.001573764           
+ NEB|      H                      -0.006801434     -0.001784710     -0.004128412           
+ NEB| REPLICA Nr.    3- Energy and Forces
+ NEB|                                     Total energy:          -0.003155222155
+ NEB|    ATOM                            X                Y                Z
+ NEB|      O                       0.000000000      0.000000000      0.000000000           
+ NEB|      H                      -0.031687956      0.001359793     -0.006461201           
+ NEB|      H                       0.002571232     -0.011023940     -0.001419750           
+ NEB|      O                      -0.033960147      0.014891340      0.022537290           
+ NEB|      H                       0.000000000     -0.006297440     -0.013652265           
+ NEB|      H                       0.024188676     -0.008340385     -0.008334568           
+ NEB| REPLICA Nr.    4- Energy and Forces
+ NEB|                                     Total energy:           0.000163086575
+ NEB|    ATOM                            X                Y                Z
+ NEB|      O                       0.000000000      0.000000000      0.000000000           
+ NEB|      H                      -0.005355204     -0.004459815     -0.004059045           
+ NEB|      H                       0.005956391     -0.050552266     -0.007640226           
+ NEB|      O                      -0.040876197      0.001408794     -0.000954372           
+ NEB|      H                       0.000000000     -0.003349341     -0.002625815           
+ NEB|      H                       0.018846514      0.002706753      0.004475927           
+ NEB| REPLICA Nr.    5- Energy and Forces
+ NEB|                                     Total energy:          -0.003233930059
+ NEB|    ATOM                            X                Y                Z
+ NEB|      O                       0.000000000      0.000000000      0.000000000           
+ NEB|      H                      -0.023837723      0.000291068      0.000000000           
+ NEB|      H                       0.010504807     -0.031912234     -0.000044329           
+ NEB|      O                       0.031971872      0.001560691      0.000000000           
+ NEB|      H                       0.000000000     -0.022148337     -0.012479277           
+ NEB|      H                      -0.018180961      0.021375787      0.012523606           
+
+ *******************************************************************************
+ BAND TYPE                     =                                          IT-NEB
+ BAND TYPE OPTIMIZATION        =                              MOLECULAR DYNAMICS
+ STEP NUMBER                   =                                              19
+ NUMBER OF NEB REPLICA         =                                               5
+ DISTANCES REP =        1.248569        1.310362        0.857448        0.948036
+ ENERGIES [au] =       -0.003309       -0.005865       -0.003155        0.000163
+                       -0.003234
+ REPLICA TEMPERATURES (K)      =     0.00000   597.92274   584.96403   331.13198
+                                     0.00000
+ BAND TOTAL ENERGY [au]        =                                0.03083941649264
+ *******************************************************************************
+ *******************************************************************************
+ RMS DISPLACEMENT              =      0.0127664152     [    0.0001000000 ] ( NO)
+ MAX DISPLACEMENT              =      0.0577675415     [    0.0002000000 ] ( NO)
+ RMS FORCE                     =      0.0112333278     [    0.0003000000 ] ( NO)
+ MAX FORCE                     =      0.0504235586     [    0.0004500000 ] ( NO)
+ *******************************************************************************
+
+ NEB| Computing Energies and Forces
+ NEB| REPLICA Nr.    1- Energy and Forces
+ NEB|                                     Total energy:          -0.003308638031
+ NEB|    ATOM                            X                Y                Z
+ NEB|      O                       0.000000000      0.000000000      0.000000000           
+ NEB|      H                      -0.023838063      0.000291068     -0.000000000           
+ NEB|      H                       0.010553423     -0.031817479     -0.000000000           
+ NEB|      O                       0.031972134      0.001560691      0.000000000           
+ NEB|      H                       0.000000000     -0.000433653     -0.025066784           
+ NEB|      H                      -0.017974493     -0.000433653      0.025066784           
+ NEB| REPLICA Nr.    2- Energy and Forces
+ NEB|                                     Total energy:          -0.005895670619
+ NEB|    ATOM                            X                Y                Z
+ NEB|      O                       0.000000000      0.000000000      0.000000000           
+ NEB|      H                      -0.026420414     -0.003308095     -0.002377833           
+ NEB|      H                       0.008032891     -0.031747613     -0.008671784           
+ NEB|      O                       0.009278931      0.003215567      0.005578737           
+ NEB|      H                       0.000000000      0.001074203      0.003403717           
+ NEB|      H                      -0.004531065     -0.003656594     -0.009027514           
+ NEB| REPLICA Nr.    3- Energy and Forces
+ NEB|                                     Total energy:          -0.002995571418
+ NEB|    ATOM                            X                Y                Z
+ NEB|      O                       0.000000000      0.000000000      0.000000000           
+ NEB|      H                      -0.032320065      0.001973991     -0.006608959           
+ NEB|      H                       0.003928960     -0.016448269     -0.001978661           
+ NEB|      O                      -0.038505756      0.015199101      0.021217428           
+ NEB|      H                       0.000000000     -0.004209973     -0.006839127           
+ NEB|      H                       0.026585658     -0.010775278     -0.013836299           
+ NEB| REPLICA Nr.    4- Energy and Forces
+ NEB|                                     Total energy:          -0.000496112403
+ NEB|    ATOM                            X                Y                Z
+ NEB|      O                       0.000000000      0.000000000      0.000000000           
+ NEB|      H                      -0.017760606     -0.002854583     -0.006858349           
+ NEB|      H                       0.005220486     -0.043205231     -0.006837490           
+ NEB|      O                      -0.044514649     -0.000658175     -0.003558651           
+ NEB|      H                       0.000000000      0.001015044      0.002706706           
+ NEB|      H                       0.020401875      0.000393686      0.001804909           
+ NEB| REPLICA Nr.    5- Energy and Forces
+ NEB|                                     Total energy:          -0.003233930059
+ NEB|    ATOM                            X                Y                Z
+ NEB|      O                       0.000000000      0.000000000      0.000000000           
+ NEB|      H                      -0.023837723      0.000291068      0.000000000           
+ NEB|      H                       0.010504807     -0.031912234     -0.000044329           
+ NEB|      O                       0.031971872      0.001560691      0.000000000           
+ NEB|      H                       0.000000000     -0.022148337     -0.012479277           
+ NEB|      H                      -0.018180961      0.021375787      0.012523606           
+
+ *******************************************************************************
+ BAND TYPE                     =                                          IT-NEB
+ BAND TYPE OPTIMIZATION        =                              MOLECULAR DYNAMICS
+ STEP NUMBER                   =                                              20
+ NUMBER OF NEB REPLICA         =                                               5
+ DISTANCES REP =        1.317433        1.390651        0.903707        0.956017
+ ENERGIES [au] =       -0.003309       -0.005896       -0.002996       -0.000496
+                       -0.003234
+ REPLICA TEMPERATURES (K)      =     0.00000   600.48717   633.98112   361.01973
+                                     0.00000
+ BAND TOTAL ENERGY [au]        =                                0.03312305315275
+ *******************************************************************************
+ *******************************************************************************
+ RMS DISPLACEMENT              =      0.0131696163     [    0.0001000000 ] ( NO)
+ MAX DISPLACEMENT              =      0.0628390444     [    0.0002000000 ] ( NO)
+ RMS FORCE                     =      0.0115633366     [    0.0003000000 ] ( NO)
+ MAX FORCE                     =      0.0446497877     [    0.0004500000 ] ( NO)
+ *******************************************************************************
+
+ NEB| Computing Energies and Forces
+ NEB| REPLICA Nr.    1- Energy and Forces
+ NEB|                                     Total energy:          -0.003308638031
+ NEB|    ATOM                            X                Y                Z
+ NEB|      O                       0.000000000      0.000000000      0.000000000           
+ NEB|      H                      -0.023838063      0.000291068     -0.000000000           
+ NEB|      H                       0.010553423     -0.031817479     -0.000000000           
+ NEB|      O                       0.031972134      0.001560691      0.000000000           
+ NEB|      H                       0.000000000     -0.000433653     -0.025066784           
+ NEB|      H                      -0.017974493     -0.000433653      0.025066784           
+ NEB| REPLICA Nr.    2- Energy and Forces
+ NEB|                                     Total energy:          -0.006238830845
+ NEB|    ATOM                            X                Y                Z
+ NEB|      O                       0.000000000      0.000000000      0.000000000           
+ NEB|      H                      -0.022465058     -0.002581924     -0.001944049           
+ NEB|      H                       0.008413588     -0.031133862     -0.008858198           
+ NEB|      O                       0.004587434      0.004161895      0.007876923           
+ NEB|      H                       0.000000000      0.001487909      0.004611199           
+ NEB|      H                      -0.002939756     -0.005076197     -0.012586607           
+ NEB| REPLICA Nr.    3- Energy and Forces
+ NEB|                                     Total energy:          -0.003119000037
+ NEB|    ATOM                            X                Y                Z
+ NEB|      O                       0.000000000      0.000000000      0.000000000           
+ NEB|      H                      -0.030094314      0.002454629     -0.006260279           
+ NEB|      H                       0.004933939     -0.019898198     -0.002334745           
+ NEB|      O                      -0.040279526      0.014651855      0.018679698           
+ NEB|      H                       0.000000000     -0.002648198     -0.000740831           
+ NEB|      H                       0.026997916     -0.011827643     -0.017412236           
+ NEB| REPLICA Nr.    4- Energy and Forces
+ NEB|                                     Total energy:          -0.001039666593
+ NEB|    ATOM                            X                Y                Z
+ NEB|      O                       0.000000000      0.000000000      0.000000000           
+ NEB|      H                      -0.028524508     -0.001127355     -0.009466253           
+ NEB|      H                       0.003818157     -0.031885087     -0.005383670           
+ NEB|      O                      -0.046462781     -0.003359126     -0.006835098           
+ NEB|      H                       0.000000000      0.005258894      0.007881745           
+ NEB|      H                       0.020796201     -0.001166077     -0.000038872           
+ NEB| REPLICA Nr.    5- Energy and Forces
+ NEB|                                     Total energy:          -0.003233930059
+ NEB|    ATOM                            X                Y                Z
+ NEB|      O                       0.000000000      0.000000000      0.000000000           
+ NEB|      H                      -0.023837723      0.000291068      0.000000000           
+ NEB|      H                       0.010504807     -0.031912234     -0.000044329           
+ NEB|      O                       0.031971872      0.001560691      0.000000000           
+ NEB|      H                       0.000000000     -0.022148337     -0.012479277           
+ NEB|      H                      -0.018180961      0.021375787      0.012523606           
+
+ *******************************************************************************
+ BAND TYPE                     =                                          IT-NEB
+ BAND TYPE OPTIMIZATION        =                              MOLECULAR DYNAMICS
+ STEP NUMBER                   =                                              21
+ NUMBER OF NEB REPLICA         =                                               5
+ DISTANCES REP =        1.387417        1.478157        0.957733        0.966254
+ ENERGIES [au] =       -0.003309       -0.006239       -0.003119       -0.001040
+                       -0.003234
+ REPLICA TEMPERATURES (K)      =     0.00000   612.20312   697.11900   393.81160
+                                     0.00000
+ BAND TOTAL ENERGY [au]        =                                0.03568199833483
+ *******************************************************************************
+ *******************************************************************************
+ RMS DISPLACEMENT              =      0.0136848943     [    0.0001000000 ] ( NO)
+ MAX DISPLACEMENT              =      0.0679013500     [    0.0002000000 ] ( NO)
+ RMS FORCE                     =      0.0115760444     [    0.0003000000 ] ( NO)
+ MAX FORCE                     =      0.0463864781     [    0.0004500000 ] ( NO)
+ *******************************************************************************
+
+ NEB| Computing Energies and Forces
+ NEB| REPLICA Nr.    1- Energy and Forces
+ NEB|                                     Total energy:          -0.003308638031
+ NEB|    ATOM                            X                Y                Z
+ NEB|      O                       0.000000000      0.000000000      0.000000000           
+ NEB|      H                      -0.023838063      0.000291068     -0.000000000           
+ NEB|      H                       0.010553423     -0.031817479     -0.000000000           
+ NEB|      O                       0.031972134      0.001560691      0.000000000           
+ NEB|      H                       0.000000000     -0.000433653     -0.025066784           
+ NEB|      H                      -0.017974493     -0.000433653      0.025066784           
+ NEB| REPLICA Nr.    2- Energy and Forces
+ NEB|                                     Total energy:          -0.006874195884
+ NEB|    ATOM                            X                Y                Z
+ NEB|      O                       0.000000000      0.000000000      0.000000000           
+ NEB|      H                      -0.016469408     -0.001825733     -0.001320230           
+ NEB|      H                       0.008013606     -0.027724642     -0.008191496           
+ NEB|      O                       0.001117882      0.004650673      0.008992199           
+ NEB|      H                       0.000000000      0.001706548      0.005208829           
+ NEB|      H                      -0.002018109     -0.005845398     -0.014355082           
+ NEB| REPLICA Nr.    3- Energy and Forces
+ NEB|                                     Total energy:          -0.003663181577
+ NEB|    ATOM                            X                Y                Z
+ NEB|      O                       0.000000000      0.000000000      0.000000000           
+ NEB|      H                      -0.025130818      0.002745850     -0.005424207           
+ NEB|      H                       0.005547044     -0.021151928     -0.002446475           
+ NEB|      O                      -0.038774745      0.013247493      0.015310844           
+ NEB|      H                       0.000000000     -0.001652316      0.003956682           
+ NEB|      H                       0.025237716     -0.011454293     -0.018762254           
+ NEB| REPLICA Nr.    4- Energy and Forces
+ NEB|                                     Total energy:          -0.001361452585
+ NEB|    ATOM                            X                Y                Z
+ NEB|      O                       0.000000000      0.000000000      0.000000000           
+ NEB|      H                      -0.036638821      0.000588521     -0.011588135           
+ NEB|      H                       0.001921974     -0.017642364     -0.003369640           
+ NEB|      O                      -0.046292384     -0.006452074     -0.010477254           
+ NEB|      H                       0.000000000      0.009028509      0.012467699           
+ NEB|      H                       0.019827888     -0.001860431     -0.000932666           
+ NEB| REPLICA Nr.    5- Energy and Forces
+ NEB|                                     Total energy:          -0.003233930059
+ NEB|    ATOM                            X                Y                Z
+ NEB|      O                       0.000000000      0.000000000      0.000000000           
+ NEB|      H                      -0.023837723      0.000291068     -0.000000000           
+ NEB|      H                       0.010504807     -0.031912234     -0.000044329           
+ NEB|      O                       0.031971872      0.001560691      0.000000000           
+ NEB|      H                       0.000000000     -0.022148337     -0.012479277           
+ NEB|      H                      -0.018180961      0.021375787      0.012523606           
+
+ *******************************************************************************
+ BAND TYPE                     =                                          IT-NEB
+ BAND TYPE OPTIMIZATION        =                              MOLECULAR DYNAMICS
+ STEP NUMBER                   =                                              22
+ NUMBER OF NEB REPLICA         =                                               5
+ DISTANCES REP =        1.458579        1.573489        1.020688        0.980791
+ ENERGIES [au] =       -0.003309       -0.006874       -0.003663       -0.001361
+                       -0.003234
+ REPLICA TEMPERATURES (K)      =     0.00000   632.88052   779.32092   425.74896
+                                     0.00000
+ BAND TOTAL ENERGY [au]        =                                0.03852097991679
+ *******************************************************************************
+ *******************************************************************************
+ RMS DISPLACEMENT              =      0.0143146105     [    0.0001000000 ] ( NO)
+ MAX DISPLACEMENT              =      0.0726561431     [    0.0002000000 ] ( NO)
+ RMS FORCE                     =      0.0111909842     [    0.0003000000 ] ( NO)
+ MAX FORCE                     =      0.0460591608     [    0.0004500000 ] ( NO)
+ *******************************************************************************
+
+ NEB| Computing Energies and Forces
+ NEB| REPLICA Nr.    1- Energy and Forces
+ NEB|                                     Total energy:          -0.003308638031
+ NEB|    ATOM                            X                Y                Z
+ NEB|      O                       0.000000000      0.000000000      0.000000000           
+ NEB|      H                      -0.023838063      0.000291068     -0.000000000           
+ NEB|      H                       0.010553423     -0.031817479     -0.000000000           
+ NEB|      O                       0.031972134      0.001560691      0.000000000           
+ NEB|      H                       0.000000000     -0.000433653     -0.025066784           
+ NEB|      H                      -0.017974493     -0.000433653      0.025066784           
+ NEB| REPLICA Nr.    2- Energy and Forces
+ NEB|                                     Total energy:          -0.007649646301
+ NEB|    ATOM                            X                Y                Z
+ NEB|      O                       0.000000000      0.000000000      0.000000000           
+ NEB|      H                      -0.008938431     -0.001077446     -0.000537447           
+ NEB|      H                       0.006897545     -0.021851211     -0.006668763           
+ NEB|      O                      -0.001203383      0.004547925      0.008621568           
+ NEB|      H                       0.000000000      0.001739578      0.005250187           
+ NEB|      H                      -0.001637872     -0.005839045     -0.014081697           
+ NEB| REPLICA Nr.    3- Energy and Forces
+ NEB|                                     Total energy:          -0.004573414023
+ NEB|    ATOM                            X                Y                Z
+ NEB|      O                       0.000000000      0.000000000      0.000000000           
+ NEB|      H                      -0.017815437      0.002813925     -0.004165293           
+ NEB|      H                       0.005767878     -0.020179757     -0.002296680           
+ NEB|      O                      -0.033725855      0.010995030      0.011647630           
+ NEB|      H                       0.000000000     -0.001107520      0.006637329           
+ NEB|      H                       0.021308523     -0.009778678     -0.017805920           
+ NEB| REPLICA Nr.    4- Energy and Forces
+ NEB|                                     Total energy:          -0.001440429880
+ NEB|    ATOM                            X                Y                Z
+ NEB|      O                       0.000000000      0.000000000      0.000000000           
+ NEB|      H                      -0.041344952      0.002147367     -0.012969763           
+ NEB|      H                      -0.000244169     -0.001807276     -0.000944822           
+ NEB|      O                      -0.043725192     -0.009621562     -0.014098569           
+ NEB|      H                       0.000000000      0.011998195      0.016071396           
+ NEB|      H                       0.017394929     -0.001678605     -0.000872082           
+ NEB| REPLICA Nr.    5- Energy and Forces
+ NEB|                                     Total energy:          -0.003233930059
+ NEB|    ATOM                            X                Y                Z
+ NEB|      O                       0.000000000      0.000000000      0.000000000           
+ NEB|      H                      -0.023837723      0.000291068     -0.000000000           
+ NEB|      H                       0.010504807     -0.031912234     -0.000044329           
+ NEB|      O                       0.031971872      0.001560691      0.000000000           
+ NEB|      H                       0.000000000     -0.022148337     -0.012479277           
+ NEB|      H                      -0.018180961      0.021375787      0.012523606           
+
+ *******************************************************************************
+ BAND TYPE                     =                                          IT-NEB
+ BAND TYPE OPTIMIZATION        =                              MOLECULAR DYNAMICS
+ STEP NUMBER                   =                                              23
+ NUMBER OF NEB REPLICA         =                                               5
+ DISTANCES REP =        1.531306        1.677049        1.093040        1.001174
+ ENERGIES [au] =       -0.003309       -0.007650       -0.004573       -0.001440
+                       -0.003234
+ REPLICA TEMPERATURES (K)      =     0.00000   661.98132   879.79783   455.26448
+                                     0.00000
+ BAND TOTAL ENERGY [au]        =                                0.04178667930038
+ *******************************************************************************
+ *******************************************************************************
+ RMS DISPLACEMENT              =      0.0150373772     [    0.0001000000 ] ( NO)
+ MAX DISPLACEMENT              =      0.0773092742     [    0.0002000000 ] ( NO)
+ RMS FORCE                     =      0.0104434452     [    0.0003000000 ] ( NO)
+ MAX FORCE                     =      0.0434324581     [    0.0004500000 ] ( NO)
+ *******************************************************************************
+
+ NEB| Computing Energies and Forces
+ NEB| REPLICA Nr.    1- Energy and Forces
+ NEB|                                     Total energy:          -0.003308638031
+ NEB|    ATOM                            X                Y                Z
+ NEB|      O                       0.000000000      0.000000000      0.000000000           
+ NEB|      H                      -0.023838063      0.000291068     -0.000000000           
+ NEB|      H                       0.010553423     -0.031817479     -0.000000000           
+ NEB|      O                       0.031972134      0.001560691      0.000000000           
+ NEB|      H                       0.000000000     -0.000433653     -0.025066784           
+ NEB|      H                      -0.017974493     -0.000433653      0.025066784           
+ NEB| REPLICA Nr.    2- Energy and Forces
+ NEB|                                     Total energy:          -0.008333343861
+ NEB|    ATOM                            X                Y                Z
+ NEB|      O                       0.000000000      0.000000000      0.000000000           
+ NEB|      H                      -0.000547335     -0.000378690      0.000358717           
+ NEB|      H                       0.005194032     -0.014078587     -0.004374708           
+ NEB|      O                      -0.002543313      0.003780495      0.006631679           
+ NEB|      H                       0.000000000      0.001604066      0.004811519           
+ NEB|      H                      -0.001597013     -0.005000842     -0.011708422           
+ NEB| REPLICA Nr.    3- Energy and Forces
+ NEB|                                     Total energy:          -0.005601603488
+ NEB|    ATOM                            X                Y                Z
+ NEB|      O                       0.000000000      0.000000000      0.000000000           
+ NEB|      H                      -0.008765563      0.002653491     -0.002597466           
+ NEB|      H                       0.005633449     -0.017143364     -0.001894256           
+ NEB|      O                      -0.025150272      0.007886241      0.008326487           
+ NEB|      H                       0.000000000     -0.000740001      0.006812157           
+ NEB|      H                       0.015417020     -0.007066554     -0.014689641           
+ NEB| REPLICA Nr.    4- Energy and Forces
+ NEB|                                     Total energy:          -0.001341848708
+ NEB|    ATOM                            X                Y                Z
+ NEB|      O                       0.000000000      0.000000000      0.000000000           
+ NEB|      H                      -0.042208969      0.003406799     -0.013426502           
+ NEB|      H                      -0.002425978      0.014142274      0.001694880           
+ NEB|      O                      -0.038672676     -0.012507044     -0.017260586           
+ NEB|      H                       0.000000000      0.013897482      0.018359937           
+ NEB|      H                       0.013514759     -0.000709989      0.000035639           
+ NEB| REPLICA Nr.    5- Energy and Forces
+ NEB|                                     Total energy:          -0.003233930059
+ NEB|    ATOM                            X                Y                Z
+ NEB|      O                       0.000000000      0.000000000      0.000000000           
+ NEB|      H                      -0.023837723      0.000291068      0.000000000           
+ NEB|      H                       0.010504807     -0.031912234     -0.000044329           
+ NEB|      O                       0.031971872      0.001560691      0.000000000           
+ NEB|      H                       0.000000000     -0.022148337     -0.012479277           
+ NEB|      H                      -0.018180961      0.021375787      0.012523606           
+
+ *******************************************************************************
+ BAND TYPE                     =                                          IT-NEB
+ BAND TYPE OPTIMIZATION        =                              MOLECULAR DYNAMICS
+ STEP NUMBER                   =                                              24
+ NUMBER OF NEB REPLICA         =                                               5
+ DISTANCES REP =        1.606466        1.789339        1.174836        1.028220
+ ENERGIES [au] =       -0.003309       -0.008333       -0.005602       -0.001342
+                       -0.003234
+ REPLICA TEMPERATURES (K)      =     0.00000   696.77484   992.37719   483.47039
+                                     0.00000
+ BAND TOTAL ENERGY [au]        =                                0.04568912022894
+ *******************************************************************************
+ *******************************************************************************
+ RMS DISPLACEMENT              =      0.0158210480     [    0.0001000000 ] ( NO)
+ MAX DISPLACEMENT              =      0.0820730181     [    0.0002000000 ] ( NO)
+ RMS FORCE                     =      0.0095115371     [    0.0003000000 ] ( NO)
+ MAX FORCE                     =      0.0429494994     [    0.0004500000 ] ( NO)
+ *******************************************************************************
+
+ NEB| Computing Energies and Forces
+ NEB| REPLICA Nr.    1- Energy and Forces
+ NEB|                                     Total energy:          -0.003308638031
+ NEB|    ATOM                            X                Y                Z
+ NEB|      O                       0.000000000      0.000000000      0.000000000           
+ NEB|      H                      -0.023838063      0.000291068     -0.000000000           
+ NEB|      H                       0.010553423     -0.031817479     -0.000000000           
+ NEB|      O                       0.031972134      0.001560691      0.000000000           
+ NEB|      H                       0.000000000     -0.000433653     -0.025066784           
+ NEB|      H                      -0.017974493     -0.000433653      0.025066784           
+ NEB| REPLICA Nr.    2- Energy and Forces
+ NEB|                                     Total energy:          -0.008700672132
+ NEB|    ATOM                            X                Y                Z
+ NEB|      O                       0.000000000      0.000000000      0.000000000           
+ NEB|      H                       0.007915095      0.000231264      0.001310945           
+ NEB|      H                       0.003084178     -0.005146634     -0.001471048           
+ NEB|      O                      -0.003110623      0.002336404      0.003064357           
+ NEB|      H                       0.000000000      0.001318923      0.003978430           
+ NEB|      H                      -0.001656611     -0.003337722     -0.007362949           
+ NEB| REPLICA Nr.    3- Energy and Forces
+ NEB|                                     Total energy:          -0.006374049032
+ NEB|    ATOM                            X                Y                Z
+ NEB|      O                       0.000000000      0.000000000      0.000000000           
+ NEB|      H                       0.001227011      0.002290926     -0.000872110           
+ NEB|      H                       0.005213504     -0.012379347     -0.001273534           
+ NEB|      O                      -0.013363125      0.003874612      0.006014762           
+ NEB|      H                       0.000000000     -0.000138286      0.004170696           
+ NEB|      H                       0.007964954     -0.003683548     -0.009769487           
+ NEB| REPLICA Nr.    4- Energy and Forces
+ NEB|                                     Total energy:          -0.001186460370
+ NEB|    ATOM                            X                Y                Z
+ NEB|      O                       0.000000000      0.000000000      0.000000000           
+ NEB|      H                      -0.039152480      0.004245950     -0.012861580           
+ NEB|      H                      -0.004361513      0.028725704      0.004323131           
+ NEB|      O                      -0.031270666     -0.014735407     -0.019515635           
+ NEB|      H                       0.000000000      0.014537629      0.019092975           
+ NEB|      H                       0.008343165      0.000861654      0.001582432           
+ NEB| REPLICA Nr.    5- Energy and Forces
+ NEB|                                     Total energy:          -0.003233930059
+ NEB|    ATOM                            X                Y                Z
+ NEB|      O                       0.000000000      0.000000000      0.000000000           
+ NEB|      H                      -0.023837723      0.000291068      0.000000000           
+ NEB|      H                       0.010504807     -0.031912234     -0.000044329           
+ NEB|      O                       0.031971872      0.001560691      0.000000000           
+ NEB|      H                       0.000000000     -0.022148337     -0.012479277           
+ NEB|      H                      -0.018180961      0.021375787      0.012523606           
+
+ *******************************************************************************
+ BAND TYPE                     =                                          IT-NEB
+ BAND TYPE OPTIMIZATION        =                              MOLECULAR DYNAMICS
+ STEP NUMBER                   =                                              25
+ NUMBER OF NEB REPLICA         =                                               5
+ DISTANCES REP =        1.684930        1.910624        1.265759        1.062267
+ ENERGIES [au] =       -0.003309       -0.008701       -0.006374       -0.001186
+                       -0.003234
+ REPLICA TEMPERATURES (K)      =     0.00000   731.71571  1108.20843   513.82898
+                                     0.00000
+ BAND TOTAL ENERGY [au]        =                                0.05041902151392
+ *******************************************************************************
+ *******************************************************************************
+ RMS DISPLACEMENT              =      0.0166109851     [    0.0001000000 ] ( NO)
+ MAX DISPLACEMENT              =      0.0871351700     [    0.0002000000 ] ( NO)
+ RMS FORCE                     =      0.0087448915     [    0.0003000000 ] ( NO)
+ MAX FORCE                     =      0.0404001078     [    0.0004500000 ] ( NO)
+ *******************************************************************************
+
+ NEB| Computing Energies and Forces
+ NEB| REPLICA Nr.    1- Energy and Forces
+ NEB|                                     Total energy:          -0.003308638031
+ NEB|    ATOM                            X                Y                Z
+ NEB|      O                       0.000000000      0.000000000      0.000000000           
+ NEB|      H                      -0.023838063      0.000291068     -0.000000000           
+ NEB|      H                       0.010553423     -0.031817479     -0.000000000           
+ NEB|      O                       0.031972134      0.001560691      0.000000000           
+ NEB|      H                       0.000000000     -0.000433653     -0.025066784           
+ NEB|      H                      -0.017974493     -0.000433653      0.025066784           
+ NEB| REPLICA Nr.    2- Energy and Forces
+ NEB|                                     Total energy:          -0.008615814331
+ NEB|    ATOM                            X                Y                Z
+ NEB|      O                       0.000000000      0.000000000      0.000000000           
+ NEB|      H                       0.015652599      0.000725936      0.002254524           
+ NEB|      H                       0.000787991      0.004101670      0.001815804           
+ NEB|      O                      -0.003122751      0.000277711     -0.001843539           
+ NEB|      H                       0.000000000      0.000903070      0.002838388           
+ NEB|      H                      -0.001568442     -0.000931125     -0.001370547           
+ NEB| REPLICA Nr.    3- Energy and Forces
+ NEB|                                     Total energy:          -0.006500912794
+ NEB|    ATOM                            X                Y                Z
+ NEB|      O                       0.000000000      0.000000000      0.000000000           
+ NEB|      H                       0.011269116      0.001784265      0.000838328           
+ NEB|      H                       0.004602406     -0.006366977     -0.000491271           
+ NEB|      O                       0.001042459     -0.001131966      0.005330362           
+ NEB|      H                       0.000000000      0.001201484     -0.001379520           
+ NEB|      H                      -0.000480990     -0.000042449     -0.003570533           
+ NEB| REPLICA Nr.    4- Energy and Forces
+ NEB|                                     Total energy:          -0.001098235636
+ NEB|    ATOM                            X                Y                Z
+ NEB|      O                       0.000000000      0.000000000      0.000000000           
+ NEB|      H                      -0.032448210      0.004580377     -0.011274291           
+ NEB|      H                      -0.005806580      0.040600293      0.006701866           
+ NEB|      O                      -0.021882954     -0.015967230     -0.020465037           
+ NEB|      H                       0.000000000      0.013833592      0.018151588           
+ NEB|      H                       0.002171195      0.002782286      0.003489008           
+ NEB| REPLICA Nr.    5- Energy and Forces
+ NEB|                                     Total energy:          -0.003233930059
+ NEB|    ATOM                            X                Y                Z
+ NEB|      O                       0.000000000      0.000000000      0.000000000           
+ NEB|      H                      -0.023837723      0.000291068      0.000000000           
+ NEB|      H                       0.010504807     -0.031912234     -0.000044329           
+ NEB|      O                       0.031971872      0.001560691      0.000000000           
+ NEB|      H                       0.000000000     -0.022148337     -0.012479277           
+ NEB|      H                      -0.018180961      0.021375787      0.012523606           
+
+ *******************************************************************************
+ BAND TYPE                     =                                          IT-NEB
+ BAND TYPE OPTIMIZATION        =                              MOLECULAR DYNAMICS
+ STEP NUMBER                   =                                              26
+ NUMBER OF NEB REPLICA         =                                               5
+ DISTANCES REP =        1.767326        2.040591        1.365346        1.103446
+ ENERGIES [au] =       -0.003309       -0.008616       -0.006501       -0.001098
+                       -0.003234
+ REPLICA TEMPERATURES (K)      =     0.00000   764.19442  1219.83747   550.58975
+                                     0.00000
+ BAND TOTAL ENERGY [au]        =                                0.05623189209271
+ *******************************************************************************
+ *******************************************************************************
+ RMS DISPLACEMENT              =      0.0173643587     [    0.0001000000 ] ( NO)
+ MAX DISPLACEMENT              =      0.0926304640     [    0.0002000000 ] ( NO)
+ RMS FORCE                     =      0.0086008850     [    0.0003000000 ] ( NO)
+ MAX FORCE                     =      0.0401080111     [    0.0004500000 ] ( NO)
+ *******************************************************************************
+
+ NEB| Computing Energies and Forces
+ NEB| REPLICA Nr.    1- Energy and Forces
+ NEB|                                     Total energy:          -0.003308638031
+ NEB|    ATOM                            X                Y                Z
+ NEB|      O                       0.000000000      0.000000000      0.000000000           
+ NEB|      H                      -0.023838063      0.000291068     -0.000000000           
+ NEB|      H                       0.010553423     -0.031817479     -0.000000000           
+ NEB|      O                       0.031972134      0.001560691      0.000000000           
+ NEB|      H                       0.000000000     -0.000433653     -0.025066784           
+ NEB|      H                      -0.017974493     -0.000433653      0.025066784           
+ NEB| REPLICA Nr.    2- Energy and Forces
+ NEB|                                     Total energy:          -0.008077731534
+ NEB|    ATOM                            X                Y                Z
+ NEB|      O                       0.000000000      0.000000000      0.000000000           
+ NEB|      H                       0.021961521      0.001094856      0.003122952           
+ NEB|      H                      -0.001458155      0.012804393      0.005211843           
+ NEB|      O                      -0.002755889     -0.002261995     -0.007683398           
+ NEB|      H                       0.000000000      0.000373155      0.001474895           
+ NEB|      H                      -0.001111873      0.002067511      0.005775404           
+ NEB| REPLICA Nr.    3- Energy and Forces
+ NEB|                                     Total energy:          -0.005685488375
+ NEB|    ATOM                            X                Y                Z
+ NEB|      O                       0.000000000      0.000000000      0.000000000           
+ NEB|      H                       0.020446552      0.001219401      0.002359676           
+ NEB|      H                       0.003907875      0.000318343      0.000378668           
+ NEB|      O                       0.017252337     -0.007263491      0.006759864           
+ NEB|      H                       0.000000000      0.003813606     -0.009691176           
+ NEB|      H                      -0.009240448      0.003451194      0.003273131           
+ NEB| REPLICA Nr.    4- Energy and Forces
+ NEB|                                     Total energy:          -0.001149131093
+ NEB|    ATOM                            X                Y                Z
+ NEB|      O                       0.000000000      0.000000000      0.000000000           
+ NEB|      H                      -0.022688002      0.004372701     -0.008756716           
+ NEB|      H                      -0.006560741      0.048688976      0.008602340           
+ NEB|      O                      -0.011071697     -0.015947312     -0.019814983           
+ NEB|      H                       0.000000000      0.011821290      0.015555245           
+ NEB|      H                      -0.004598851      0.004760739      0.005443679           
+ NEB| REPLICA Nr.    5- Energy and Forces
+ NEB|                                     Total energy:          -0.003233930059
+ NEB|    ATOM                            X                Y                Z
+ NEB|      O                       0.000000000      0.000000000      0.000000000           
+ NEB|      H                      -0.023837723      0.000291068      0.000000000           
+ NEB|      H                       0.010504807     -0.031912234     -0.000044329           
+ NEB|      O                       0.031971872      0.001560691      0.000000000           
+ NEB|      H                       0.000000000     -0.022148337     -0.012479277           
+ NEB|      H                      -0.018180961      0.021375787      0.012523606           
+
+ *******************************************************************************
+ BAND TYPE                     =                                          IT-NEB
+ BAND TYPE OPTIMIZATION        =                              MOLECULAR DYNAMICS
+ STEP NUMBER                   =                                              27
+ NUMBER OF NEB REPLICA         =                                               5
+ DISTANCES REP =        1.854189        2.178459        1.473179        1.151811
+ ENERGIES [au] =       -0.003309       -0.008078       -0.005685       -0.001149
+                       -0.003234
+ REPLICA TEMPERATURES (K)      =     0.00000   798.76190  1325.17093   596.39495
+                                     0.00000
+ BAND TOTAL ENERGY [au]        =                                0.06350804280076
+ *******************************************************************************
+ *******************************************************************************
+ RMS DISPLACEMENT              =      0.0180846697     [    0.0001000000 ] ( NO)
+ MAX DISPLACEMENT              =      0.0986168493     [    0.0002000000 ] ( NO)
+ RMS FORCE                     =      0.0093690248     [    0.0003000000 ] ( NO)
+ MAX FORCE                     =      0.0478330004     [    0.0004500000 ] ( NO)
+ *******************************************************************************
+
+ NEB| Computing Energies and Forces
+ NEB| REPLICA Nr.    1- Energy and Forces
+ NEB|                                     Total energy:          -0.003308638031
+ NEB|    ATOM                            X                Y                Z
+ NEB|      O                       0.000000000      0.000000000      0.000000000           
+ NEB|      H                      -0.023838063      0.000291068     -0.000000000           
+ NEB|      H                       0.010553423     -0.031817479     -0.000000000           
+ NEB|      O                       0.031972134      0.001560691      0.000000000           
+ NEB|      H                       0.000000000     -0.000433653     -0.025066784           
+ NEB|      H                      -0.017974493     -0.000433653      0.025066784           
+ NEB| REPLICA Nr.    2- Energy and Forces
+ NEB|                                     Total energy:          -0.007208266350
+ NEB|    ATOM                            X                Y                Z
+ NEB|      O                       0.000000000      0.000000000      0.000000000           
+ NEB|      H                       0.026397884      0.001345836      0.003864697           
+ NEB|      H                      -0.003426869      0.020187351      0.008428605           
+ NEB|      O                      -0.002084940     -0.005096073     -0.013916918           
+ NEB|      H                       0.000000000     -0.000256338     -0.000029606           
+ NEB|      H                      -0.000131382      0.005454479      0.013453474           
+ NEB| REPLICA Nr.    3- Energy and Forces
+ NEB|                                     Total energy:          -0.003792943897
+ NEB|    ATOM                            X                Y                Z
+ NEB|      O                       0.000000000      0.000000000      0.000000000           
+ NEB|      H                       0.027903343      0.000702594      0.003536670           
+ NEB|      H                       0.003237516      0.007062438      0.001252722           
+ NEB|      O                       0.034321999     -0.014669387      0.010586907           
+ NEB|      H                       0.000000000      0.008195799     -0.020377784           
+ NEB|      H                      -0.017587909      0.006447812      0.010090558           
+ NEB| REPLICA Nr.    4- Energy and Forces
+ NEB|                                     Total energy:          -0.001322138492
+ NEB|    ATOM                            X                Y                Z
+ NEB|      O                       0.000000000      0.000000000      0.000000000           
+ NEB|      H                      -0.010725866      0.003639264     -0.005480987           
+ NEB|      H                      -0.006489142      0.052278486      0.009825491           
+ NEB|      O                       0.000451696     -0.014551522     -0.017423503           
+ NEB|      H                       0.000000000      0.008672236      0.011472844           
+ NEB|      H                      -0.011487550      0.006500870      0.007137886           
+ NEB| REPLICA Nr.    5- Energy and Forces
+ NEB|                                     Total energy:          -0.003233930059
+ NEB|    ATOM                            X                Y                Z
+ NEB|      O                       0.000000000      0.000000000      0.000000000           
+ NEB|      H                      -0.023837723      0.000291068      0.000000000           
+ NEB|      H                       0.010504807     -0.031912234     -0.000044329           
+ NEB|      O                       0.031971872      0.001560691      0.000000000           
+ NEB|      H                       0.000000000     -0.022148337     -0.012479277           
+ NEB|      H                      -0.018180961      0.021375787      0.012523606           
+
+ *******************************************************************************
+ BAND TYPE                     =                                          IT-NEB
+ BAND TYPE OPTIMIZATION        =                              MOLECULAR DYNAMICS
+ STEP NUMBER                   =                                              28
+ NUMBER OF NEB REPLICA         =                                               5
+ DISTANCES REP =        1.946144        2.322971        1.588829        1.207362
+ ENERGIES [au] =       -0.003309       -0.007208       -0.003793       -0.001322
+                       -0.003234
+ REPLICA TEMPERATURES (K)      =     0.00000   811.85548  1429.91291   648.20271
+                                     0.00000
+ BAND TOTAL ENERGY [au]        =                                0.07167766497348
+ *******************************************************************************
+ *******************************************************************************
+ RMS DISPLACEMENT              =      0.0188195997     [    0.0001000000 ] ( NO)
+ MAX DISPLACEMENT              =      0.1050605499     [    0.0002000000 ] ( NO)
+ RMS FORCE                     =      0.0108923346     [    0.0003000000 ] ( NO)
+ MAX FORCE                     =      0.0511703179     [    0.0004500000 ] ( NO)
+ *******************************************************************************
+
+ NEB| Computing Energies and Forces
+ NEB| REPLICA Nr.    1- Energy and Forces
+ NEB|                                     Total energy:          -0.003308638031
+ NEB|    ATOM                            X                Y                Z
+ NEB|      O                       0.000000000      0.000000000      0.000000000           
+ NEB|      H                      -0.023838063      0.000291068     -0.000000000           
+ NEB|      H                       0.010553423     -0.031817479     -0.000000000           
+ NEB|      O                       0.031972134      0.001560691      0.000000000           
+ NEB|      H                       0.000000000     -0.000433653     -0.025066784           
+ NEB|      H                      -0.017974493     -0.000433653      0.025066784           
+ NEB| REPLICA Nr.    2- Energy and Forces
+ NEB|                                     Total energy:          -0.006183838813
+ NEB|    ATOM                            X                Y                Z
+ NEB|      O                       0.000000000      0.000000000      0.000000000           
+ NEB|      H                       0.029403825      0.001550860      0.004527999           
+ NEB|      H                      -0.004872812      0.025726281      0.011211764           
+ NEB|      O                      -0.001140248     -0.007864468     -0.019550396           
+ NEB|      H                       0.000000000     -0.000909512     -0.001474733           
+ NEB|      H                       0.001327728      0.008789923      0.020475625           
+ NEB| REPLICA Nr.    3- Energy and Forces
+ NEB|                                     Total energy:          -0.000855065337
+ NEB|    ATOM                            X                Y                Z
+ NEB|      O                       0.000000000      0.000000000      0.000000000           
+ NEB|      H                       0.032912912      0.000349709      0.004253113           
+ NEB|      H                       0.002684676      0.013274819      0.002046652           
+ NEB|      O                       0.051290223     -0.023496656      0.016840874           
+ NEB|      H                       0.000000000      0.014749603     -0.032837913           
+ NEB|      H                      -0.024831948      0.008691755      0.016249459           
+ NEB| REPLICA Nr.    4- Energy and Forces
+ NEB|                                     Total energy:          -0.001512726080
+ NEB|    ATOM                            X                Y                Z
+ NEB|      O                       0.000000000      0.000000000      0.000000000           
+ NEB|      H                       0.002379179      0.002458403     -0.001688229           
+ NEB|      H                      -0.005534347      0.051079155      0.010217764           
+ NEB|      O                       0.011849462     -0.011835651     -0.013353804           
+ NEB|      H                       0.000000000      0.004729645      0.006265221           
+ NEB|      H                      -0.017948423      0.007714200      0.008276073           
+ NEB| REPLICA Nr.    5- Energy and Forces
+ NEB|                                     Total energy:          -0.003233930059
+ NEB|    ATOM                            X                Y                Z
+ NEB|      O                       0.000000000      0.000000000      0.000000000           
+ NEB|      H                      -0.023837723      0.000291068      0.000000000           
+ NEB|      H                       0.010504807     -0.031912234     -0.000044329           
+ NEB|      O                       0.031971872      0.001560691      0.000000000           
+ NEB|      H                       0.000000000     -0.022148337     -0.012479277           
+ NEB|      H                      -0.018180961      0.021375787      0.012523606           
+
+ *******************************************************************************
+ BAND TYPE                     =                                          IT-NEB
+ BAND TYPE OPTIMIZATION        =                              MOLECULAR DYNAMICS
+ STEP NUMBER                   =                                              29
+ NUMBER OF NEB REPLICA         =                                               5
+ DISTANCES REP =        2.038998        2.466878        1.711274        1.269676
+ ENERGIES [au] =       -0.003309       -0.006184       -0.000855       -0.001513
+                       -0.003234
+ REPLICA TEMPERATURES (K)      =     0.00000   761.42059  1529.59312   681.95414
+                                     0.00000
+ BAND TOTAL ENERGY [au]        =                                0.07850347240727
+ *******************************************************************************
+ *******************************************************************************
+ RMS DISPLACEMENT              =      0.0193700810     [    0.0001000000 ] ( NO)
+ MAX DISPLACEMENT              =      0.1118289362     [    0.0002000000 ] ( NO)
+ RMS FORCE                     =      0.0131511287     [    0.0003000000 ] ( NO)
+ MAX FORCE                     =      0.0532904570     [    0.0004500000 ] ( NO)
+ *******************************************************************************
+
+ NEB| Computing Energies and Forces
+ NEB| REPLICA Nr.    1- Energy and Forces
+ NEB|                                     Total energy:          -0.003308638031
+ NEB|    ATOM                            X                Y                Z
+ NEB|      O                       0.000000000      0.000000000      0.000000000           
+ NEB|      H                      -0.023838063      0.000291068     -0.000000000           
+ NEB|      H                       0.010553423     -0.031817479     -0.000000000           
+ NEB|      O                       0.031972134      0.001560691      0.000000000           
+ NEB|      H                       0.000000000     -0.000433653     -0.025066784           
+ NEB|      H                      -0.017974493     -0.000433653      0.025066784           
+ NEB| REPLICA Nr.    2- Energy and Forces
+ NEB|                                     Total energy:          -0.005366137330
+ NEB|    ATOM                            X                Y                Z
+ NEB|      O                       0.000000000      0.000000000      0.000000000           
+ NEB|      H                       0.030292707      0.001746430      0.005010928           
+ NEB|      H                      -0.005584744      0.028743331      0.013122351           
+ NEB|      O                      -0.000110381     -0.010094108     -0.023648678           
+ NEB|      H                       0.000000000     -0.001518333     -0.002722334           
+ NEB|      H                       0.003097965      0.011538342      0.025765705           
+ NEB| REPLICA Nr.    3- Energy and Forces
+ NEB|                                     Total energy:           0.002865393268
+ NEB|    ATOM                            X                Y                Z
+ NEB|      O                       0.000000000      0.000000000      0.000000000           
+ NEB|      H                       0.034785271      0.000264573      0.004429806           
+ NEB|      H                       0.002279244      0.018479218      0.002691369           
+ NEB|      O                       0.066883655     -0.033633301      0.024989007           
+ NEB|      H                       0.000000000      0.023531623     -0.045872304           
+ NEB|      H                      -0.030233238      0.010013761      0.021081330           
+ NEB| REPLICA Nr.    4- Energy and Forces
+ NEB|                                     Total energy:          -0.001607068982
+ NEB|    ATOM                            X                Y                Z
+ NEB|      O                       0.000000000      0.000000000      0.000000000           
+ NEB|      H                       0.015244893      0.001005770      0.002245048           
+ NEB|      H                      -0.003723153      0.045231692      0.009671414           
+ NEB|      O                       0.022015672     -0.008083816     -0.007929943           
+ NEB|      H                       0.000000000      0.000580479      0.000588318           
+ NEB|      H                      -0.023230613      0.008097057      0.008526003           
+ NEB| REPLICA Nr.    5- Energy and Forces
+ NEB|                                     Total energy:          -0.003233930059
+ NEB|    ATOM                            X                Y                Z
+ NEB|      O                       0.000000000      0.000000000      0.000000000           
+ NEB|      H                      -0.023837723      0.000291068      0.000000000           
+ NEB|      H                       0.010504807     -0.031912234     -0.000044329           
+ NEB|      O                       0.031971872      0.001560691      0.000000000           
+ NEB|      H                       0.000000000     -0.022148337     -0.012479277           
+ NEB|      H                      -0.018180961      0.021375787      0.012523606           
+
+ *******************************************************************************
+ BAND TYPE                     =                                          IT-NEB
+ BAND TYPE OPTIMIZATION        =                              MOLECULAR DYNAMICS
+ STEP NUMBER                   =                                              30
+ NUMBER OF NEB REPLICA         =                                               5
+ DISTANCES REP =        2.126390        2.601438        1.837711        1.334908
+ ENERGIES [au] =       -0.003309       -0.005366        0.002865       -0.001607
+                       -0.003234
+ REPLICA TEMPERATURES (K)      =     0.00000   680.12744  1563.34503   690.95688
+                                     0.00000
+ BAND TOTAL ENERGY [au]        =                                0.08235721402556
+ *******************************************************************************
+ *******************************************************************************
+ RMS DISPLACEMENT              =      0.0194239690     [    0.0001000000 ] ( NO)
+ MAX DISPLACEMENT              =      0.1173330444     [    0.0002000000 ] ( NO)
+ RMS FORCE                     =      0.0155170794     [    0.0003000000 ] ( NO)
+ MAX FORCE                     =      0.0662700171     [    0.0004500000 ] ( NO)
+ *******************************************************************************
+
+ dump_neb_final: Band task not yet converged, writing XYZ trajectory anyway:
+  run-FINAL-1.xyz
+
+ dump_neb_final: Done!
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                                DBCSR STATISTICS                             -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ COUNTER                                    TOTAL       BLAS       SMM       ACC
+ flops inhomo. stacks                           0       0.0%      0.0%      0.0%
+ flops total                         0.000000E+00       0.0%      0.0%      0.0%
+ flops max/rank                      0.000000E+00       0.0%      0.0%      0.0%
+ matmuls inhomo. stacks                         0       0.0%      0.0%      0.0%
+ matmuls total                                  0       0.0%      0.0%      0.0%
+ number of processed stacks                     0       0.0%      0.0%      0.0%
+ average stack size                                     0.0       0.0       0.0
+ marketing flops                     0.000000E+00
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                      DBCSR MESSAGE PASSING PERFORMANCE                      -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ ROUTINE             CALLS      AVE VOLUME [Bytes]
+ MP_Bcast                1                     12.
+ MP_Allreduce           19                     21.
+ -------------------------------------------------------------------------------
+FFT timer not initialized on every rank. Timing report is not available!
+
+ MEMORY| Estimated peak process memory [MiB]                                 593
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                         MESSAGE PASSING PERFORMANCE                         -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+
+ ROUTINE             CALLS      AVE VOLUME [Bytes]
+ MP_Group                2
+ MP_Allreduce           29                     11.
+ MP_comm_split           2
+ -------------------------------------------------------------------------------
+
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                           R E F E R E N C E S                               -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ 
+ CP2K version 2026.2 (Development Version), the CP2K developers group (2026).
+ CP2K is freely available from https://www.cp2k.org/ .
+ 
+ M. Iannuzzi, J. Wilhelm, F. Stein, A. Bussy, H. Elgabarty, D. Golze, A. Hehn, 
+ M. Graml, S. Marek, B. Sertcan Gökmen, C. Schran, H. Forbert, R. Z. 
+ Khaliullin, A. Kozhevnikov, M. Taillefumier, R. Meli, V. V. Rybkin, M. Brehm, 
+ R. Schade, O. Schütt, J. V. Pototschnig, H. Mirhosseini, A. Knüpfer, D. Marx, 
+ M. Krack, J. Hutter, T. D. Kühne.
+ J. Phys. Chem. B 130, 1237-1310 (2026).
+ The CP2K Program Package Made Simple.
+ https://doi.org/10.1021/acs.jpcb.5c05851
+
+ T. D. Kühne, M. Iannuzzi, M. Del Ben, V. V. Rybkin, P. Seewald, F. Stein, T. 
+ Laino, R. Z. Khaliullin, O. Schütt, F. Schiffmann, D. Golze, J. Wilhelm, S. 
+ Chulkov, M. H. Bani-Hashemian, V. Weber, U. Borstnik, M. Taillefumier, A. S. 
+ Jakobovits, A. Lazzaro, H. Pabst, T. Müller, R. Schade, M. Guidon, S. 
+ Andermatt, N. Holmberg, G. K. Schenter, A. Hehn, A. Bussy, F. Belleflamme, G. 
+ Tabacchi, A. Glöß, M. Lass, I. Bethune, C. J. Mundy, C. Plessl, M. Watkins, 
+ J. VandeVondele, M. Krack, J. Hutter.
+ J. Chem. Phys. 152, 194103 (2020).
+ CP2K: An electronic structure and molecular dynamics software package - 
+ Quickstep: Efficient and accurate electronic structure calculations.
+ https://doi.org/10.1063/5.0007045
+
+ O. Schuett, P. Messmer, J. Hutter, J. VandeVondele.
+ Electronic Structure Calculations on Graphics Processing Units, 173-190 (2016).
+ GPU-Accelerated Sparse Matrix-Matrix Multiplication for Linear Scaling Density 
+ Functional Theory.
+ https://doi.org/10.1002/9781118670712.ch8
+
+ U. Borstnik, J. VandeVondele, V. Weber, J. Hutter.
+ Parallel Comput. 40, 47-58 (2014).
+ Sparse matrix multiplication: The distributed block-compressed sparse row 
+ library.
+ https://doi.org/10.1016/j.parco.2014.03.012
+
+ G. Henkelman, H. Jonsson.
+ J. Chem. Phys. 113, 9978-9985 (2000).
+ Improved tangent estimate in the nudged elastic band method for finding minimum 
+ energy paths and saddle points.
+ https://doi.org/10.1063/1.1323224
+
+ P. P. Ewald.
+ Ann. Phys. 369, 253-287 (1921).
+ Die Berechnung optischer und elektrostatischer Gitterpotentiale.
+ https://doi.org/10.1002/andp.19213690304
+
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                                T I M I N G                                  -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ SUBROUTINE                       CALLS  ASD         SELF TIME        TOTAL TIME
+                                MAXIMUM       AVERAGE  MAXIMUM  AVERAGE  MAXIMUM
+ CP2K                                 1  1.0    0.003    0.003    0.219    0.219
+ neb                                  1  2.0    0.137    0.137    0.150    0.150
+ fist_create_force_env                1  2.0    0.000    0.000    0.066    0.066
+ fist_init                            1  3.0    0.000    0.000    0.066    0.066
+ force_field_control                  1  4.0    0.063    0.063    0.064    0.064
+ create_force_env                     1  3.0    0.009    0.009    0.009    0.009
+ -------------------------------------------------------------------------------
+
+ The number of warnings for this run is : 0
+ 
+ -------------------------------------------------------------------------------
+  **** **** ******  **  PROGRAM ENDED AT                 2026-12-22 17:09:13.320
+ ***** ** ***  *** **   PROGRAM RAN ON                                    login4
+ **    ****   ******    PROGRAM RAN BY                                  user
+ ***** **    ** ** **   PROGRAM PROCESS ID                               1830178
+  **** **  *******  **  PROGRAM STOPPED IN /scratch/...

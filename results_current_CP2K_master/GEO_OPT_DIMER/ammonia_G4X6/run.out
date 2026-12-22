@@ -1,0 +1,2348 @@
+ DBCSR| CPU Multiplication driver                                           XSMM (U)
+ DBCSR| Multrec recursion limit                                              512 (U)
+ DBCSR| Multiplication stack size                                           1000 (D)
+ DBCSR| Maximum elements for images                                    UNLIMITED (U)
+ DBCSR| Multiplicative factor virtual images                                   1 (U)
+ DBCSR| Use multiplication densification                                       T (D)
+ DBCSR| Multiplication size stacks                                             3 (U)
+ DBCSR| Use memory pool for CPU allocation                                     F (U)
+ DBCSR| Number of 3D layers                                               SINGLE (U)
+ DBCSR| Use MPI memory allocation                                              F (U)
+ DBCSR| Use RMA algorithm                                                      F (U)
+ DBCSR| Use Communication thread                                               T (U)
+ DBCSR| Communication thread load                                             87 (D)
+ DBCSR| MPI: My process id                                                     0
+ DBCSR| MPI: Number of processes                                               1
+ DBCSR| OMP: Current number of threads                                         1
+ DBCSR| OMP: Max number of threads                                             1
+ DBCSR| Split modifier for TAS multiplication algorithm                  1.0E+00 (U)
+
+
+  **** **** ******  **  PROGRAM STARTED AT               2026-12-22 17:03:20.357
+ ***** ** ***  *** **   PROGRAM STARTED ON                                login3
+ **    ****   ******    PROGRAM STARTED BY                              user
+ ***** **    ** ** **   PROGRAM PROCESS ID                               2951932
+  **** **  *******  **  PROGRAM STARTED IN /scratch/...
+
+ CP2K| version string:                 CP2K version 2026.2 (Development Version)
+ CP2K| source code revision number:                                   f6f46be501
+ CP2K| cp2kflags: omp libint fftw3 libxc libxc_gpu parallel scalapack spglib ope
+ CP2K|            nblas libwignernj
+ CP2K| is freely available from                            https://www.cp2k.org/
+ CP2K| Program compiled at                                   2026-12-22 16:39:37
+ CP2K| Program compiled on                                                login3
+ CP2K| Program compiled with                                  GCC version 14.3.0
+ CP2K| Program compiled for                                               x86_64
+ CP2K| Program compiled in    /scratch/...
+ CP2K| Program executable     /scratch/...
+ CP2K| Data directory path    /scratch/...
+ CP2K| Input file name                                                   run.inp
+
+ GLOBAL| Force Environment number                                              1
+ GLOBAL| Basis set file name                                           BASIS_SET
+ GLOBAL| Potential file name                                           POTENTIAL
+ GLOBAL| MM Potential file name                                     MM_POTENTIAL
+ GLOBAL| Coordinate file name                                      __STD_INPUT__
+ GLOBAL| Method name                                                        CP2K
+ GLOBAL| Project name                                                        run
+ GLOBAL| Run type                                                        GEO_OPT
+ GLOBAL| FFT library                                                     DEFAULT
+ GLOBAL| Diagonalization library                                       ScaLAPACK
+ GLOBAL| Cholesky decomposition library                                ScaLAPACK
+ GLOBAL| DGEMM library                                                      BLAS
+ GLOBAL| Direct generalized diagonalization                            automatic
+ GLOBAL| Orthonormality check for eigenvectors                          DISABLED
+ GLOBAL| Matrix multiplication library                                 ScaLAPACK
+ GLOBAL| All-to-all communication in single precision                          F
+ GLOBAL| Grid backend                                                       AUTO
+ GLOBAL| Global print level                                               MEDIUM
+ GLOBAL| MPI I/O enabled                                                       T
+ GLOBAL| Total number of message passing processes                             1
+ GLOBAL| Number of distributed systems (nodes)                                 1
+ GLOBAL| Number of threads for this process                                    1
+ GLOBAL| This output is from process                                           0
+ GLOBAL| OpenMP stack size per thread (OMP_STACKSIZE)                    default
+ GLOBAL| CPU model name                          AMD EPYC 9655 96-Core Processor
+
+ MEMORY| system memory details [Kb]
+ MEMORY|                        rank 0           min           max       average
+ MEMORY| MemTotal            526935252     526935252     526935252     526935252
+ MEMORY| MemFree             263701076     263701076     263701076     263701076
+ MEMORY| Buffers                   176           176           176           176
+ MEMORY| Cached              123294488     123294488     123294488     123294488
+ MEMORY| Slab                 33332324      33332324      33332324      33332324
+ MEMORY| SReclaimable         28712184      28712184      28712184      28712184
+ MEMORY| MemLikelyFree       405389432     405389432     405389432     405389432
+
+ GLOBAL| FFT backend in use                                                 FFTW
+ GLOBAL| FFTW guru interface                                                   T
+
+ *** Fundamental physical constants (SI units) ***
+
+ *** Literature: B. J. Mohr and B. N. Taylor,
+ ***             CODATA recommended values of the fundamental physical
+ ***             constants: 2006, Web Version 5.1
+ ***             http://physics.nist.gov/constants
+
+ Speed of light in vacuum (c) [m/s]                         2.99792458000000E+08
+ Magnetic constant or permeability of vacuum [N/A**2]       1.25663706143592E-06
+ Electric constant or permittivity of vacuum [F/m]          8.85418781762039E-12
+ Planck constant (h) [J*s]                                  6.62606896000000E-34
+ Planck constant (h-bar) [J*s]                              1.05457162825177E-34
+ Elementary charge [C]                                      1.60217648700000E-19
+ Electron mass [kg]                                         9.10938215000000E-31
+ Electron g factor [ ]                                     -2.00231930436220E+00
+ Proton mass [kg]                                           1.67262163700000E-27
+ Fine-structure constant                                    7.29735253760000E-03
+ Rydberg constant [1/m]                                     1.09737315685270E+07
+ Avogadro constant [1/mol]                                  6.02214179000000E+23
+ Boltzmann constant [J/K]                                   1.38065040000000E-23
+ Atomic mass unit (u) [kg]                                  1.66053878200000E-27
+ Bohr radius [m]                                            5.29177208590000E-11
+
+ *** Conversion factors ***
+
+ [u] -> [a.u.]                                              1.82288848426455E+03
+ [c] -> [a.u.]                                              1.37035999679000E+02
+ [Angstrom] -> [Bohr] = [a.u.]                              1.88972613288564E+00
+ [a.u.] = [Bohr] -> [Angstrom]                              5.29177208590000E-01
+ [a.u.] -> [s]                                              2.41888432650478E-17
+ [a.u.] -> [fs]                                             2.41888432650478E-02
+ [a.u.] -> [J]                                              4.35974393937059E-18
+ [a.u.] -> [N]                                              8.23872205491840E-08
+ [a.u.] -> [K]                                              3.15774647902944E+05
+ [a.u.] -> [kJ/mol]                                         2.62549961709828E+03
+ [a.u.] -> [kcal/mol]                                       6.27509468713739E+02
+ [a.u.] -> [Pa]                                             2.94210107994716E+13
+ [a.u.] -> [bar]                                            2.94210107994716E+08
+ [a.u.] -> [atm]                                            2.90362800883016E+08
+ [a.u.] -> [m/s]                                            2.18769125413964E+06
+ [a.u.] -> [Angstrom/fs]                                    2.18769125413964E+01
+ [a.u.] -> [eV]                                             2.72113838565563E+01
+ [a.u.] -> [Hz]                                             6.57968392072181E+15
+ [a.u.] -> [1/cm] (wave numbers)                            2.19474631370540E+05
+ [a.u./Bohr**2] -> [1/cm]                                   5.14048714338585E+03
+ 
+
+
+                      ************* ******** ***********   
+                     ************* **********************  
+                     ****     **** ****      ***********   
+                     ******** ****  *******     ****       
+                     *******  ****   *******   ****        
+                     ****     ****       ****  ****        
+                     ****     **** **********  ****        
+                      ****     **** ********    ****       
+                     FRONTIERS IN SIMULATION TECHNOLOGY    
+                                                           
+                        C.J. Mundy, S. Balasubramanian,    
+                     Ken Bagchi, J. Hutter, Ari Seitsonen  
+                      IFW Kuo, T. Laino, J. VandeVondele   
+                                 Version 1.0               
+
+                                                           
+
+
+ EWALD| Summation is done by:                                              EWALD
+ EWALD| Alpha parameter [       ANGSTROM^-1]                              0.4400
+ EWALD| Real Space Cutoff [          ANGSTROM]                            7.6680
+ EWALD| G-space max. Miller index                         25        25        25
+
+ CELL| Volume [angstrom^3]:                                           972.000000
+ CELL| Vector a [angstrom]:      12.000     0.000     0.000   |a| =    12.000000
+ CELL| Vector b [angstrom]:       0.000     9.000     0.000   |b| =     9.000000
+ CELL| Vector c [angstrom]:       0.000     0.000     9.000   |c| =     9.000000
+ CELL| Angle (b,c), alpha [degree]:                                    90.000000
+ CELL| Angle (a,c), beta  [degree]:                                    90.000000
+ CELL| Angle (a,b), gamma [degree]:                                    90.000000
+ CELL| Numerically orthorhombic:                                             YES
+ CELL| Periodicity                                                           XYZ
+
+ CELL_REF| Volume [angstrom^3]:                                       972.000000
+ CELL_REF| Vector a [angstrom    12.000     0.000     0.000   |a| =    12.000000
+ CELL_REF| Vector b [angstrom     0.000     9.000     0.000   |b| =     9.000000
+ CELL_REF| Vector c [angstrom     0.000     0.000     9.000   |c| =     9.000000
+ CELL_REF| Angle (b,c), alpha [degree]:                                90.000000
+ CELL_REF| Angle (a,c), beta  [degree]:                                90.000000
+ CELL_REF| Angle (a,b), gamma [degree]:                                90.000000
+ CELL_REF| Numerically orthorhombic:                                         YES
+ CELL_REF| Periodicity                                                       XYZ
+
+ GENERATE|  Preliminary Number of Bonds generated:                             6
+ GENERATE| Molecules names have been generated. Now reordering particle set in order to have 
+ GENERATE| atoms belonging to the same molecule in a sequential order.
+ GENERATE|  Achieved consistency in connectivity generation.
+ GENERATE|  Number of Bonds generated:                                         6
+ REORDER |  
+ REORDER |  Reordering Molecules. The Reordering of molecules will override all
+ REORDER |  information regarding molecule names and residue names.
+ REORDER |  New ones will be provided on the basis of the connectivity!
+ REORDER |  Number of unique molecules found:      1.
+ REORDER |  
+
+ GENERATE|  Preliminary Number of Bonds generated:                             6
+ GENERATE|  Achieved consistency in connectivity generation.
+ GENERATE|  Number of Bonds generated:                                         6
+ GENERATE|  Preliminary Number of Bends generated:                             6
+ GENERATE|  Number of Bends generated:                                         6
+ GENERATE|  Number of UB generated:                                            6
+ GENERATE|  Preliminary Number of Torsions generated:                          0
+
+ FORCEFIELD| WARNING: A non Critical ForceField parameter is missing! CP2K GOES!
+ FORCEFIELD| Non critical parameters are:Urey-Bradley,Torsions,Impropers, Opbends and 1-4
+ FORCEFIELD| All missing parameters will not contribute to the potential energy!
+ FORCEFIELD| Activate the print key FF_INFO to have a list of missing parameters
+
+
+ FORCEFIELD| Total charge of the classical system:                  0.0000000000
+
+ FORCEFIELD| WARNING: A non Critical ForceField parameter is missing! CP2K GOES!
+ FORCEFIELD| Non critical parameters are:Urey-Bradley,Torsions,Impropers, Opbends and 1-4
+ FORCEFIELD| All missing parameters will not contribute to the potential energy!
+ FORCEFIELD| Activate the print key FF_INFO to have a list of missing parameters
+
+
+ SPLINE_INFO| Generating 3 splines for NONBONDED14 interactions 
+              Due to 2 different atomic kinds
+  ...1  ...2  ...3
+ SPLINE_INFO| Number of unique splines computed:            1
+
+ SPLINE_INFO| Generating 3 splines for NONBONDED interactions 
+              Due to 2 different atomic kinds
+  ...1  ...2  ...3
+ SPLINE_INFO| Number of unique splines computed:            3
+
+
+ MOLECULE KIND INFORMATION
+
+     1. Molecule kind: MOL1                      Number of atoms:              4
+                     Atom         Atomic kind name
+                        1                        N
+                        2                        H
+                        3                        H
+                        4                        H
+
+        The name was automatically generated: T
+        Number of molecules:      2
+        Molecule list:                1         2
+
+
+ MODULE FIST: ATOMIC COORDINATES IN ANGSTROM
+
+   Atom Kind Name            X             Y             Z       q(eff)     Mass
+      1    1 N            4.000000      4.500000      4.500000  -1.1400  14.0067
+      2    2 H            4.381800      5.499564      4.500000   0.3800   1.0079
+      3    2 H            4.381800      4.000218      5.365648   0.3800   1.0079
+      4    2 H            4.381800      4.000218      3.634352   0.3800   1.0079
+      5    1 N            7.300000      4.500000      4.500000  -1.1400  14.0067
+      6    2 H            7.681800      5.439283      4.841871   0.3800   1.0079
+      7    2 H            7.681800      3.734289      5.142508   0.3800   1.0079
+      8    2 H            7.681800      4.326427      3.515621   0.3800   1.0079
+
+
+ PW_GRID| Information for grid number                                          1
+ PW_GRID| Cutoff [a.u.]                                                      5.5
+ PW_GRID| spherical cutoff:                                                  YES
+ PW_GRID| Grid points within cutoff                                         2004
+ PW_GRID|   Bounds   1            -12      12                Points:          25
+ PW_GRID|   Bounds   2            -12      12                Points:          25
+ PW_GRID|   Bounds   3            -12      12                Points:          25
+ PW_GRID| Volume element (a.u.^3)  0.4198         Volume (a.u.^3)      6559.3812
+ PW_GRID| Grid span                                                    HALFSPACE
+
+ DIMER| Initial dimer vector generated randomly
+
+ DIMER| Dimension of dimer vector                                             24
+ DIMER|     1.675480      -0.977272      -0.238509
+ DIMER|     0.609986      -0.401759      -0.458777
+ DIMER|    -0.400335      -0.680067      -1.003374
+ DIMER|     2.160248      -1.516916       0.821254
+ DIMER|     2.013104      -0.760142       0.352039
+ DIMER|     0.698352      -0.717600       1.520716
+ DIMER|     0.033759      -0.702378       0.971676
+ DIMER|    -1.581694      -1.200951      -0.752557
+
+ DIMER| Overall translation to be removed from the initial dimer vector
+ DIMER|     5.208899      -6.957085       1.212468
+ DIMER| Norm of dimer vector to be normalized by rescaling              4.744041
+
+ *******************************************************************************
+ ***                     STARTING GEOMETRY OPTIMIZATION                      ***
+ ***                           CONJUGATE GRADIENTS                           ***
+ *******************************************************************************
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.64501259       4.08180845      -2.38105493
+ MM_DIPOLE| Moment [Debye]          4.18120455      10.37492123      -6.05203738
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.002882723205193
+
+ *******************************************************************************
+ ***                        OPTIMIZING DIMER ROTATION                        ***
+ ***                           CONJUGATE GRADIENTS                           ***
+ *******************************************************************************
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.64356772       4.08180732       0.00011479
+ MM_DIPOLE| Moment [Debye]          4.17753204      10.37491837       0.00029177
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.002876931064327
+
+ OPT| **************************************************************************
+ OPT| Rotational step number                                                   0
+ OPT| Optimization method                                                     SD
+ OPT| Local curvature                                              -0.0011953944
+ OPT| Total rotational force                                        0.0000188783
+ OPT| Used time [s]                                                        0.000
+ OPT| **************************************************************************
+ OPT| Estimated peak process memory [MiB]                                    589
+
+ --------------------------
+ OPTIMIZATION STEP:      1
+ --------------------------
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.64216721       4.08198172      -2.38050293
+ MM_DIPOLE| Moment [Debye]          4.17397231      10.37536163      -6.05063434
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.002863935775332
+
+ OPT| **************************************************************************
+ OPT| Rotational step number                                                   1
+ OPT| Optimization method                                                     SD
+ OPT| Local curvature                                              -0.0083226195
+ OPT| Total rotational force                                        0.0000423418
+ OPT| Rotational force change                                       0.0000234635
+ OPT| Decrease in rotational force                                           YES
+ OPT| Used time [s]                                                        0.000
+ OPT|
+ OPT| Predicted angle step size                                     0.6679477221
+ OPT| Effective angle step size                                     0.9595124144
+ OPT| Convergence limit for angle step size                         0.0174532925
+ OPT| Angle step size is converged                                            NO
+ OPT| **************************************************************************
+
+ --------------------------
+ OPTIMIZATION STEP:      2
+ --------------------------
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.64206995       4.08208649       8.16437137
+ MM_DIPOLE| Moment [Debye]          4.17372511      10.37562795      20.75176014
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.002859127918382
+
+ OPT| **************************************************************************
+ OPT| Rotational step number                                                   2
+ OPT| Optimization method                                                     CG
+ OPT| Local curvature                                              -0.0105103195
+ OPT| Total rotational force                                        0.0000478475
+ OPT| Rotational force change                                       0.0000055057
+ OPT| Decrease in rotational force                                            NO
+ OPT| Used time [s]                                                        0.001
+ OPT|
+ OPT| Predicted angle step size                                     0.4659313884
+ OPT| Effective angle step size                                     0.1928429439
+ OPT| Convergence limit for angle step size                         0.0174532925
+ OPT| Angle step size is converged                                            NO
+ OPT| **************************************************************************
+
+ --------------------------
+ OPTIMIZATION STEP:      3
+ --------------------------
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.64170787       4.08195041       8.16398890
+ MM_DIPOLE| Moment [Debye]          4.17280479      10.37528207      20.75078800
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.002863669961044
+
+ OPT| **************************************************************************
+ OPT| Rotational step number                                                   3
+ OPT| Optimization method                                                     CG
+ OPT| Local curvature                                              -0.0136684736
+ OPT| Total rotational force                                        0.0000093202
+ OPT| Rotational force change                                      -0.0000385273
+ OPT| Decrease in rotational force                                           YES
+ OPT| Used time [s]                                                        0.001
+ OPT|
+ OPT| Predicted angle step size                                     0.5055323255
+ OPT| Effective angle step size                                     0.4254219156
+ OPT| Convergence limit for angle step size                         0.0174532925
+ OPT| Angle step size is converged                                            NO
+ OPT| **************************************************************************
+
+ --------------------------
+ OPTIMIZATION STEP:      4
+ --------------------------
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.64170813       4.08194626       8.16397868
+ MM_DIPOLE| Moment [Debye]          4.17280545      10.37527152      20.75076204
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.002863848244349
+
+ OPT| **************************************************************************
+ OPT| Rotational step number                                                   4
+ OPT| Optimization method                                                     CG
+ OPT| Local curvature                                              -0.0137053284
+ OPT| Total rotational force                                        0.0000104225
+ OPT| Rotational force change                                       0.0000011023
+ OPT| Decrease in rotational force                                            NO
+ OPT| Used time [s]                                                        0.001
+ OPT|
+ OPT| Predicted angle step size                                     0.0894618918
+ OPT| Effective angle step size                                     0.0284580993
+ OPT| Convergence limit for angle step size                         0.0174532925
+ OPT| Angle step size is converged                                            NO
+ OPT| **************************************************************************
+
+ --------------------------
+ OPTIMIZATION STEP:      5
+ --------------------------
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.64164989       6.46291761       0.00012609
+ MM_DIPOLE| Moment [Debye]          4.17265742      16.42709646       0.00032050
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.002862454644337
+
+ OPT| **************************************************************************
+ OPT| Rotational step number                                                   5
+ OPT| Optimization method                                                     CG
+ OPT| Local curvature                                              -0.0139902553
+ OPT| Total rotational force                                        0.0000025672
+ OPT| Rotational force change                                      -0.0000078553
+ OPT| Decrease in rotational force                                           YES
+ OPT| Used time [s]                                                        0.001
+ OPT|
+ OPT| Predicted angle step size                                     0.0999245242
+ OPT| Effective angle step size                                     0.1353980523
+ OPT| Convergence limit for angle step size                         0.0174532925
+ OPT| Angle step size is converged                                            NO
+ OPT| **************************************************************************
+
+ --------------------------
+ OPTIMIZATION STEP:      6
+ --------------------------
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.64163866       6.46287712       0.00001641
+ MM_DIPOLE| Moment [Debye]          4.17262888      16.42699354       0.00004171
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.002862079957882
+
+ OPT| **************************************************************************
+ OPT| Rotational step number                                                   6
+ OPT| Optimization method                                                     SD
+ OPT| Local curvature                                              -0.0140300655
+ OPT| Total rotational force                                        0.0000015787
+ OPT| Rotational force change                                      -0.0000009885
+ OPT| Decrease in rotational force                                           YES
+ OPT| Used time [s]                                                        0.001
+ OPT|
+ OPT| Predicted angle step size                                     0.0242263878
+ OPT| Effective angle step size                                     0.0325646946
+ OPT| Convergence limit for angle step size                         0.0174532925
+ OPT| Angle step size is converged                                            NO
+ OPT| **************************************************************************
+
+ --------------------------
+ OPTIMIZATION STEP:      7
+ --------------------------
+
+ OPT| **************************************************************************
+ OPT| Rotational step number                                                   7
+ OPT| Optimization method                                                     SD
+ OPT| Local curvature                                              -0.0140300287
+ OPT| Total rotational force                                        0.0000015787
+ OPT| Rotational force change                                       0.0000000000
+ OPT| Decrease in rotational force                                            NO
+ OPT| Used time [s]                                                        0.001
+ OPT|
+ OPT| Predicted angle step size                                     0.0148819502
+ OPT| Effective angle step size                                     0.0148819502
+ OPT| Convergence limit for angle step size                         0.0174532925
+ OPT| Angle step size is converged                                           YES
+ OPT| **************************************************************************
+
+ *******************************************************************************
+ ***                    ROTATION OPTIMIZATION COMPLETED                      ***
+ *******************************************************************************
+ DIMER| Correcting gradients for Translation with standard method
+
+ ROT| Rotational analysis information
+ ROT| Principal axes and moments of inertia [a.u.]
+ ROT|                           1                   2                   3
+ ROT| Eigenvalues      2.14077275711E+01   8.92624927174E+01   8.92624927183E+01
+ ROT|      x              1.000000000000     -0.000000000000      0.000000000008
+ ROT|      y             -0.000000000008     -0.010451005832      0.999945386747
+ ROT|      z             -0.000000000000     -0.999945386747     -0.010451005832
+ ROT| Number of rotovibrational vectors                                        6
+
+ OPT| **************************************************************************
+ OPT| Step number                                                              0
+ OPT| Optimization method                                                     SD
+ OPT| Total energy [hartree]                                        0.0132066806
+ OPT| Used time [s]                                                        0.008
+ OPT| **************************************************************************
+ OPT| Estimated peak process memory [MiB]                                    590
+
+ --------------------------
+ OPTIMIZATION STEP:      1
+ --------------------------
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.62624864       6.46315662       0.00006837
+ MM_DIPOLE| Moment [Debye]          4.13351135      16.42770398       0.00017377
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.002816395548053
+ DIMER| Correcting gradients for Translation with standard method
+
+ ROT| Rotational analysis information
+ ROT| Principal axes and moments of inertia [a.u.]
+ ROT|                           1                   2                   3
+ ROT| Eigenvalues      2.14068593079E+01   8.93197649916E+01   8.93206800316E+01
+ ROT|      x              0.999999999472      0.000027704935     -0.000017004992
+ ROT|      y              0.000004859885     -0.644646140707     -0.764481100648
+ ROT|      z             -0.000032142102      0.764481100161     -0.644646140501
+ ROT| Number of rotovibrational vectors                                        6
+
+ *******************************************************************************
+ ***                   2PNT TRANSLATIONAL LINE SEARCH INFO                   ***
+ ***                                                                         ***
+ ***   LOCAL CURVATURE =   -0.014030                                         ***
+ ***   DX (EVALUATED)=    0.013207          DX (THRESHOLD)=    0.250000      ***
+ ***   DX (FITTED   )=    0.797028          DX (ACCEPTED )=    0.250000      ***
+ *******************************************************************************
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.28981453       6.46841454       0.00129416
+ MM_DIPOLE| Moment [Debye]          3.27838122      16.44106827       0.00328943
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.001723866921127
+ DIMER| Correcting gradients for Translation with standard method
+
+ ROT| Rotational analysis information
+ ROT| Principal axes and moments of inertia [a.u.]
+ ROT|                           1                   2                   3
+ ROT| Eigenvalues      2.13931216351E+01   9.04047839257E+01   9.04223964979E+01
+ ROT|      x              0.999999801952      0.000537502846     -0.000327392321
+ ROT|      y              0.000098081455     -0.646939239251     -0.762541547129
+ ROT|      z             -0.000621671191      0.762541363998     -0.646939163845
+ ROT| Number of rotovibrational vectors                                        6
+
+ OPT| **************************************************************************
+ OPT| Step number                                                              1
+ OPT| Optimization method                                                     SD
+ OPT| Total energy [hartree]                                        0.0093348391
+ OPT| Effective energy change [hartree]                            -0.0038718415
+ OPT| Decrease in energy                                                     YES
+ OPT| Used time [s]                                                        0.000
+ OPT|
+ OPT| Maximum step size                                             0.2265030049
+ OPT| Convergence limit for maximum step size                       0.0030000000
+ OPT| Maximum step size is converged                                          NO
+ OPT|
+ OPT| RMS step size                                                 0.0510310363
+ OPT| Convergence limit for RMS step size                           0.0015000000
+ OPT| RMS step size is converged                                              NO
+ OPT|
+ OPT| Maximum gradient                                              0.0119654113
+ OPT| Convergence limit for maximum gradient                        0.0004500000
+ OPT| Maximum gradient is converged                                           NO
+ OPT|
+ OPT| RMS gradient                                                  0.0026958024
+ OPT| Convergence limit for RMS gradient                            0.0003000000
+ OPT| RMS gradient is converged                                               NO
+ OPT| **************************************************************************
+ OPT| Estimated peak process memory after this step [MiB]                    590
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.28981453       6.46841454       0.00129416
+ MM_DIPOLE| Moment [Debye]          3.27838122      16.44106827       0.00328943
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.001723866921127
+
+ *******************************************************************************
+ ***                        OPTIMIZING DIMER ROTATION                        ***
+ ***                           CONJUGATE GRADIENTS                           ***
+ *******************************************************************************
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.28643902       6.46842677       0.00130811
+ MM_DIPOLE| Moment [Debye]          3.26980154      16.44109934       0.00332488
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.001708495936567
+
+ OPT| **************************************************************************
+ OPT| Rotational step number                                                   0
+ OPT| Optimization method                                                     SD
+ OPT| Local curvature                                              -0.0129492378
+ OPT| Total rotational force                                        0.0000023581
+ OPT| Used time [s]                                                        0.000
+ OPT| **************************************************************************
+ OPT| Estimated peak process memory [MiB]                                    590
+
+ --------------------------
+ OPTIMIZATION STEP:      1
+ --------------------------
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.28642411       6.46842226       0.00130247
+ MM_DIPOLE| Moment [Debye]          3.26976363      16.44108790       0.00331055
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.001708530407075
+
+ OPT| **************************************************************************
+ OPT| Rotational step number                                                   1
+ OPT| Optimization method                                                     SD
+ OPT| Local curvature                                              -0.0129770827
+ OPT| Total rotational force                                        0.0000009748
+ OPT| Rotational force change                                      -0.0000013833
+ OPT| Decrease in rotational force                                           YES
+ OPT| Used time [s]                                                        0.000
+ OPT|
+ OPT| Predicted angle step size                                     0.0240725465
+ OPT| Effective angle step size                                     0.0445990687
+ OPT| Convergence limit for angle step size                         0.0174532925
+ OPT| Angle step size is converged                                            NO
+ OPT| **************************************************************************
+
+ --------------------------
+ OPTIMIZATION STEP:      2
+ --------------------------
+
+ OPT| **************************************************************************
+ OPT| Rotational step number                                                   2
+ OPT| Optimization method                                                     SD
+ OPT| Local curvature                                              -0.0129770230
+ OPT| Total rotational force                                        0.0000009748
+ OPT| Rotational force change                                       0.0000000000
+ OPT| Decrease in rotational force                                            NO
+ OPT| Used time [s]                                                        0.000
+ OPT|
+ OPT| Predicted angle step size                                     0.0099360826
+ OPT| Effective angle step size                                     0.0099360826
+ OPT| Convergence limit for angle step size                         0.0174532925
+ OPT| Angle step size is converged                                           YES
+ OPT| **************************************************************************
+
+ *******************************************************************************
+ ***                    ROTATION OPTIMIZATION COMPLETED                      ***
+ *******************************************************************************
+ DIMER| Correcting gradients for Translation with standard method
+
+ ROT| Rotational analysis information
+ ROT| Principal axes and moments of inertia [a.u.]
+ ROT|                           1                   2                   3
+ ROT| Eigenvalues      2.13931216351E+01   9.04047839257E+01   9.04223964979E+01
+ ROT|      x              0.999999801952      0.000537502846     -0.000327392321
+ ROT|      y              0.000098081455     -0.646939239251     -0.762541547129
+ ROT|      z             -0.000621671191      0.762541363998     -0.646939163845
+ ROT| Number of rotovibrational vectors                                        6
+
+ --------------------------
+ OPTIMIZATION STEP:      2
+ --------------------------
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           1.27578114       6.46860473       0.00124606
+ MM_DIPOLE| Moment [Debye]          3.24271191      16.44155168       0.00316717
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.001680307827546
+ DIMER| Correcting gradients for Translation with standard method
+
+ ROT| Rotational analysis information
+ ROT| Principal axes and moments of inertia [a.u.]
+ ROT|                           1                   2                   3
+ ROT| Eigenvalues      2.13896020981E+01   9.04407914082E+01   9.04585530282E+01
+ ROT|      x              0.999999793869      0.000550776879     -0.000330008831
+ ROT|      y              0.000103879631     -0.645982928072     -0.763351849312
+ ROT|      z             -0.000633616620      0.763351657681     -0.645982852130
+ ROT| Number of rotovibrational vectors                                        6
+
+ *******************************************************************************
+ ***                   2PNT TRANSLATIONAL LINE SEARCH INFO                   ***
+ ***                                                                         ***
+ ***   LOCAL CURVATURE =   -0.012977                                         ***
+ ***   DX (EVALUATED)=    0.009366          DX (THRESHOLD)=    0.250000      ***
+ ***   DX (FITTED   )=    0.662335          DX (ACCEPTED )=    0.250000      ***
+ *******************************************************************************
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           0.91522828       6.47349111       0.00001025
+ MM_DIPOLE| Moment [Debye]          2.32627802      16.45397162       0.00002606
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.000713225331617
+ DIMER| Correcting gradients for Translation with standard method
+
+ ROT| Rotational analysis information
+ ROT| Principal axes and moments of inertia [a.u.]
+ ROT|                           1                   2                   3
+ ROT| Eigenvalues      2.13011648492E+01   9.14249806832E+01   9.14467661673E+01
+ ROT|      x              0.999999517828      0.000899010196     -0.000395126423
+ ROT|      y              0.000255134539     -0.626396848677     -0.779504280215
+ ROT|      z             -0.000948288242      0.779503803549     -0.626396776015
+ ROT| Number of rotovibrational vectors                                        6
+
+ OPT| **************************************************************************
+ OPT| Step number                                                              2
+ OPT| Optimization method                                                     SD
+ OPT| Total energy [hartree]                                        0.0059992251
+ OPT| Effective energy change [hartree]                            -0.0033356139
+ OPT| Decrease in energy                                                     YES
+ OPT| Used time [s]                                                        0.006
+ OPT|
+ OPT| Maximum step size                                             0.2230275096
+ OPT| Convergence limit for maximum step size                       0.0030000000
+ OPT| Maximum step size is converged                                          NO
+ OPT|
+ OPT| RMS step size                                                 0.0510310363
+ OPT| Convergence limit for RMS step size                           0.0015000000
+ OPT| RMS step size is converged                                              NO
+ OPT|
+ OPT| Maximum gradient                                              0.0083554376
+ OPT| Convergence limit for maximum gradient                        0.0004500000
+ OPT| Maximum gradient is converged                                           NO
+ OPT|
+ OPT| RMS gradient                                                  0.0019118119
+ OPT| Convergence limit for RMS gradient                            0.0003000000
+ OPT| RMS gradient is converged                                               NO
+ OPT| **************************************************************************
+ OPT| Estimated peak process memory after this step [MiB]                    590
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           0.91522828       6.47349111       0.00001025
+ MM_DIPOLE| Moment [Debye]          2.32627802      16.45397162       0.00002606
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.000713225331617
+
+ *******************************************************************************
+ ***                        OPTIMIZING DIMER ROTATION                        ***
+ ***                           CONJUGATE GRADIENTS                           ***
+ *******************************************************************************
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           0.91182669       6.47349499       0.00001375
+ MM_DIPOLE| Moment [Debye]          2.31763205      16.45398148       0.00003494
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.000702971419869
+
+ OPT| **************************************************************************
+ OPT| Rotational step number                                                   0
+ OPT| Optimization method                                                     SD
+ OPT| Local curvature                                              -0.0121349439
+ OPT| Total rotational force                                        0.0000027668
+ OPT| Used time [s]                                                        0.000
+ OPT| **************************************************************************
+ OPT| Estimated peak process memory [MiB]                                    590
+
+ --------------------------
+ OPTIMIZATION STEP:      1
+ --------------------------
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           0.91180992       6.47349310       0.00001304
+ MM_DIPOLE| Moment [Debye]          2.31758942      16.45397667       0.00003315
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.000702873307017
+
+ OPT| **************************************************************************
+ OPT| Rotational step number                                                   1
+ OPT| Optimization method                                                     SD
+ OPT| Local curvature                                              -0.0121662637
+ OPT| Total rotational force                                        0.0000011796
+ OPT| Rotational force change                                      -0.0000015872
+ OPT| Decrease in rotational force                                           YES
+ OPT| Used time [s]                                                        0.000
+ OPT|
+ OPT| Predicted angle step size                                     0.0301269907
+ OPT| Effective angle step size                                     0.0427568078
+ OPT| Convergence limit for angle step size                         0.0174532925
+ OPT| Angle step size is converged                                            NO
+ OPT| **************************************************************************
+
+ --------------------------
+ OPTIMIZATION STEP:      2
+ --------------------------
+
+ OPT| **************************************************************************
+ OPT| Rotational step number                                                   2
+ OPT| Optimization method                                                     SD
+ OPT| Local curvature                                              -0.0121662086
+ OPT| Total rotational force                                        0.0000011796
+ OPT| Rotational force change                                       0.0000000000
+ OPT| Decrease in rotational force                                            NO
+ OPT| Used time [s]                                                        0.001
+ OPT|
+ OPT| Predicted angle step size                                     0.0128243134
+ OPT| Effective angle step size                                     0.0128243134
+ OPT| Convergence limit for angle step size                         0.0174532925
+ OPT| Angle step size is converged                                           YES
+ OPT| **************************************************************************
+
+ *******************************************************************************
+ ***                    ROTATION OPTIMIZATION COMPLETED                      ***
+ *******************************************************************************
+ DIMER| Correcting gradients for Translation with standard method
+
+ ROT| Rotational analysis information
+ ROT| Principal axes and moments of inertia [a.u.]
+ ROT|                           1                   2                   3
+ ROT| Eigenvalues      2.13011648492E+01   9.14249806832E+01   9.14467661673E+01
+ ROT|      x              0.999999517828      0.000899010196     -0.000395126423
+ ROT|      y              0.000255134539     -0.626396848677     -0.779504280215
+ ROT|      z             -0.000948288242      0.779503803549     -0.626396776015
+ ROT| Number of rotovibrational vectors                                        6
+
+ --------------------------
+ OPTIMIZATION STEP:      3
+ --------------------------
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           0.90540553       6.47364652      -0.00004859
+ MM_DIPOLE| Moment [Debye]          2.30131108      16.45436662      -0.00012351
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.000689000907958
+ DIMER| Correcting gradients for Translation with standard method
+
+ ROT| Rotational analysis information
+ ROT| Principal axes and moments of inertia [a.u.]
+ ROT|                           1                   2                   3
+ ROT| Eigenvalues      2.12971753639E+01   9.14450822599E+01   9.14669186388E+01
+ ROT|      x              0.999999509723      0.000907857260     -0.000395409142
+ ROT|      y              0.000259543063     -0.625651823409     -0.780102383346
+ ROT|      z             -0.000955610063      0.780101898255     -0.625651752294
+ ROT| Number of rotovibrational vectors                                        6
+
+ *******************************************************************************
+ ***                   2PNT TRANSLATIONAL LINE SEARCH INFO                   ***
+ ***                                                                         ***
+ ***   LOCAL CURVATURE =   -0.012166                                         ***
+ ***   DX (EVALUATED)=    0.006029          DX (THRESHOLD)=    0.250000      ***
+ ***   DX (FITTED   )=    0.483628          DX (ACCEPTED )=    0.250000      ***
+ *******************************************************************************
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           0.50790496       6.47993527      -0.00242990
+ MM_DIPOLE| Moment [Debye]          1.29096551      16.47035103      -0.00617618
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]            0.000052551006232
+ DIMER| Correcting gradients for Translation with standard method
+
+ ROT| Rotational analysis information
+ ROT| Principal axes and moments of inertia [a.u.]
+ ROT|                           1                   2                   3
+ ROT| Eigenvalues      2.11382794409E+01   9.23181224771E+01   9.23422902812E+01
+ ROT|      x              0.999999117538      0.001265886898     -0.000403054169
+ ROT|      y              0.000435405147     -0.598925795905     -0.800804408968
+ ROT|      z             -0.001255127349      0.800803526797     -0.598925818549
+ ROT| Number of rotovibrational vectors                                        6
+
+ OPT| **************************************************************************
+ OPT| Step number                                                              3
+ OPT| Optimization method                                                     SD
+ OPT| Total energy [hartree]                                        0.0030079800
+ OPT| Effective energy change [hartree]                            -0.0029912452
+ OPT| Decrease in energy                                                     YES
+ OPT| Used time [s]                                                        0.007
+ OPT|
+ OPT| Maximum step size                                             0.2112805378
+ OPT| Convergence limit for maximum step size                       0.0030000000
+ OPT| Maximum step size is converged                                          NO
+ OPT|
+ OPT| RMS step size                                                 0.0510310363
+ OPT| Convergence limit for RMS step size                           0.0015000000
+ OPT| RMS step size is converged                                              NO
+ OPT|
+ OPT| Maximum gradient                                              0.0050951072
+ OPT| Convergence limit for maximum gradient                        0.0004500000
+ OPT| Maximum gradient is converged                                           NO
+ OPT|
+ OPT| RMS gradient                                                  0.0012306321
+ OPT| Convergence limit for RMS gradient                            0.0003000000
+ OPT| RMS gradient is converged                                               NO
+ OPT| **************************************************************************
+ OPT| Estimated peak process memory after this step [MiB]                    590
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           0.50790496       6.47993527      -0.00242990
+ MM_DIPOLE| Moment [Debye]          1.29096551      16.47035103      -0.00617618
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]            0.000052551006232
+
+ *******************************************************************************
+ ***                        OPTIMIZING DIMER ROTATION                        ***
+ ***                           CONJUGATE GRADIENTS                           ***
+ *******************************************************************************
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           0.50448049       6.47993646      -0.00242740
+ MM_DIPOLE| Moment [Debye]          1.28226137      16.47035406      -0.00616984
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]            0.000057817655071
+
+ OPT| **************************************************************************
+ OPT| Rotational step number                                                   0
+ OPT| Optimization method                                                     SD
+ OPT| Local curvature                                              -0.0115727250
+ OPT| Total rotational force                                        0.0000029074
+ OPT| Used time [s]                                                        0.000
+ OPT| **************************************************************************
+ OPT| Estimated peak process memory [MiB]                                    590
+
+ --------------------------
+ OPTIMIZATION STEP:      1
+ --------------------------
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           0.50446562       6.47993484      -0.00242646
+ MM_DIPOLE| Moment [Debye]          1.28222359      16.47034994      -0.00616744
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]            0.000057835013506
+
+ OPT| **************************************************************************
+ OPT| Rotational step number                                                   1
+ OPT| Optimization method                                                     SD
+ OPT| Local curvature                                              -0.0116228824
+ OPT| Total rotational force                                        0.0000003318
+ OPT| Rotational force change                                      -0.0000025755
+ OPT| Decrease in rotational force                                           YES
+ OPT| Used time [s]                                                        0.000
+ OPT|
+ OPT| Predicted angle step size                                     0.0331870557
+ OPT| Effective angle step size                                     0.0651100224
+ OPT| Convergence limit for angle step size                         0.0174532925
+ OPT| Angle step size is converged                                            NO
+ OPT| **************************************************************************
+
+ --------------------------
+ OPTIMIZATION STEP:      2
+ --------------------------
+
+ OPT| **************************************************************************
+ OPT| Rotational step number                                                   2
+ OPT| Optimization method                                                     CG
+ OPT| Local curvature                                              -0.0116227157
+ OPT| Total rotational force                                        0.0000003318
+ OPT| Rotational force change                                       0.0000000000
+ OPT| Decrease in rotational force                                            NO
+ OPT| Used time [s]                                                        0.001
+ OPT|
+ OPT| Predicted angle step size                                     0.0037771107
+ OPT| Effective angle step size                                     0.0037771107
+ OPT| Convergence limit for angle step size                         0.0174532925
+ OPT| Angle step size is converged                                           YES
+ OPT| **************************************************************************
+
+ *******************************************************************************
+ ***                    ROTATION OPTIMIZATION COMPLETED                      ***
+ *******************************************************************************
+ DIMER| Correcting gradients for Translation with standard method
+
+ ROT| Rotational analysis information
+ ROT| Principal axes and moments of inertia [a.u.]
+ ROT|                           1                   2                   3
+ ROT| Eigenvalues      2.11382794409E+01   9.23181224771E+01   9.23422902812E+01
+ ROT|      x              0.999999117538      0.001265886898     -0.000403054169
+ ROT|      y              0.000435405147     -0.598925795905     -0.800804408968
+ ROT|      z             -0.001255127349      0.800803526797     -0.598925818549
+ ROT| Number of rotovibrational vectors                                        6
+
+ --------------------------
+ OPTIMIZATION STEP:      4
+ --------------------------
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           0.50279484       6.48006236      -0.00248025
+ MM_DIPOLE| Moment [Debye]          1.27797689      16.47067407      -0.00630416
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]            0.000059107230973
+ DIMER| Correcting gradients for Translation with standard method
+
+ ROT| Rotational analysis information
+ ROT| Principal axes and moments of inertia [a.u.]
+ ROT|                           1                   2                   3
+ ROT| Eigenvalues      2.11329234258E+01   9.23243554039E+01   9.23485394124E+01
+ ROT|      x              0.999999109057      0.001272818828     -0.000402265209
+ ROT|      y              0.000439157927     -0.598270698983     -0.801293939749
+ ROT|      z             -0.001260565501      0.801293049184     -0.598270724926
+ ROT| Number of rotovibrational vectors                                        6
+
+ *******************************************************************************
+ ***                   2PNT TRANSLATIONAL LINE SEARCH INFO                   ***
+ ***                                                                         ***
+ ***   LOCAL CURVATURE =   -0.011623                                         ***
+ ***   DX (EVALUATED)=    0.003038          DX (THRESHOLD)=    0.250000      ***
+ ***   DX (FITTED   )=    0.271586          DX (ACCEPTED )=    0.250000      ***
+ *******************************************************************************
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           0.08740916       6.49039331      -0.00657289
+ MM_DIPOLE| Moment [Debye]          0.22217190      16.49693272      -0.01670661
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]            0.000325197977241
+ DIMER| Correcting gradients for Translation with standard method
+
+ ROT| Rotational analysis information
+ ROT| Principal axes and moments of inertia [a.u.]
+ ROT|                           1                   2                   3
+ ROT| Eigenvalues      2.07025279074E+01   9.28898715628E+01   9.29161538618E+01
+ ROT|      x              0.999998281689      0.001824959889     -0.000325792032
+ ROT|      y              0.000734782322     -0.551540732003     -0.834147637434
+ ROT|      z             -0.001701973555      0.834145964722     -0.551541125233
+ ROT| Number of rotovibrational vectors                                        6
+
+ OPT| **************************************************************************
+ OPT| Step number                                                              4
+ OPT| Optimization method                                                     SD
+ OPT| Total energy [hartree]                                        0.0002865906
+ OPT| Effective energy change [hartree]                            -0.0027213894
+ OPT| Decrease in energy                                                     YES
+ OPT| Used time [s]                                                        0.005
+ OPT|
+ OPT| Maximum step size                                             0.1946665130
+ OPT| Convergence limit for maximum step size                       0.0030000000
+ OPT| Maximum step size is converged                                          NO
+ OPT|
+ OPT| RMS step size                                                 0.0510310363
+ OPT| Convergence limit for RMS step size                           0.0015000000
+ OPT| RMS step size is converged                                              NO
+ OPT|
+ OPT| Maximum gradient                                              0.0023657038
+ OPT| Convergence limit for maximum gradient                        0.0004500000
+ OPT| Maximum gradient is converged                                           NO
+ OPT|
+ OPT| RMS gradient                                                  0.0006201597
+ OPT| Convergence limit for RMS gradient                            0.0003000000
+ OPT| RMS gradient is converged                                               NO
+ OPT| **************************************************************************
+ OPT| Estimated peak process memory after this step [MiB]                    590
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           0.08740916       6.49039331      -0.00657289
+ MM_DIPOLE| Moment [Debye]          0.22217190      16.49693272      -0.01670661
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]            0.000325197977241
+
+ *******************************************************************************
+ ***                        OPTIMIZING DIMER ROTATION                        ***
+ ***                           CONJUGATE GRADIENTS                           ***
+ *******************************************************************************
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           0.08395910       6.49039132      -0.00656854
+ MM_DIPOLE| Moment [Debye]          0.21340272      16.49692767      -0.01669556
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]            0.000325496699414
+
+ OPT| **************************************************************************
+ OPT| Rotational step number                                                   0
+ OPT| Optimization method                                                     SD
+ OPT| Local curvature                                              -0.0113249681
+ OPT| Total rotational force                                        0.0000025957
+ OPT| Used time [s]                                                        0.000
+ OPT| **************************************************************************
+ OPT| Estimated peak process memory [MiB]                                    590
+
+ --------------------------
+ OPTIMIZATION STEP:      1
+ --------------------------
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           0.08395299       6.49038951      -0.00656693
+ MM_DIPOLE| Moment [Debye]          0.21338719      16.49692305      -0.01669147
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]            0.000325494331939
+
+ OPT| **************************************************************************
+ OPT| Rotational step number                                                   1
+ OPT| Optimization method                                                     SD
+ OPT| Local curvature                                              -0.0113600435
+ OPT| Total rotational force                                        0.0000008999
+ OPT| Rotational force change                                      -0.0000016957
+ OPT| Decrease in rotational force                                           YES
+ OPT| Used time [s]                                                        0.000
+ OPT|
+ OPT| Predicted angle step size                                     0.0302845416
+ OPT| Effective angle step size                                     0.0510276140
+ OPT| Convergence limit for angle step size                         0.0174532925
+ OPT| Angle step size is converged                                            NO
+ OPT| **************************************************************************
+
+ --------------------------
+ OPTIMIZATION STEP:      2
+ --------------------------
+
+ OPT| **************************************************************************
+ OPT| Rotational step number                                                   2
+ OPT| Optimization method                                                     CG
+ OPT| Local curvature                                              -0.0113599400
+ OPT| Total rotational force                                        0.0000008999
+ OPT| Rotational force change                                       0.0000000000
+ OPT| Decrease in rotational force                                            NO
+ OPT| Used time [s]                                                        0.001
+ OPT|
+ OPT| Predicted angle step size                                     0.0104786550
+ OPT| Effective angle step size                                     0.0104786550
+ OPT| Convergence limit for angle step size                         0.0174532925
+ OPT| Angle step size is converged                                           YES
+ OPT| **************************************************************************
+
+ *******************************************************************************
+ ***                    ROTATION OPTIMIZATION COMPLETED                      ***
+ *******************************************************************************
+ DIMER| Correcting gradients for Translation with standard method
+
+ ROT| Rotational analysis information
+ ROT| Principal axes and moments of inertia [a.u.]
+ ROT|                           1                   2                   3
+ ROT| Eigenvalues      2.07025279074E+01   9.28898715628E+01   9.29161538618E+01
+ ROT|      x              0.999998281689      0.001824959889     -0.000325792032
+ ROT|      y              0.000734782322     -0.551540732003     -0.834147637434
+ ROT|      z             -0.001701973555      0.834145964722     -0.551541125233
+ ROT| Number of rotovibrational vectors                                        6
+
+ --------------------------
+ OPTIMIZATION STEP:      5
+ --------------------------
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           0.08725654       6.49049099      -0.00661410
+ MM_DIPOLE| Moment [Debye]          0.22178397      16.49718099      -0.01681135
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]            0.000324670279844
+ DIMER| Correcting gradients for Translation with standard method
+
+ ROT| Rotational analysis information
+ ROT| Principal axes and moments of inertia [a.u.]
+ ROT|                           1                   2                   3
+ ROT| Eigenvalues      2.06977920272E+01   9.28907928865E+01   9.29171212200E+01
+ ROT|      x              0.999998267933      0.001832858147     -0.000323669962
+ ROT|      y              0.000739512019     -0.550858332399     -0.834598436824
+ ROT|      z             -0.001707996840      0.834596751885     -0.550858733696
+ ROT| Number of rotovibrational vectors                                        6
+
+ *******************************************************************************
+ ***                   2PNT TRANSLATIONAL LINE SEARCH INFO                   ***
+ ***                                                                         ***
+ ***   LOCAL CURVATURE =   -0.011360                                         ***
+ ***   DX (EVALUATED)=    0.000734          DX (THRESHOLD)=    0.250000      ***
+ ***   DX (FITTED   )=    0.128349          DX (ACCEPTED )=    0.128349      ***
+ *******************************************************************************
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           0.06072328       6.50747202      -0.01377837
+ MM_DIPOLE| Moment [Debye]          0.15434316      16.54034246      -0.03502113
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]            0.000225291279273
+ DIMER| Correcting gradients for Translation with standard method
+
+ ROT| Rotational analysis information
+ ROT| Principal axes and moments of inertia [a.u.]
+ ROT|                           1                   2                   3
+ ROT| Eigenvalues      1.98871344211E+01   9.30588981535E+01   9.30974550222E+01
+ ROT|      x              0.999995204604      0.003096887051      0.000007707739
+ ROT|      y              0.001513429047     -0.486516862043     -0.873669876143
+ ROT|      z             -0.002701906982      0.873665698215     -0.486519215921
+ ROT| Number of rotovibrational vectors                                        6
+
+ OPT| **************************************************************************
+ OPT| Step number                                                              5
+ OPT| Optimization method                                                     CG
+ OPT| Total energy [hartree]                                        0.0008394696
+ OPT| Effective energy change [hartree]                             0.0005528790
+ OPT| Decrease in energy                                                      NO
+ OPT| Used time [s]                                                        0.004
+ OPT|
+ OPT| Maximum step size                                             0.0463663099
+ OPT| Convergence limit for maximum step size                       0.0030000000
+ OPT| Maximum step size is converged                                          NO
+ OPT|
+ OPT| RMS step size                                                 0.0261992297
+ OPT| Convergence limit for RMS step size                           0.0015000000
+ OPT| RMS step size is converged                                              NO
+ OPT|
+ OPT| Maximum gradient                                              0.0002651820
+ OPT| Convergence limit for maximum gradient                        0.0004500000
+ OPT| Maximum gradient is converged                                          YES
+ OPT|
+ OPT| RMS gradient                                                  0.0001498408
+ OPT| Convergence limit for RMS gradient                            0.0003000000
+ OPT| RMS gradient is converged                                              YES
+ OPT| **************************************************************************
+ OPT| Estimated peak process memory after this step [MiB]                    590
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           0.06072328       6.50747202      -0.01377837
+ MM_DIPOLE| Moment [Debye]          0.15434316      16.54034246      -0.03502113
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]            0.000225291279273
+
+ *******************************************************************************
+ ***                        OPTIMIZING DIMER ROTATION                        ***
+ ***                           CONJUGATE GRADIENTS                           ***
+ *******************************************************************************
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           0.05726475       6.50746697      -0.01377132
+ MM_DIPOLE| Moment [Debye]          0.14555245      16.54032964      -0.03500321
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]            0.000225277396696
+
+ OPT| **************************************************************************
+ OPT| Rotational step number                                                   0
+ OPT| Optimization method                                                     SD
+ OPT| Local curvature                                              -0.0114142871
+ OPT| Total rotational force                                        0.0000009460
+ OPT| Used time [s]                                                        0.000
+ OPT| **************************************************************************
+ OPT| Estimated peak process memory [MiB]                                    590
+
+ --------------------------
+ OPTIMIZATION STEP:      1
+ --------------------------
+
+ OPT| **************************************************************************
+ OPT| Rotational step number                                                   1
+ OPT| Optimization method                                                     SD
+ OPT| Local curvature                                              -0.0114142871
+ OPT| Total rotational force                                        0.0000009460
+ OPT| Rotational force change                                       0.0000000000
+ OPT| Decrease in rotational force                                           YES
+ OPT| Used time [s]                                                        0.000
+ OPT|
+ OPT| Predicted angle step size                                     0.0109627135
+ OPT| Effective angle step size                                     0.0109627135
+ OPT| Convergence limit for angle step size                         0.0174532925
+ OPT| Angle step size is converged                                           YES
+ OPT| **************************************************************************
+
+ *******************************************************************************
+ ***                    ROTATION OPTIMIZATION COMPLETED                      ***
+ *******************************************************************************
+ DIMER| Correcting gradients for Translation with standard method
+
+ ROT| Rotational analysis information
+ ROT| Principal axes and moments of inertia [a.u.]
+ ROT|                           1                   2                   3
+ ROT| Eigenvalues      1.98871344211E+01   9.30588981535E+01   9.30974550222E+01
+ ROT|      x              0.999995204604      0.003096887051      0.000007707739
+ ROT|      y              0.001513429047     -0.486516862043     -0.873669876143
+ ROT|      z             -0.002701906982      0.873665698215     -0.486519215921
+ ROT| Number of rotovibrational vectors                                        6
+
+ --------------------------
+ OPTIMIZATION STEP:      6
+ --------------------------
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           0.06071658       6.50752998      -0.01379882
+ MM_DIPOLE| Moment [Debye]          0.15432614      16.54048979      -0.03507309
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]            0.000224272133975
+ DIMER| Correcting gradients for Translation with standard method
+
+ ROT| Rotational analysis information
+ ROT| Principal axes and moments of inertia [a.u.]
+ ROT|                           1                   2                   3
+ ROT| Eigenvalues      1.98823339868E+01   9.30603295180E+01   9.30990926175E+01
+ ROT|      x              0.999995154941      0.003112867353      0.000012329351
+ ROT|      y              0.001524076439     -0.486141722813     -0.873878654352
+ ROT|      z             -0.002714274522      0.873874439149     -0.486144111675
+ ROT| Number of rotovibrational vectors                                        6
+
+ *******************************************************************************
+ ***                   2PNT TRANSLATIONAL LINE SEARCH INFO                   ***
+ ***                                                                         ***
+ ***   LOCAL CURVATURE =   -0.011414                                         ***
+ ***   DX (EVALUATED)=    0.001009          DX (THRESHOLD)=    0.250000      ***
+ ***   DX (FITTED   )=   -0.329861          DX (ACCEPTED )=   -0.250000      ***
+ *******************************************************************************
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           0.06238324       6.49310653      -6.47157571
+ MM_DIPOLE| Moment [Debye]          0.15856236      16.50382903     -16.44910315
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]            0.000378499426116
+ DIMER| Correcting gradients for Translation with standard method
+
+ ROT| Rotational analysis information
+ ROT| Principal axes and moments of inertia [a.u.]
+ ROT|                           1                   2                   3
+ ROT| Eigenvalues      2.11326653050E+01   9.27163708464E+01   9.27490871478E+01
+ ROT|      x              0.999999226190      0.001208375778     -0.000295714744
+ ROT|      y             -0.001171284410      0.834438352931     -0.551100048313
+ ROT|      z              0.000419180226     -0.551099968233     -0.834439122586
+ ROT| Number of rotovibrational vectors                                        6
+
+ OPT| **************************************************************************
+ OPT| Step number                                                              6
+ OPT| Optimization method                                                     SD
+ OPT| Total energy [hartree]                                        0.0002034386
+ OPT| Effective energy change [hartree]                            -0.0006360310
+ OPT| Decrease in energy                                                     YES
+ OPT| Used time [s]                                                        0.004
+ OPT|
+ OPT| Maximum step size                                             0.0895011659
+ OPT| Convergence limit for maximum step size                       0.0030000000
+ OPT| Maximum step size is converged                                          NO
+ OPT|
+ OPT| RMS step size                                                 0.0510310363
+ OPT| Convergence limit for RMS step size                           0.0015000000
+ OPT| RMS step size is converged                                              NO
+ OPT|
+ OPT| Maximum gradient                                              0.0003611225
+ OPT| Convergence limit for maximum gradient                        0.0004500000
+ OPT| Maximum gradient is converged                                          YES
+ OPT|
+ OPT| RMS gradient                                                  0.0002059018
+ OPT| Convergence limit for RMS gradient                            0.0003000000
+ OPT| RMS gradient is converged                                              YES
+ OPT| **************************************************************************
+ OPT| Estimated peak process memory after this step [MiB]                    590
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           0.06238324       6.49310653      -6.47157571
+ MM_DIPOLE| Moment [Debye]          0.15856236      16.50382903     -16.44910315
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]            0.000378499426116
+
+ *******************************************************************************
+ ***                        OPTIMIZING DIMER ROTATION                        ***
+ ***                           CONJUGATE GRADIENTS                           ***
+ *******************************************************************************
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           0.05892471       6.49310148      -6.47156866
+ MM_DIPOLE| Moment [Debye]          0.14977165      16.50381621     -16.44908523
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]            0.000378517541583
+
+ OPT| **************************************************************************
+ OPT| Rotational step number                                                   0
+ OPT| Optimization method                                                     SD
+ OPT| Local curvature                                              -0.0114778294
+ OPT| Total rotational force                                        0.0000009933
+ OPT| Used time [s]                                                        0.000
+ OPT| **************************************************************************
+ OPT| Estimated peak process memory [MiB]                                    590
+
+ --------------------------
+ OPTIMIZATION STEP:      1
+ --------------------------
+
+ OPT| **************************************************************************
+ OPT| Rotational step number                                                   1
+ OPT| Optimization method                                                     SD
+ OPT| Local curvature                                              -0.0114778294
+ OPT| Total rotational force                                        0.0000009933
+ OPT| Rotational force change                                       0.0000000000
+ OPT| Decrease in rotational force                                           YES
+ OPT| Used time [s]                                                        0.000
+ OPT|
+ OPT| Predicted angle step size                                     0.0114473563
+ OPT| Effective angle step size                                     0.0114473563
+ OPT| Convergence limit for angle step size                         0.0174532925
+ OPT| Angle step size is converged                                           YES
+ OPT| **************************************************************************
+
+ *******************************************************************************
+ ***                    ROTATION OPTIMIZATION COMPLETED                      ***
+ *******************************************************************************
+ DIMER| Correcting gradients for Translation with standard method
+
+ ROT| Rotational analysis information
+ ROT| Principal axes and moments of inertia [a.u.]
+ ROT|                           1                   2                   3
+ ROT| Eigenvalues      2.11326653050E+01   9.27163708464E+01   9.27490871478E+01
+ ROT|      x              0.999999226190      0.001208375778     -0.000295714744
+ ROT|      y             -0.001171284410      0.834438352931     -0.551100048313
+ ROT|      z              0.000419180226     -0.551099968233     -0.834439122586
+ ROT| Number of rotovibrational vectors                                        6
+
+ --------------------------
+ OPTIMIZATION STEP:      7
+ --------------------------
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           0.06231280       6.49327720      -6.47164600
+ MM_DIPOLE| Moment [Debye]          0.15838333      16.50426285     -16.44928181
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]            0.000376729334149
+ DIMER| Correcting gradients for Translation with standard method
+
+ ROT| Rotational analysis information
+ ROT| Principal axes and moments of inertia [a.u.]
+ ROT|                           1                   2                   3
+ ROT| Eigenvalues      2.11194094868E+01   9.27214453249E+01   9.27540284171E+01
+ ROT|      x              0.999999236993      0.001198442163     -0.000299582750
+ ROT|      y             -0.001165228767      0.834574918267     -0.550893227442
+ ROT|      z              0.000410189422     -0.550893156189     -0.834575677940
+ ROT| Number of rotovibrational vectors                                        6
+
+ *******************************************************************************
+ ***                   2PNT TRANSLATIONAL LINE SEARCH INFO                   ***
+ ***                                                                         ***
+ ***   LOCAL CURVATURE =   -0.011478                                         ***
+ ***   DX (EVALUATED)=    0.001932          DX (THRESHOLD)=    0.250000      ***
+ ***   DX (FITTED   )=    0.007440          DX (ACCEPTED )=    0.007440      ***
+ *******************************************************************************
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           0.06211205       6.49376365      -6.47184633
+ MM_DIPOLE| Moment [Debye]          0.15787307      16.50549927     -16.44979100
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]            0.000371789457038
+ DIMER| Correcting gradients for Translation with standard method
+
+ ROT| Rotational analysis information
+ ROT| Principal axes and moments of inertia [a.u.]
+ ROT|                           1                   2                   3
+ ROT| Eigenvalues      2.10816552501E+01   9.27359342493E+01   9.27681411120E+01
+ ROT|      x              0.999999267176      0.001170105535     -0.000310644889
+ ROT|      y             -0.001147941783      0.834958295588     -0.550312026816
+ ROT|      z              0.000384547622     -0.550311980136     -0.834959026924
+ ROT| Number of rotovibrational vectors                                        6
+
+ OPT| **************************************************************************
+ OPT| Step number                                                              7
+ OPT| Optimization method                                                     CG
+ OPT| Total energy [hartree]                                        0.0008832391
+ OPT| Effective energy change [hartree]                             0.0006798004
+ OPT| Decrease in energy                                                      NO
+ OPT| Used time [s]                                                        0.003
+ OPT|
+ OPT| Maximum step size                                             0.0031947760
+ OPT| Convergence limit for maximum step size                       0.0030000000
+ OPT| Maximum step size is converged                                          NO
+ OPT|
+ OPT| RMS step size                                                 0.0015186187
+ OPT| Convergence limit for RMS step size                           0.0015000000
+ OPT| RMS step size is converged                                              NO
+ OPT|
+ OPT| Maximum gradient                                              0.0008297878
+ OPT| Convergence limit for maximum gradient                        0.0004500000
+ OPT| Maximum gradient is converged                                           NO
+ OPT|
+ OPT| RMS gradient                                                  0.0003944349
+ OPT| Convergence limit for RMS gradient                            0.0003000000
+ OPT| RMS gradient is converged                                               NO
+ OPT| **************************************************************************
+ OPT| Estimated peak process memory after this step [MiB]                    590
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           0.06211205       6.49376365      -6.47184633
+ MM_DIPOLE| Moment [Debye]          0.15787307      16.50549927     -16.44979100
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]            0.000371789457038
+
+ *******************************************************************************
+ ***                        OPTIMIZING DIMER ROTATION                        ***
+ ***                           CONJUGATE GRADIENTS                           ***
+ *******************************************************************************
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           0.05865352       6.49375860      -6.47183928
+ MM_DIPOLE| Moment [Debye]          0.14908236      16.50548645     -16.44977308
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]            0.000371803656099
+
+ OPT| **************************************************************************
+ OPT| Rotational step number                                                   0
+ OPT| Optimization method                                                     SD
+ OPT| Local curvature                                              -0.0114707013
+ OPT| Total rotational force                                        0.0000009886
+ OPT| Used time [s]                                                        0.000
+ OPT| **************************************************************************
+ OPT| Estimated peak process memory [MiB]                                    590
+
+ --------------------------
+ OPTIMIZATION STEP:      1
+ --------------------------
+
+ OPT| **************************************************************************
+ OPT| Rotational step number                                                   1
+ OPT| Optimization method                                                     SD
+ OPT| Local curvature                                              -0.0114707013
+ OPT| Total rotational force                                        0.0000009886
+ OPT| Rotational force change                                       0.0000000000
+ OPT| Decrease in rotational force                                           YES
+ OPT| Used time [s]                                                        0.000
+ OPT|
+ OPT| Predicted angle step size                                     0.0113996609
+ OPT| Effective angle step size                                     0.0113996609
+ OPT| Convergence limit for angle step size                         0.0174532925
+ OPT| Angle step size is converged                                           YES
+ OPT| **************************************************************************
+
+ *******************************************************************************
+ ***                    ROTATION OPTIMIZATION COMPLETED                      ***
+ *******************************************************************************
+ DIMER| Correcting gradients for Translation with standard method
+
+ ROT| Rotational analysis information
+ ROT| Principal axes and moments of inertia [a.u.]
+ ROT|                           1                   2                   3
+ ROT| Eigenvalues      2.10816552501E+01   9.27359342493E+01   9.27681411120E+01
+ ROT|      x              0.999999267176      0.001170105535     -0.000310644889
+ ROT|      y             -0.001147941783      0.834958295588     -0.550312026816
+ ROT|      z              0.000384547622     -0.550311980136     -0.834959026924
+ ROT| Number of rotovibrational vectors                                        6
+
+ --------------------------
+ OPTIMIZATION STEP:      8
+ --------------------------
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           0.06205851       6.49385079      -6.47188648
+ MM_DIPOLE| Moment [Debye]          0.15773699      16.50572075     -16.44989306
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]            0.000370487454502
+ DIMER| Correcting gradients for Translation with standard method
+
+ ROT| Rotational analysis information
+ ROT| Principal axes and moments of inertia [a.u.]
+ ROT|                           1                   2                   3
+ ROT| Eigenvalues      2.10758399655E+01   9.27389129271E+01   9.27712135928E+01
+ ROT|      x              0.999999254935      0.001181493401     -0.000306925319
+ ROT|      y             -0.001156016329      0.835815700375     -0.549008905787
+ ROT|      z              0.000392117398     -0.549008851550     -0.835816443463
+ ROT| Number of rotovibrational vectors                                        6
+
+ *******************************************************************************
+ ***                   2PNT TRANSLATIONAL LINE SEARCH INFO                   ***
+ ***                                                                         ***
+ ***   LOCAL CURVATURE =   -0.011471                                         ***
+ ***   DX (EVALUATED)=    0.001114          DX (THRESHOLD)=    0.250000      ***
+ ***   DX (FITTED   )=    0.144954          DX (ACCEPTED )=    0.144954      ***
+ *******************************************************************************
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           0.05514239       6.50510660      -6.47707291
+ MM_DIPOLE| Moment [Debye]          0.14015796      16.53433018     -16.46307564
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]            0.000271215751030
+ DIMER| Correcting gradients for Translation with standard method
+
+ ROT| Rotational analysis information
+ ROT| Principal axes and moments of inertia [a.u.]
+ ROT|                           1                   2                   3
+ ROT| Eigenvalues      2.03349537450E+01   9.31372864627E+01   9.31858960448E+01
+ ROT|      x              0.999996535469      0.002619854833      0.000255755077
+ ROT|      y             -0.002227461399      0.893967235806     -0.448126789783
+ ROT|      z              0.001402663795     -0.448124667549     -0.893969974254
+ ROT| Number of rotovibrational vectors                                        6
+
+ OPT| **************************************************************************
+ OPT| Step number                                                              8
+ OPT| Optimization method                                                     CG
+ OPT| Total energy [hartree]                                        0.0002269548
+ OPT| Effective energy change [hartree]                            -0.0006562843
+ OPT| Decrease in energy                                                      NO
+ OPT| Used time [s]                                                        0.004
+ OPT|
+ OPT| Maximum step size                                             0.0732536904
+ OPT| Convergence limit for maximum step size                       0.0030000000
+ OPT| Maximum step size is converged                                          NO
+ OPT|
+ OPT| RMS step size                                                 0.0295886635
+ OPT| Convergence limit for RMS step size                           0.0015000000
+ OPT| RMS step size is converged                                              NO
+ OPT|
+ OPT| Maximum gradient                                              0.0005627306
+ OPT| Convergence limit for maximum gradient                        0.0004500000
+ OPT| Maximum gradient is converged                                           NO
+ OPT|
+ OPT| RMS gradient                                                  0.0002272984
+ OPT| Convergence limit for RMS gradient                            0.0003000000
+ OPT| RMS gradient is converged                                              YES
+ OPT| **************************************************************************
+ OPT| Estimated peak process memory after this step [MiB]                    590
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           0.05514239       6.50510660      -6.47707291
+ MM_DIPOLE| Moment [Debye]          0.14015796      16.53433018     -16.46307564
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]            0.000271215751030
+
+ *******************************************************************************
+ ***                        OPTIMIZING DIMER ROTATION                        ***
+ ***                           CONJUGATE GRADIENTS                           ***
+ *******************************************************************************
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           0.05168386       6.50510156      -6.47706586
+ MM_DIPOLE| Moment [Debye]          0.13136725      16.53431735     -16.46305771
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]            0.000271136841747
+
+ OPT| **************************************************************************
+ OPT| Rotational step number                                                   0
+ OPT| Optimization method                                                     SD
+ OPT| Local curvature                                              -0.0112953509
+ OPT| Total rotational force                                        0.0000010673
+ OPT| Used time [s]                                                        0.000
+ OPT| **************************************************************************
+ OPT| Estimated peak process memory [MiB]                                    590
+
+ --------------------------
+ OPTIMIZATION STEP:      1
+ --------------------------
+
+ OPT| **************************************************************************
+ OPT| Rotational step number                                                   1
+ OPT| Optimization method                                                     SD
+ OPT| Local curvature                                              -0.0112953509
+ OPT| Total rotational force                                        0.0000010673
+ OPT| Rotational force change                                       0.0000000000
+ OPT| Decrease in rotational force                                           YES
+ OPT| Used time [s]                                                        0.000
+ OPT|
+ OPT| Predicted angle step size                                     0.0124979548
+ OPT| Effective angle step size                                     0.0124979548
+ OPT| Convergence limit for angle step size                         0.0174532925
+ OPT| Angle step size is converged                                           YES
+ OPT| **************************************************************************
+
+ *******************************************************************************
+ ***                    ROTATION OPTIMIZATION COMPLETED                      ***
+ *******************************************************************************
+ DIMER| Correcting gradients for Translation with standard method
+
+ ROT| Rotational analysis information
+ ROT| Principal axes and moments of inertia [a.u.]
+ ROT|                           1                   2                   3
+ ROT| Eigenvalues      2.03349537450E+01   9.31372864627E+01   9.31858960448E+01
+ ROT|      x              0.999996535469      0.002619854833      0.000255755077
+ ROT|      y             -0.002227461399      0.893967235806     -0.448126789783
+ ROT|      z              0.001402663795     -0.448124667549     -0.893969974254
+ ROT| Number of rotovibrational vectors                                        6
+
+ --------------------------
+ OPTIMIZATION STEP:      9
+ --------------------------
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           0.05516189       6.50524718      -6.47713917
+ MM_DIPOLE| Moment [Debye]          0.14020753      16.53468749     -16.46324406
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]            0.000269725927678
+ DIMER| Correcting gradients for Translation with standard method
+
+ ROT| Rotational analysis information
+ ROT| Principal axes and moments of inertia [a.u.]
+ ROT|                           1                   2                   3
+ ROT| Eigenvalues      2.03265901483E+01   9.31397320836E+01   9.31887135733E+01
+ ROT|      x              0.999996475509      0.002641733369      0.000264979758
+ ROT|      y             -0.002244178941      0.894374830478     -0.447312671706
+ ROT|      z              0.001418672037     -0.447310500495     -0.894377606784
+ ROT| Number of rotovibrational vectors                                        6
+
+ *******************************************************************************
+ ***                   2PNT TRANSLATIONAL LINE SEARCH INFO                   ***
+ ***                                                                         ***
+ ***   LOCAL CURVATURE =   -0.011295                                         ***
+ ***   DX (EVALUATED)=    0.001550          DX (THRESHOLD)=    0.250000      ***
+ ***   DX (FITTED   )=    0.010157          DX (ACCEPTED )=    0.010157      ***
+ *******************************************************************************
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           0.05527018       6.50602767      -6.47750707
+ MM_DIPOLE| Moment [Debye]          0.14048278      16.53667130     -16.46417917
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]            0.000261321690701
+ DIMER| Correcting gradients for Translation with standard method
+
+ ROT| Rotational analysis information
+ ROT| Principal axes and moments of inertia [a.u.]
+ ROT|                           1                   2                   3
+ ROT| Eigenvalues      2.02802324198E+01   9.31533416903E+01   9.32044225867E+01
+ ROT|      x              0.999996133577      0.002762857962      0.000315352078
+ ROT|      y             -0.002336811367      0.896386198770     -0.443267776820
+ ROT|      z              0.001507363156     -0.443265326041     -0.896389189240
+ ROT| Number of rotovibrational vectors                                        6
+
+ OPT| **************************************************************************
+ OPT| Step number                                                              9
+ OPT| Optimization method                                                     CG
+ OPT| Total energy [hartree]                                        0.0009900404
+ OPT| Effective energy change [hartree]                             0.0007630856
+ OPT| Decrease in energy                                                      NO
+ OPT| Used time [s]                                                        0.003
+ OPT|
+ OPT| Maximum step size                                             0.0034487805
+ OPT| Convergence limit for maximum step size                       0.0030000000
+ OPT| Maximum step size is converged                                          NO
+ OPT|
+ OPT| RMS step size                                                 0.0020733700
+ OPT| Convergence limit for RMS step size                           0.0015000000
+ OPT| RMS step size is converged                                              NO
+ OPT|
+ OPT| Maximum gradient                                              0.0005263635
+ OPT| Convergence limit for maximum gradient                        0.0004500000
+ OPT| Maximum gradient is converged                                           NO
+ OPT|
+ OPT| RMS gradient                                                  0.0003164441
+ OPT| Convergence limit for RMS gradient                            0.0003000000
+ OPT| RMS gradient is converged                                               NO
+ OPT| **************************************************************************
+ OPT| Estimated peak process memory after this step [MiB]                    590
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           0.05527018       6.50602767      -6.47750707
+ MM_DIPOLE| Moment [Debye]          0.14048278      16.53667130     -16.46417917
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]            0.000261321690701
+
+ *******************************************************************************
+ ***                        OPTIMIZING DIMER ROTATION                        ***
+ ***                           CONJUGATE GRADIENTS                           ***
+ *******************************************************************************
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           0.05181165       6.50602263      -6.47750002
+ MM_DIPOLE| Moment [Debye]          0.13169207      16.53665848     -16.46416124
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]            0.000261244555119
+
+ OPT| **************************************************************************
+ OPT| Rotational step number                                                   0
+ OPT| Optimization method                                                     SD
+ OPT| Local curvature                                              -0.0112948755
+ OPT| Total rotational force                                        0.0000010811
+ OPT| Used time [s]                                                        0.000
+ OPT| **************************************************************************
+ OPT| Estimated peak process memory [MiB]                                    590
+
+ --------------------------
+ OPTIMIZATION STEP:      1
+ --------------------------
+
+ OPT| **************************************************************************
+ OPT| Rotational step number                                                   1
+ OPT| Optimization method                                                     SD
+ OPT| Local curvature                                              -0.0112948755
+ OPT| Total rotational force                                        0.0000010811
+ OPT| Rotational force change                                       0.0000000000
+ OPT| Decrease in rotational force                                           YES
+ OPT| Used time [s]                                                        0.000
+ OPT|
+ OPT| Predicted angle step size                                     0.0126598636
+ OPT| Effective angle step size                                     0.0126598636
+ OPT| Convergence limit for angle step size                         0.0174532925
+ OPT| Angle step size is converged                                           YES
+ OPT| **************************************************************************
+
+ *******************************************************************************
+ ***                    ROTATION OPTIMIZATION COMPLETED                      ***
+ *******************************************************************************
+ DIMER| Correcting gradients for Translation with standard method
+
+ ROT| Rotational analysis information
+ ROT| Principal axes and moments of inertia [a.u.]
+ ROT|                           1                   2                   3
+ ROT| Eigenvalues      2.02802324198E+01   9.31533416903E+01   9.32044225867E+01
+ ROT|      x              0.999996133577      0.002762857962      0.000315352078
+ ROT|      y             -0.002336811367      0.896386198770     -0.443267776820
+ ROT|      z              0.001507363156     -0.443265326041     -0.896389189240
+ ROT| Number of rotovibrational vectors                                        6
+
+ --------------------------
+ OPTIMIZATION STEP:     10
+ --------------------------
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           0.05532934       6.50610468      -6.47754430
+ MM_DIPOLE| Moment [Debye]          0.14063315      16.53686705     -16.46427381
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]            0.000259901190811
+ DIMER| Correcting gradients for Translation with standard method
+
+ ROT| Rotational analysis information
+ ROT| Principal axes and moments of inertia [a.u.]
+ ROT|                           1                   2                   3
+ ROT| Eigenvalues      2.02759833599E+01   9.31533748728E+01   9.32047473854E+01
+ ROT|      x              0.999996090771      0.002777599985      0.000321529134
+ ROT|      y             -0.002348058399      0.896610925697     -0.442812979193
+ ROT|      z              0.001518243859     -0.442810493167     -0.896613942607
+ ROT| Number of rotovibrational vectors                                        6
+
+ *******************************************************************************
+ ***                   2PNT TRANSLATIONAL LINE SEARCH INFO                   ***
+ ***                                                                         ***
+ ***   LOCAL CURVATURE =   -0.011295                                         ***
+ ***   DX (EVALUATED)=    0.001213          DX (THRESHOLD)=    0.250000      ***
+ ***   DX (FITTED   )=   -4.300594          DX (ACCEPTED )=   -0.250000      ***
+ *******************************************************************************
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           0.04308240       6.49016221      -0.00697288
+ MM_DIPOLE| Moment [Debye]          0.10950452      16.49634533      -0.01772330
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]            0.000540450814485
+ DIMER| Correcting gradients for Translation with standard method
+
+ ROT| Rotational analysis information
+ ROT| Principal axes and moments of inertia [a.u.]
+ ROT|                           1                   2                   3
+ ROT| Eigenvalues      2.11959320105E+01   9.31679847798E+01   9.32013149120E+01
+ ROT|      x              0.999999431030      0.001026954331     -0.000288626588
+ ROT|      y              0.000262607685     -0.499236076358     -0.866465966499
+ ROT|      z             -0.001033913782      0.866465397709     -0.499236061993
+ ROT| Number of rotovibrational vectors                                        6
+
+ OPT| **************************************************************************
+ OPT| Step number                                                             10
+ OPT| Optimization method                                                     CG
+ OPT| Total energy [hartree]                                        0.0010785735
+ OPT| Effective energy change [hartree]                             0.0000885331
+ OPT| Decrease in energy                                                      NO
+ OPT| Used time [s]                                                        0.003
+ OPT|
+ OPT| Maximum step size                                             0.0810348250
+ OPT| Convergence limit for maximum step size                       0.0030000000
+ OPT| Maximum step size is converged                                          NO
+ OPT|
+ OPT| RMS step size                                                 0.0510310363
+ OPT| Convergence limit for RMS step size                           0.0015000000
+ OPT| RMS step size is converged                                              NO
+ OPT|
+ OPT| Maximum gradient                                              0.0003933405
+ OPT| Convergence limit for maximum gradient                        0.0004500000
+ OPT| Maximum gradient is converged                                          YES
+ OPT|
+ OPT| RMS gradient                                                  0.0002477031
+ OPT| Convergence limit for RMS gradient                            0.0003000000
+ OPT| RMS gradient is converged                                              YES
+ OPT| **************************************************************************
+ OPT| Estimated peak process memory after this step [MiB]                    590
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           0.04308240       6.49016221      -0.00697288
+ MM_DIPOLE| Moment [Debye]          0.10950452      16.49634533      -0.01772330
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]            0.000540450814485
+
+ *******************************************************************************
+ ***                        OPTIMIZING DIMER ROTATION                        ***
+ ***                           CONJUGATE GRADIENTS                           ***
+ *******************************************************************************
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           0.03962387       6.49015717      -0.00696583
+ MM_DIPOLE| Moment [Debye]          0.10071381      16.49633250      -0.01770538
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]            0.000540212112796
+
+ OPT| **************************************************************************
+ OPT| Rotational step number                                                   0
+ OPT| Optimization method                                                     SD
+ OPT| Local curvature                                              -0.0110969179
+ OPT| Total rotational force                                        0.0000008893
+ OPT| Used time [s]                                                        0.000
+ OPT| **************************************************************************
+ OPT| Estimated peak process memory [MiB]                                    590
+
+ --------------------------
+ OPTIMIZATION STEP:      1
+ --------------------------
+
+ OPT| **************************************************************************
+ OPT| Rotational step number                                                   1
+ OPT| Optimization method                                                     SD
+ OPT| Local curvature                                              -0.0110969179
+ OPT| Total rotational force                                        0.0000008893
+ OPT| Rotational force change                                       0.0000000000
+ OPT| Decrease in rotational force                                           YES
+ OPT| Used time [s]                                                        0.000
+ OPT|
+ OPT| Predicted angle step size                                     0.0106003318
+ OPT| Effective angle step size                                     0.0106003318
+ OPT| Convergence limit for angle step size                         0.0174532925
+ OPT| Angle step size is converged                                           YES
+ OPT| **************************************************************************
+
+ *******************************************************************************
+ ***                    ROTATION OPTIMIZATION COMPLETED                      ***
+ *******************************************************************************
+ DIMER| Correcting gradients for Translation with standard method
+
+ ROT| Rotational analysis information
+ ROT| Principal axes and moments of inertia [a.u.]
+ ROT|                           1                   2                   3
+ ROT| Eigenvalues      2.11959320105E+01   9.31679847798E+01   9.32013149120E+01
+ ROT|      x              0.999999431030      0.001026954331     -0.000288626588
+ ROT|      y              0.000262607685     -0.499236076358     -0.866465966499
+ ROT|      z             -0.001033913782      0.866465397709     -0.499236061993
+ ROT| Number of rotovibrational vectors                                        6
+
+ --------------------------
+ OPTIMIZATION STEP:     11
+ --------------------------
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           0.04333397       6.49025440      -0.00701300
+ MM_DIPOLE| Moment [Debye]          0.11014397      16.49657963      -0.01782526
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]            0.000536161000566
+ DIMER| Correcting gradients for Translation with standard method
+
+ ROT| Rotational analysis information
+ ROT| Principal axes and moments of inertia [a.u.]
+ ROT|                           1                   2                   3
+ ROT| Eigenvalues      2.11932411048E+01   9.31658579118E+01   9.31992061917E+01
+ ROT|      x              0.999999427503      0.001030562624     -0.000287982647
+ ROT|      y              0.000264594940     -0.498925074351     -0.866645083165
+ ROT|      z             -0.001036813794      0.866644510814     -0.498925061400
+ ROT| Number of rotovibrational vectors                                        6
+
+ *******************************************************************************
+ ***                   2PNT TRANSLATIONAL LINE SEARCH INFO                   ***
+ ***                                                                         ***
+ ***   LOCAL CURVATURE =   -0.011097                                         ***
+ ***   DX (EVALUATED)=    0.002083          DX (THRESHOLD)=    0.250000      ***
+ ***   DX (FITTED   )=    0.200708          DX (ACCEPTED )=    0.200708      ***
+ *******************************************************************************
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           0.06732323       6.49904468      -0.01083790
+ MM_DIPOLE| Moment [Debye]          0.17111856      16.51892230      -0.02754719
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]            0.000340271584648
+ DIMER| Correcting gradients for Translation with standard method
+
+ ROT| Rotational analysis information
+ ROT| Principal axes and moments of inertia [a.u.]
+ ROT|                           1                   2                   3
+ ROT| Eigenvalues      2.09380366338E+01   9.30019530888E+01   9.30375659454E+01
+ ROT|      x              0.999999112771      0.001310351841     -0.000239654665
+ ROT|      y              0.000410630394     -0.474378706379     -0.880320779214
+ ROT|      z             -0.001267217024      0.880319899759     -0.474378823567
+ ROT| Number of rotovibrational vectors                                        6
+
+ OPT| **************************************************************************
+ OPT| Step number                                                             11
+ OPT| Optimization method                                                     SD
+ OPT| Total energy [hartree]                                       -0.0001243970
+ OPT| Effective energy change [hartree]                            -0.0012029705
+ OPT| Decrease in energy                                                     YES
+ OPT| Used time [s]                                                        0.003
+ OPT|
+ OPT| Maximum step size                                             0.1253878837
+ OPT| Convergence limit for maximum step size                       0.0030000000
+ OPT| Maximum step size is converged                                          NO
+ OPT|
+ OPT| RMS step size                                                 0.0409693051
+ OPT| Convergence limit for RMS step size                           0.0015000000
+ OPT| RMS step size is converged                                              NO
+ OPT|
+ OPT| Maximum gradient                                              0.0013013023
+ OPT| Convergence limit for maximum gradient                        0.0004500000
+ OPT| Maximum gradient is converged                                           NO
+ OPT|
+ OPT| RMS gradient                                                  0.0004251882
+ OPT| Convergence limit for RMS gradient                            0.0003000000
+ OPT| RMS gradient is converged                                               NO
+ OPT| **************************************************************************
+ OPT| Estimated peak process memory after this step [MiB]                    590
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           0.06732323       6.49904468      -0.01083790
+ MM_DIPOLE| Moment [Debye]          0.17111856      16.51892230      -0.02754719
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]            0.000340271584648
+
+ *******************************************************************************
+ ***                        OPTIMIZING DIMER ROTATION                        ***
+ ***                           CONJUGATE GRADIENTS                           ***
+ *******************************************************************************
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           0.06386469       6.49903963      -0.01083085
+ MM_DIPOLE| Moment [Debye]          0.16232785      16.51890948      -0.02752927
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]            0.000340338299861
+
+ OPT| **************************************************************************
+ OPT| Rotational step number                                                   0
+ OPT| Optimization method                                                     SD
+ OPT| Local curvature                                              -0.0113886485
+ OPT| Total rotational force                                        0.0000008958
+ OPT| Used time [s]                                                        0.000
+ OPT| **************************************************************************
+ OPT| Estimated peak process memory [MiB]                                    590
+
+ --------------------------
+ OPTIMIZATION STEP:      1
+ --------------------------
+
+ OPT| **************************************************************************
+ OPT| Rotational step number                                                   1
+ OPT| Optimization method                                                     SD
+ OPT| Local curvature                                              -0.0113886485
+ OPT| Total rotational force                                        0.0000008958
+ OPT| Rotational force change                                       0.0000000000
+ OPT| Decrease in rotational force                                           YES
+ OPT| Used time [s]                                                        0.000
+ OPT|
+ OPT| Predicted angle step size                                     0.0104043647
+ OPT| Effective angle step size                                     0.0104043647
+ OPT| Convergence limit for angle step size                         0.0174532925
+ OPT| Angle step size is converged                                           YES
+ OPT| **************************************************************************
+
+ *******************************************************************************
+ ***                    ROTATION OPTIMIZATION COMPLETED                      ***
+ *******************************************************************************
+ DIMER| Correcting gradients for Translation with standard method
+
+ ROT| Rotational analysis information
+ ROT| Principal axes and moments of inertia [a.u.]
+ ROT|                           1                   2                   3
+ ROT| Eigenvalues      2.09380366338E+01   9.30019530888E+01   9.30375659454E+01
+ ROT|      x              0.999999112771      0.001310351841     -0.000239654665
+ ROT|      y              0.000410630394     -0.474378706379     -0.880320779214
+ ROT|      z             -0.001267217024      0.880319899759     -0.474378823567
+ ROT| Number of rotovibrational vectors                                        6
+
+ --------------------------
+ OPTIMIZATION STEP:     12
+ --------------------------
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           0.06728891       6.49913520      -0.01087490
+ MM_DIPOLE| Moment [Debye]          0.17103133      16.51915238      -0.02764125
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]            0.000339607482575
+ DIMER| Correcting gradients for Translation with standard method
+
+ ROT| Rotational analysis information
+ ROT| Principal axes and moments of inertia [a.u.]
+ ROT|                           1                   2                   3
+ ROT| Eigenvalues      2.09317543689E+01   9.30037836672E+01   9.30394547906E+01
+ ROT|      x              0.999999100500      0.001320118072     -0.000237248781
+ ROT|      y              0.000416701384     -0.473909149715     -0.880573644948
+ ROT|      z             -0.001274895550      0.880572754010     -0.473909273529
+ ROT| Number of rotovibrational vectors                                        6
+
+ *******************************************************************************
+ ***                   2PNT TRANSLATIONAL LINE SEARCH INFO                   ***
+ ***                                                                         ***
+ ***   LOCAL CURVATURE =   -0.011389                                         ***
+ ***   DX (EVALUATED)=    0.000911          DX (THRESHOLD)=    0.250000      ***
+ ***   DX (FITTED   )=    0.006503          DX (ACCEPTED )=    0.006503      ***
+ *******************************************************************************
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           0.06707815       6.49969113      -0.01110216
+ MM_DIPOLE| Moment [Debye]          0.17049563      16.52056541      -0.02821887
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]            0.000335504872325
+ DIMER| Correcting gradients for Translation with standard method
+
+ ROT| Rotational analysis information
+ ROT| Principal axes and moments of inertia [a.u.]
+ ROT|                           1                   2                   3
+ ROT| Eigenvalues      2.08932022490E+01   9.30150430454E+01   9.30510805586E+01
+ ROT|      x              0.999999023205      0.001379896595     -0.000222426286
+ ROT|      y              0.000453900834     -0.471119226368     -0.882069423867
+ ROT|      z             -0.001321953895      0.882068461306     -0.471119392518
+ ROT| Number of rotovibrational vectors                                        6
+
+ OPT| **************************************************************************
+ OPT| Step number                                                             12
+ OPT| Optimization method                                                     CG
+ OPT| Total energy [hartree]                                        0.0007390512
+ OPT| Effective energy change [hartree]                             0.0008634482
+ OPT| Decrease in energy                                                      NO
+ OPT| Used time [s]                                                        0.004
+ OPT|
+ OPT| Maximum step size                                             0.0024287839
+ OPT| Convergence limit for maximum step size                       0.0030000000
+ OPT| Maximum step size is converged                                         YES
+ OPT|
+ OPT| RMS step size                                                 0.0013275150
+ OPT| Convergence limit for RMS step size                           0.0015000000
+ OPT| RMS step size is converged                                             YES
+ OPT|
+ OPT| Maximum gradient                                              0.0003400938
+ OPT| Convergence limit for maximum gradient                        0.0004500000
+ OPT| Maximum gradient is converged                                          YES
+ OPT|
+ OPT| RMS gradient                                                  0.0001858871
+ OPT| Convergence limit for RMS gradient                            0.0003000000
+ OPT| RMS gradient is converged                                              YES
+ OPT| **************************************************************************
+ OPT| Estimated peak process memory after this step [MiB]                    590
+
+ *******************************************************************************
+ ***                    GEOMETRY OPTIMIZATION COMPLETED                      ***
+ *******************************************************************************
+
+ write_final_structure: Optimization converged, writing XYZ file gladly:
+  run-FINAL-1_12.xyz
+
+ write_final_structure: Optimization converged, writing CIF file gladly:
+  run-FINAL-1_12.cif
+
+ write_final_structure: Done!
+
+                    Reevaluating energy at the minimum
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           0.06707815       6.49969113      -0.01110216
+ MM_DIPOLE| Moment [Debye]          0.17049563      16.52056541      -0.02821887
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]            0.000335504872325
+
+ *******************************************************************************
+ ***                        OPTIMIZING DIMER ROTATION                        ***
+ ***                           CONJUGATE GRADIENTS                           ***
+ *******************************************************************************
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]           0.06361962       6.49968608      -0.01109511
+ MM_DIPOLE| Moment [Debye]          0.16170492      16.52055259      -0.02820095
+ MM_DIPOLE| Derivative [a.u.]       0.00000000       0.00000000       0.00000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]            0.000335568774700
+
+ OPT| **************************************************************************
+ OPT| Rotational step number                                                   0
+ OPT| Optimization method                                                     SD
+ OPT| Local curvature                                              -0.0113894972
+ OPT| Total rotational force                                        0.0000008956
+ OPT| Used time [s]                                                        0.000
+ OPT| **************************************************************************
+ OPT| Estimated peak process memory [MiB]                                    590
+
+ --------------------------
+ OPTIMIZATION STEP:      1
+ --------------------------
+
+ OPT| **************************************************************************
+ OPT| Rotational step number                                                   1
+ OPT| Optimization method                                                     SD
+ OPT| Local curvature                                              -0.0113894972
+ OPT| Total rotational force                                        0.0000008956
+ OPT| Rotational force change                                       0.0000000000
+ OPT| Decrease in rotational force                                           YES
+ OPT| Used time [s]                                                        0.000
+ OPT|
+ OPT| Predicted angle step size                                     0.0104014544
+ OPT| Effective angle step size                                     0.0104014544
+ OPT| Convergence limit for angle step size                         0.0174532925
+ OPT| Angle step size is converged                                           YES
+ OPT| **************************************************************************
+
+ *******************************************************************************
+ ***                    ROTATION OPTIMIZATION COMPLETED                      ***
+ *******************************************************************************
+ DIMER| Correcting gradients for Translation with standard method
+
+ ROT| Rotational analysis information
+ ROT| Principal axes and moments of inertia [a.u.]
+ ROT|                           1                   2                   3
+ ROT| Eigenvalues      2.08932022490E+01   9.30150430454E+01   9.30510805586E+01
+ ROT|      x              0.999999023205      0.001379896595     -0.000222426286
+ ROT|      y              0.000453900834     -0.471119226368     -0.882069423867
+ ROT|      z             -0.001321953895      0.882068461306     -0.471119392518
+ ROT| Number of rotovibrational vectors                                        6
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                                DBCSR STATISTICS                             -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ COUNTER                                    TOTAL       BLAS       SMM       ACC
+ flops inhomo. stacks                           0       0.0%      0.0%      0.0%
+ flops total                         0.000000E+00       0.0%      0.0%      0.0%
+ flops max/rank                      0.000000E+00       0.0%      0.0%      0.0%
+ matmuls inhomo. stacks                         0       0.0%      0.0%      0.0%
+ matmuls total                                  0       0.0%      0.0%      0.0%
+ number of processed stacks                     0       0.0%      0.0%      0.0%
+ average stack size                                     0.0       0.0       0.0
+ marketing flops                     0.000000E+00
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                      DBCSR MESSAGE PASSING PERFORMANCE                      -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ ROUTINE             CALLS      AVE VOLUME [Bytes]
+ MP_Bcast                1                     12.
+ MP_Allreduce           19                     21.
+ -------------------------------------------------------------------------------
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                             FFT TIMING REPORT                               -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ ROUTINE                          CALLS           SELF TIME          TOTAL TIME
+                                          AVERAGE   MAXIMUM   AVERAGE   MAXIMUM
+ -------------------------------------------------------------------------------
+
+ MEMORY| Estimated peak process memory [MiB]                                 590
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                         MESSAGE PASSING PERFORMANCE                         -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+
+ ROUTINE             CALLS      AVE VOLUME [Bytes]
+ MP_Group                1
+ MP_Bcast               35                      4.
+ MP_Allreduce          626                   3105.
+ -------------------------------------------------------------------------------
+
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                           R E F E R E N C E S                               -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ 
+ CP2K version 2026.2 (Development Version), the CP2K developers group (2026).
+ CP2K is freely available from https://www.cp2k.org/ .
+ 
+ M. Iannuzzi, J. Wilhelm, F. Stein, A. Bussy, H. Elgabarty, D. Golze, A. Hehn, 
+ M. Graml, S. Marek, B. Sertcan Gökmen, C. Schran, H. Forbert, R. Z. 
+ Khaliullin, A. Kozhevnikov, M. Taillefumier, R. Meli, V. V. Rybkin, M. Brehm, 
+ R. Schade, O. Schütt, J. V. Pototschnig, H. Mirhosseini, A. Knüpfer, D. Marx, 
+ M. Krack, J. Hutter, T. D. Kühne.
+ J. Phys. Chem. B 130, 1237-1310 (2026).
+ The CP2K Program Package Made Simple.
+ https://doi.org/10.1021/acs.jpcb.5c05851
+
+ T. D. Kühne, M. Iannuzzi, M. Del Ben, V. V. Rybkin, P. Seewald, F. Stein, T. 
+ Laino, R. Z. Khaliullin, O. Schütt, F. Schiffmann, D. Golze, J. Wilhelm, S. 
+ Chulkov, M. H. Bani-Hashemian, V. Weber, U. Borstnik, M. Taillefumier, A. S. 
+ Jakobovits, A. Lazzaro, H. Pabst, T. Müller, R. Schade, M. Guidon, S. 
+ Andermatt, N. Holmberg, G. K. Schenter, A. Hehn, A. Bussy, F. Belleflamme, G. 
+ Tabacchi, A. Glöß, M. Lass, I. Bethune, C. J. Mundy, C. Plessl, M. Watkins, 
+ J. VandeVondele, M. Krack, J. Hutter.
+ J. Chem. Phys. 152, 194103 (2020).
+ CP2K: An electronic structure and molecular dynamics software package - 
+ Quickstep: Efficient and accurate electronic structure calculations.
+ https://doi.org/10.1063/5.0007045
+
+ O. Schuett, P. Messmer, J. Hutter, J. VandeVondele.
+ Electronic Structure Calculations on Graphics Processing Units, 173-190 (2016).
+ GPU-Accelerated Sparse Matrix-Matrix Multiplication for Linear Scaling Density 
+ Functional Theory.
+ https://doi.org/10.1002/9781118670712.ch8
+
+ U. Borstnik, J. VandeVondele, V. Weber, J. Hutter.
+ Parallel Comput. 40, 47-58 (2014).
+ Sparse matrix multiplication: The distributed block-compressed sparse row 
+ library.
+ https://doi.org/10.1016/j.parco.2014.03.012
+
+ G. Henkelman, H. Jonsson.
+ J. Chem. Phys. 111, 7010-7022 (1999).
+ A dimer method for finding saddle points on high dimensional potential surfaces 
+ using only first derivatives.
+ https://doi.org/10.1063/1.480097
+
+ P. P. Ewald.
+ Ann. Phys. 369, 253-287 (1921).
+ Die Berechnung optischer und elektrostatischer Gitterpotentiale.
+ https://doi.org/10.1002/andp.19213690304
+
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                                T I M I N G                                  -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ SUBROUTINE                       CALLS  ASD         SELF TIME        TOTAL TIME
+                                MAXIMUM       AVERAGE  MAXIMUM  AVERAGE  MAXIMUM
+ CP2K                                 1  1.0    0.002    0.002    0.063    0.063
+ cp_geo_opt                           1  2.0    0.000    0.000    0.059    0.059
+ geoopt_cg                           14  7.6    0.000    0.000    0.059    0.059
+ cp_cg_main                          14  8.6    0.001    0.001    0.059    0.059
+ cp_eval_at                          70  8.3    0.000    0.000    0.047    0.047
+ cp_eval_at_ts                       70  9.3    0.000    0.000    0.047    0.047
+ write_restart                       49  8.7    0.041    0.041    0.042    0.042
+ cp_rot_opt                          13  7.0    0.000    0.000    0.039    0.039
+ cp_eval_at_ts_low                   60 10.1    0.001    0.001    0.011    0.011
+ fist_calc_energy_force              60 11.1    0.001    0.001    0.010    0.010
+ cg_linmin                           35  8.3    0.000    0.000    0.007    0.007
+ ewald_evaluate                      60 12.1    0.006    0.006    0.006    0.006
+ tslmin_2pnt                         12  6.0    0.000    0.000    0.005    0.005
+ write_trajectory                    26  5.0    0.002    0.002    0.002    0.002
+ rotmin_2pnt                         23 11.0    0.000    0.000    0.002    0.002
+ force_nonbond                       60 12.1    0.002    0.002    0.002    0.002
+ fist_create_force_env                1  2.0    0.000    0.000    0.002    0.002
+ fist_init                            1  3.0    0.000    0.000    0.002    0.002
+ -------------------------------------------------------------------------------
+
+ The number of warnings for this run is : 0
+ 
+ -------------------------------------------------------------------------------
+  **** **** ******  **  PROGRAM ENDED AT                 2026-12-22 17:03:27.758
+ ***** ** ***  *** **   PROGRAM RAN ON                                    login3
+ **    ****   ******    PROGRAM RAN BY                                  user
+ ***** **    ** ** **   PROGRAM PROCESS ID                               2951932
+  **** **  *******  **  PROGRAM STOPPED IN /scratch/...
